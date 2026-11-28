@@ -3,7 +3,7 @@ chcp 65001 >nul
 cd /d "%~dp0"
 echo BilimIzde: GitHub-qa zhukteu...
 git add -A
-git commit -m "Prezentaciya qosyldy (docs)"
+git commit -m "23 JOO resmi logotipi qosyldy"
 echo GitHub-tagy ozgeristerdi alu...
 git pull --rebase --autostash
 git push

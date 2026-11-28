@@ -29,7 +29,7 @@ function openMajor(c){
 const lgM=u=>{const w=u.name.replace(/[«»"()]/g,' ').split(/\s+/).filter(x=>/^[A-ZА-ЯӘҒҚҢӨҰҮҺІ]/.test(x)&&!/^(Қазақ|Қазақстан|Қазақстандық|Халықаралық|Ұлттық|Мемлекеттік)$/.test(x));return((w[0]||u.name)[0]+((w[1]||'')[0]||'')).toUpperCase()};
 const doms=c=>[...new Set([...(SITES[c]?[SITES[c]]:[]),...(SITE_EXTRA[c]||[])])];
 /* Ресми логотип (ЖОО сайтынан, logos.json) бірінші; болмаса сайт белгісі. DuckDuckGo сұр «>» белгісін бермеуі үшін алынды. */
-const LGU=d=>/^https?:/.test(d)?[d]:[`https://${d}/apple-touch-icon.png`,`https://www.google.com/s2/favicons?domain=${d}&sz=128`,`https://${d}/favicon.ico`];
+const LGU=d=>/^(https?:|\/)/.test(d)?[d]:[`https://${d}/apple-touch-icon.png`,`https://www.google.com/s2/favicons?domain=${d}&sz=128`,`https://${d}/favicon.ico`];
 const LGL=a=>a.flatMap(LGU);
 function lgNext(im){const L=LGL(im.dataset.d.split('|')),i=+im.dataset.i+1;if(i>=L.length){im.remove();return}im.dataset.i=i;im.src=L[i]}
 function lgOk(im){const L=LGL(im.dataset.d.split('|'));if(im.naturalWidth<32&&+im.dataset.i<L.length-1){lgNext(im);return}if(im.naturalWidth<16)im.remove();else im.classList.add('ok')}
