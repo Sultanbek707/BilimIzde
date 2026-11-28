@@ -179,7 +179,7 @@
       const d = NEWS.data;
       if (!d) return;
       const q = NEWS.q.trim().toLowerCase();
-      const it = (d.items || []).filter(x => (NEWS.tag === 'all' || (x.tags || []).includes(NEWS.tag)) && (!q || x.title.toLowerCase().includes(q) || (x.source || '').toLowerCase().includes(q)));
+      const it = (d.items || []).filter(x => (window.BZ_LANG || 'kk') === 'kk' || x.lang !== 'kk').filter(x => (NEWS.tag === 'all' || (x.tags || []).includes(NEWS.tag)) && (!q || x.title.toLowerCase().includes(q) || (x.source || '').toLowerCase().includes(q)));
       const now = Date.now() / 1000;
       Lst.innerHTML = it.length ? it.map(x => `<a class="nw-i" href="${esc(x.link)}" target="_blank" rel="noopener noreferrer nofollow">
         <div class="nw-m">${(x.tags || []).map(t => `<span class="nw-t ${t}">${TAGN[t] ? TAGN[t][L()] : t}</span>`).join('')}${x.ts && now - x.ts < 86400 ? `<span class="nw-new">${t3('ЖАҢА', 'НОВОЕ', 'NEW')}</span>` : ''}</div>

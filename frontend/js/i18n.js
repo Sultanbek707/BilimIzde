@@ -466,7 +466,30 @@
     // --- Жалпы сөздер (интерполяцияланған сөйлемдер үшін) ---
     ['ЖОО-ның', 'вуза', 'university\'s'], ['ЖОО-лардың', 'вузов', 'universities\''], ['ЖОО-ға', 'в вуз', 'to the university'],
     ['мамандық', 'специальностей', 'majors'], ['балл', 'баллов', 'points'], ['және', 'и', 'and'], ['немесе', 'или', 'or'],
-  ];
+    // --- 2026-11-29: толықтыру ---
+    ['«мин.» белгісі — ЖОО кестесінде жоқ топ, министрлік бекіткен ең төменгі шек көрсетілді.', '«мин.» — группы нет в таблице вуза, показан минимальный порог, утверждённый министерством.', '“min.” means the group is not in the university’s table, so the ministry’s minimum threshold is shown.'],
+    ['Шекті балл: ЖОО-ның 2026-2027 оқу жылына бекіткен кестесі', 'Пороговый балл: таблица вуза на 2026–2027 учебный год', 'Threshold score: the university’s table for 2026–2027'],
+    ['Шекті балл: министрлік бекіткен ең төменгі шек (жалпы 50, ұлттық ЖОО 65, педагогика мен құқық 75, денсаулық сақтау 70, ауыл шаруашылығы мен ветеринария 50). ЖОО өз шегін жоғарырақ қоюы мүмкін — оны ЖОО-ның «Талапкерге» бөлімінен тексеріңіз.', 'Пороговый балл: минимальный порог министерства (в общем 50, национальные вузы 65, педагогика и право 75, здравоохранение 70, сельское хозяйство и ветеринария 50). Вуз может установить порог выше — проверьте раздел «Абитуриенту» на сайте вуза.', 'Threshold score: the ministry minimum (50 in general, 65 at national universities, 75 for education and law, 70 for health care, 50 for agriculture and veterinary science). A university may set a higher threshold — check the “Applicants” section of its website.'],
+    ['Мамандықтар тізімі: Білім беру бағдарламаларының тізілімі (ЕПВО)', 'Список специальностей: реестр образовательных программ (ЕПВО)', 'List of majors: register of educational programmes (EPVO)'],
+    ['Шекті балл', 'Пороговый балл', 'Threshold score'], ['мин.', 'мин.', 'min.'],
+    ['ЖОО белгілеген шекті балл (грант конкурсы)', 'Пороговый балл, установленный вузом (конкурс на грант)', 'Threshold set by the university (grant competition)'],
+    ['Министрлік бекіткен ең төменгі шекті балл. ЖОО өз шегін жоғарырақ қоюы мүмкін.', 'Минимальный пороговый балл, утверждённый министерством. Вуз может установить порог выше.', 'The minimum threshold set by the ministry. A university may set a higher one.'],
+    ['Кім ретінде жазасың', 'Кто вы', 'Who are you'], ['Пікір түрі', 'Тип отзыва', 'Review type'], ['Әңгімең...', 'Ваша история...', 'Your story...'],
+    ['Лупа BilimIzde ішіндегі мүмкіндіктерді өзі тауып көрсетеді', 'Лупа сама находит нужные разделы BilimIzde', 'The magnifier finds what you need across BilimIzde'],
+    ['ЖОО жаңалықтары', 'Новости вузов', 'University news'],
+    ['ЖОО, ҰБТ және грант жаңалықтары сағат сайын', 'Новости вузов, ЕНТ и грантов каждый час', 'University, UNT and grant news every hour'],
+    ['Магистратура: гранттар мен емтихан', 'Магистратура: гранты и экзамен', 'Master’s: grants and exam'],
+    ['грант: 2026–2027 магистратура, КТ емтиханы', 'грантов: магистратура 2026–2027, экзамен КТ', 'grants: 2026–2027 master’s, CT exam'],
+    ['мамандық: гранттар мен өту балдары, 2024–2026', 'специальностей: гранты и проходные баллы, 2024–2026', 'majors: grants and passing scores, 2024–2026'],
+    ['Математика', 'Математика', 'Mathematics'], ['География', 'География', 'Geography'], ['Информатика', 'Информатика', 'Computer Science'],
+    ['Физика', 'Физика', 'Physics'], ['Химия', 'Химия', 'Chemistry'], ['Биология', 'Биология', 'Biology'],
+    ['Шет тілі', 'Иностранный язык', 'Foreign language'], ['Дүниежүзі тарихы', 'Всемирная история', 'World history'],
+    ['Құқық негіздері', 'Основы права', 'Fundamentals of law'], ['Қазақ тілі', 'Казахский язык', 'Kazakh language'],
+    ['Қазақ әдебиеті', 'Казахская литература', 'Kazakh literature'], ['Орыс тілі', 'Русский язык', 'Russian language'],
+    ['Орыс әдебиеті', 'Русская литература', 'Russian literature'],
+    ['Алматы', 'Алматы', 'Almaty'], ['Астана', 'Астана', 'Astana'], ['Шымкент', 'Шымкент', 'Shymkent'], ['Қарағанды', 'Караганда', 'Karaganda'],
+    ['Ақтөбе', 'Актобе', 'Aktobe'], ['Өскемен', 'Усть-Каменогорск', 'Oskemen'], ['Орал', 'Уральск', 'Oral'], ['Қызылорда', 'Кызылорда', 'Kyzylorda'],
+  ];;
 
   const IDX = lang === 'ru' ? 1 : lang === 'en' ? 2 : 0;
   const EXACT = new Map();
@@ -479,6 +502,7 @@
   // Бір өтуде ауыстырамыз: аударылған мәтін қайта сканерленбейді
   const RX = new RegExp('(^|[^\\p{L}])(' + keys.map(esc).join('|') + ')(?=$|[^\\p{L}])', 'gu');
   const KZ = /[А-Яа-яӘәҒғҚқҢңӨөҰұҮүІіҺһ]/;
+  const LEFT = IDX === 2 ? /[А-Яа-яЁёӘәҒғҚқҢңӨөҰұҮүІіҺһ]/ : /[ӘәҒғҚқҢңӨөҰұҮүІіҺһ]/;
 
   function tr(s) {
     if (IDX === 0 || !s || !KZ.test(s)) return s;
@@ -486,7 +510,13 @@
     if (EXACT.has(t)) return s.replace(t, EXACT.get(t));
     const core = t.replace(/[.!?:]+$/, '');
     if (core !== t && EXACT.has(core)) return s.replace(core, EXACT.get(core));
-    return s.replace(RX, (m, p, k) => p + EXACT.get(k));
+    const lead = t.replace(/^[.,;:·\s]+/, '');
+    if (lead !== t && EXACT.has(lead)) return s.replace(lead, EXACT.get(lead));
+    const pr = t.split(' – ');
+    if (pr.length === 2 && EXACT.has(pr[0]) && EXACT.has(pr[1])) return s.replace(t, EXACT.get(pr[0]) + ' – ' + EXACT.get(pr[1]));
+    // Жартылай аударма (қазақша мен басқа тілдің араласуы) шықпауы үшін: сөйлемде аударылмаған қазақша сөз қалса, түпнұсқаны қалдырамыз
+    const r = s.replace(RX, (m, p, k) => p + EXACT.get(k));
+    return LEFT.test(r) ? s : r;
   }
   window.BZ_T = tr;
 
@@ -500,6 +530,7 @@
   }
   function walk(root) {
     if (root.nodeType === 3) { trNode(root); return; }
+    if (root.nodeType === 1 && root.tagName === 'TEXTAREA' && root.hasAttribute('placeholder')) { const v = root.getAttribute('placeholder'), t = tr(v); if (t !== v) root.setAttribute('placeholder', t); }
     if (root.nodeType !== 1 || SKIP.has(root.tagName) || root.isContentEditable) return;
     if (root.closest && root.closest('#msgs .me, .upost')) return; // қолданушы жазған мәтінге тимейміз
     if (!root.dataset || root.dataset.i18n !== '1') { for (const a of ATTR) if (root.hasAttribute && root.hasAttribute(a)) { const v = root.getAttribute(a), n = tr(v); if (n !== v) root.setAttribute(a, n); } if (root.dataset) root.dataset.i18n = '1'; }

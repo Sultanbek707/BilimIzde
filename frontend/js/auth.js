@@ -47,7 +47,9 @@
     dlg.querySelector('.x').remove();
     dlg.addEventListener('cancel', e => { if (!isGuest()) e.preventDefault(); });  // Esc жаппайды
     dlg.querySelector('h3').insertAdjacentHTML('afterend', `<p class="note">${T('Сайтты қолдану үшін тіркел: бұл бір рет қана, 10 секунд.')}</p>`);
-    document.body.classList.add('bz-lock');
+    // Бұрын кірген не қонақ болса, Firebase сессияны қалпына келтіргенше бетті жаппаймыз (тіл ауысқанда «қуып шығу» болмасын)
+    let wasIn = false; try { wasIn = localStorage.getItem('bz-authed') === '1' || localStorage.getItem('bz-guest') === '1'; } catch (e) {}
+    if (!wasIn) document.body.classList.add('bz-lock');
   }
   const $ = id => document.getElementById(id);
   const msg = t => { $('aMsg').textContent = T(t); };
@@ -95,6 +97,7 @@
     window.BZ_AUTH_HEADERS = user ? authHeaders : null;
     dispatchEvent(new Event('bz-auth'));
     document.body.classList.toggle('bz-lock', MUST && !user && !isGuest());
+    try { if (user) localStorage.setItem('bz-authed', '1'); else localStorage.removeItem('bz-authed'); } catch (e) {}
     if (!user) {
       if (isGuest()) { guestUI(); return; }
       btn.textContent = T('Кіру'); btn.onclick = () => dlg.showModal();
