@@ -1395,6 +1395,30 @@
   "charles": [
    "Карлов университет",
    "Charles University"
+  ],
+  "berkeley": [
+   "Калифорнийский университет в Беркли",
+   "University of California, Berkeley"
+  ],
+  "cmu": [
+   "Университет Карнеги — Меллона",
+   "Carnegie Mellon University"
+  ],
+  "manchester": [
+   "Манчестерский университет",
+   "The University of Manchester"
+  ],
+  "kuleuven": [
+   "Лёвенский католический университет",
+   "KU Leuven"
+  ],
+  "korea": [
+   "Университет Корё",
+   "Korea University"
+  ],
+  "fudan": [
+   "Университет Фудань",
+   "Fudan University"
   ]
  },
  "foreign_cities_en": {
@@ -1433,6 +1457,11 @@
   "Сидней": "Sydney",
   "Киото": "Kyoto",
   "Гейдельберг": "Heidelberg",
-  "Прага": "Prague"
+  "Прага": "Prague",
+  "Беркли, Калифорния": "Berkeley, California",
+  "Питтсбург, Пенсильвания": "Pittsburgh, Pennsylvania",
+  "Манчестер": "Manchester",
+  "Лёвен": "Leuven",
+  "Шанхай": "Shanghai"
  }
 }

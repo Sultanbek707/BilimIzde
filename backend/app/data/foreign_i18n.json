@@ -5442,5 +5442,705 @@
     ]
    ]
   }
+ },
+ "berkeley": {
+  "ru": {
+   "country": "США",
+   "city": "Беркли, Калифорния",
+   "address": "Berkeley, CA 94720, США",
+   "status": "Основные данные взяты с официальных страниц (ноябрь 2026).",
+   "tuition": "$57 202 / год — плата за обучение и обязательные сборы для нерезидента, начинающего в 2026–27 учебном году",
+   "tuition_note": "Медицинская страховка, жильё и питание — отдельно. Государственная финансовая помощь иностранцам не предоставляется.",
+   "deadlines": "Осенний приём: заявки с 1 по 30 ноября.",
+   "aid": "Помощь по нуждаемости для иностранных бакалавров очень ограничена; есть стипендия Regents and Chancellor’s Scholarship.",
+   "entry": [
+    [
+     "Заявка",
+     "Через UC Application (общая для всех кампусов Калифорнийского университета)."
+    ],
+    [
+     "SAT/ACT",
+     "Не учитываются при приёме (test-blind)."
+    ],
+    [
+     "IELTS",
+     "Минимум 6.5 (для тех, у кого английский не родной)."
+    ]
+   ],
+   "process": [
+    "Заполнить онлайн-заявку через UC Application.",
+    "Загрузить аттестат, транскрипт и языковой сертификат.",
+    "Оплатить сбор за заявку до дедлайна.",
+    "Получить решение и подтвердить место.",
+    "Оформить студенческую визу и жильё."
+   ],
+   "sources": [
+    "Плата за обучение 2026–27 (UCOP)",
+    "Стоимость (Berkeley)"
+   ],
+   "hist": [
+    "UC Berkeley основан в 1868 году как первый кампус Калифорнийского университета. Здесь изобрели циклотрон и открыли несколько химических элементов, а «Движение за свободу слова» 1964 года стало символом студенческой жизни США.",
+    [
+     [
+      "1868",
+      "Основан Калифорнийский университет"
+     ],
+     [
+      "1873",
+      "Университет переехал в Беркли"
+     ],
+     [
+      "1931",
+      "Эрнест Лоуренс запустил циклотрон"
+     ],
+     [
+      "1939",
+      "Лоуренс получил Нобелевскую премию по физике"
+     ],
+     [
+      "1949",
+      "В Беркли открыт элемент берклий"
+     ],
+     [
+      "1964",
+      "Началось «Движение за свободу слова»"
+     ]
+    ]
+   ]
+  },
+  "en": {
+   "country": "USA",
+   "city": "Berkeley, California",
+   "address": "Berkeley, CA 94720, USA",
+   "status": "Key data taken from official pages (November 2026).",
+   "tuition": "$57,202 / year — tuition and mandatory fees for a nonresident starting in 2026–27",
+   "tuition_note": "Health insurance, housing and food are extra. Federal financial aid is not available to international students.",
+   "deadlines": "Fall admission: applications 1–30 November.",
+   "aid": "Need-based aid for international undergraduates is very limited; the Regents and Chancellor’s Scholarship is available.",
+   "entry": [
+    [
+     "Application",
+     "Through the UC Application (shared by all University of California campuses)."
+    ],
+    [
+     "SAT/ACT",
+     "Not considered in admission (test-blind)."
+    ],
+    [
+     "IELTS",
+     "Minimum 6.5 (for non-native English speakers)."
+    ]
+   ],
+   "process": [
+    "Complete the online application via UC Application.",
+    "Upload your school certificate, transcript and language certificate.",
+    "Pay the application fee before the deadline.",
+    "Receive the decision and confirm your place.",
+    "Arrange a student visa and housing."
+   ],
+   "sources": [
+    "Tuition 2026–27 (UCOP)",
+    "Cost (Berkeley)"
+   ],
+   "hist": [
+    "UC Berkeley was founded in 1868 as the first campus of the University of California. The cyclotron was invented here and several chemical elements were discovered, and the 1964 Free Speech Movement became a symbol of US student life.",
+    [
+     [
+      "1868",
+      "University of California founded"
+     ],
+     [
+      "1873",
+      "The university moved to Berkeley"
+     ],
+     [
+      "1931",
+      "Ernest Lawrence ran the cyclotron"
+     ],
+     [
+      "1939",
+      "Lawrence won the Nobel Prize in Physics"
+     ],
+     [
+      "1949",
+      "Berkelium discovered at Berkeley"
+     ],
+     [
+      "1964",
+      "The Free Speech Movement began"
+     ]
+    ]
+   ]
+  }
+ },
+ "cmu": {
+  "ru": {
+   "country": "США",
+   "city": "Питтсбург, Пенсильвания",
+   "address": "5000 Forbes Avenue, Pittsburgh, PA 15213, США",
+   "status": "Основные данные взяты с официальных страниц (ноябрь 2026).",
+   "tuition": "$69 702 / год (2026–27 учебный год, бакалавриат)",
+   "tuition_note": "Это только плата за обучение; жильё, питание, сборы и страховка — отдельно. Сумму утвердил совет попечителей CMU в феврале 2026 года.",
+   "deadlines": "Early Decision I: 1 ноября; Regular Decision: 3 января (проверьте на официальной странице).",
+   "aid": "CMU даёт иностранцам финансовую помощь в ограниченном объёме; при подаче заполняется CSS Profile.",
+   "entry": [
+    [
+     "Заявка",
+     "Через Common Application или Coalition, с выбором колледжа и программы."
+    ],
+    [
+     "Язык",
+     "Для тех, у кого английский не родной, нужен языковой тест (IELTS, TOEFL или Duolingo)."
+    ]
+   ],
+   "process": [
+    "Заполнить онлайн-заявку через Common Application.",
+    "Загрузить аттестат, транскрипт и языковой сертификат.",
+    "Оплатить сбор за заявку до дедлайна.",
+    "Получить решение и подтвердить место.",
+    "Оформить студенческую визу и жильё."
+   ],
+   "sources": [
+    "Плата за обучение 2026–27 (CMU Provost)",
+    "Common Data Set 2026–27"
+   ],
+   "hist": [
+    "CMU основал в 1900 году промышленник Эндрю Карнеги как технические школы. В 1967 году после слияния с Институтом Меллона получил нынешнее название. Сегодня это один из сильнейших в мире вузов по робототехнике и информатике.",
+    [
+     [
+      "1900",
+      "Эндрю Карнеги открыл технические школы"
+     ],
+     [
+      "1912",
+      "Стал Технологическим институтом Карнеги"
+     ],
+     [
+      "1967",
+      "Слияние с Институтом Меллона"
+     ],
+     [
+      "1979",
+      "Основан Институт робототехники"
+     ],
+     [
+      "1988",
+      "Открыта Школа компьютерных наук"
+     ]
+    ]
+   ]
+  },
+  "en": {
+   "country": "USA",
+   "city": "Pittsburgh, Pennsylvania",
+   "address": "5000 Forbes Avenue, Pittsburgh, PA 15213, USA",
+   "status": "Key data taken from official pages (November 2026).",
+   "tuition": "$69,702 / year (2026–27, undergraduate)",
+   "tuition_note": "Tuition only; housing, food, fees and insurance are extra. Approved by the CMU Board of Trustees in February 2026.",
+   "deadlines": "Early Decision I: 1 November; Regular Decision: 3 January (check the official page).",
+   "aid": "CMU offers limited financial aid to international applicants; the CSS Profile is filed with the application.",
+   "entry": [
+    [
+     "Application",
+     "Via the Common Application or Coalition, choosing a college and programme."
+    ],
+    [
+     "Language",
+     "Non-native speakers need an English test (IELTS, TOEFL or Duolingo)."
+    ]
+   ],
+   "process": [
+    "Complete the online application via Common Application.",
+    "Upload your school certificate, transcript and language certificate.",
+    "Pay the application fee before the deadline.",
+    "Receive the decision and confirm your place.",
+    "Arrange a student visa and housing."
+   ],
+   "sources": [
+    "Tuition 2026–27 (CMU Provost)",
+    "Common Data Set 2026–27"
+   ],
+   "hist": [
+    "CMU was founded in 1900 by industrialist Andrew Carnegie as technical schools. A 1967 merger with the Mellon Institute gave it its present name. It is one of the world’s strongest universities in robotics and computer science.",
+    [
+     [
+      "1900",
+      "Andrew Carnegie opened technical schools"
+     ],
+     [
+      "1912",
+      "Became Carnegie Institute of Technology"
+     ],
+     [
+      "1967",
+      "Merged with the Mellon Institute"
+     ],
+     [
+      "1979",
+      "Robotics Institute founded"
+     ],
+     [
+      "1988",
+      "School of Computer Science opened"
+     ]
+    ]
+   ]
+  }
+ },
+ "manchester": {
+  "ru": {
+   "country": "Великобритания",
+   "city": "Манчестер",
+   "address": "Oxford Road, Manchester M13 9PL, Великобритания",
+   "status": "Основные данные взяты с официальных страниц (ноябрь 2026).",
+   "tuition": "Зависит от программы; например, бакалавриат Alliance Manchester Business School — £34 800 / год (2027/28)",
+   "tuition_note": "В последующие годы плата может расти до 7% в год. Точную сумму смотрите на странице курса.",
+   "deadlines": "UCAS: для приёма 2027 года срок равных возможностей — середина января.",
+   "aid": "Для иностранцев есть стипендии факультетов (Global Futures и др.).",
+   "entry": [
+    [
+     "Заявка",
+     "Через систему UCAS (до 5 программ)."
+    ],
+    [
+     "IELTS",
+     "На многих программах 6.5 (например, информатика — 6.5 по всем разделам, приём 2027)."
+    ],
+    [
+     "Аттестат",
+     "С казахстанским аттестатом обычно нужен подготовительный (foundation) курс."
+    ]
+   ],
+   "process": [
+    "Заполнить онлайн-заявку через UCAS.",
+    "Загрузить аттестат, транскрипт и языковой сертификат.",
+    "Оплатить сбор за заявку до дедлайна.",
+    "Получить решение и подтвердить место.",
+    "Оформить студенческую визу и жильё."
+   ],
+   "sources": [
+    "Плата за обучение AMBS",
+    "Требования к английскому (CS)"
+   ],
+   "hist": [
+    "Корни Манчестерского университета — в Институте механиков 1824 года и Колледже Оуэнса 1851 года. Здесь Резерфорд впервые расщепил атомное ядро, а в 1948 году заработал первый в мире компьютер с хранимой в памяти программой.",
+    [
+     [
+      "1824",
+      "Открыт Манчестерский институт механиков"
+     ],
+     [
+      "1851",
+      "Основан Колледж Оуэнса"
+     ],
+     [
+      "1919",
+      "Резерфорд опубликовал опыт искусственного расщепления ядра"
+     ],
+     [
+      "1948",
+      "«Манчестерский бэби» — первый компьютер с программой в памяти"
+     ],
+     [
+      "2004",
+      "Слияние Университета Виктории и UMIST"
+     ]
+    ]
+   ]
+  },
+  "en": {
+   "country": "United Kingdom",
+   "city": "Manchester",
+   "address": "Oxford Road, Manchester M13 9PL, United Kingdom",
+   "status": "Key data taken from official pages (November 2026).",
+   "tuition": "Varies by programme; e.g. Alliance Manchester Business School undergraduate — £34,800 / year (2027/28)",
+   "tuition_note": "Fees may rise by up to 7% a year in later years. Check the course page for the exact amount.",
+   "deadlines": "UCAS: the equal-consideration deadline for 2027 entry is mid-January.",
+   "aid": "Faculty scholarships are available for international students (Global Futures and others).",
+   "entry": [
+    [
+     "Application",
+     "Through UCAS (up to 5 programmes)."
+    ],
+    [
+     "IELTS",
+     "6.5 on many programmes (e.g. Computer Science: 6.5 in every component, 2027 entry)."
+    ],
+    [
+     "School certificate",
+     "A Kazakh school certificate usually requires a foundation year."
+    ]
+   ],
+   "process": [
+    "Complete the online application via UCAS.",
+    "Upload your school certificate, transcript and language certificate.",
+    "Pay the application fee before the deadline.",
+    "Receive the decision and confirm your place.",
+    "Arrange a student visa and housing."
+   ],
+   "sources": [
+    "AMBS tuition fees",
+    "English requirements (CS)"
+   ],
+   "hist": [
+    "The University of Manchester traces its roots to the 1824 Mechanics’ Institute and Owens College of 1851. Rutherford first split the atomic nucleus here, and in 1948 the world’s first stored-program computer ran here.",
+    [
+     [
+      "1824",
+      "Manchester Mechanics’ Institute opened"
+     ],
+     [
+      "1851",
+      "Owens College founded"
+     ],
+     [
+      "1919",
+      "Rutherford published the first artificial nuclear disintegration"
+     ],
+     [
+      "1948",
+      "The “Manchester Baby”, first stored-program computer"
+     ],
+     [
+      "2004",
+      "Victoria University and UMIST merged"
+     ]
+    ]
+   ]
+  }
+ },
+ "kuleuven": {
+  "ru": {
+   "country": "Бельгия",
+   "city": "Лёвен",
+   "address": "Oude Markt 13, 3000 Leuven, Бельгия",
+   "status": "Основные данные собраны по открытой информации; проверьте на официальной странице.",
+   "tuition": "Для студентов вне ЕЭЗ зависит от программы; например, бакалавриат European Studies — €7 370 / год (2025–26)",
+   "tuition_note": "С 2026–27 учебного года во фламандских вузах плата для студентов вне ЕЭЗ выросла примерно на 20%. Точную сумму смотрите на официальной странице.",
+   "deadlines": "Для кандидатов вне ЕЭЗ обычно до 1 марта (зависит от программы).",
+   "aid": "Стипендий немного (например, Science@Leuven для магистратуры).",
+   "entry": [
+    [
+     "Язык",
+     "Для англоязычной программы — IELTS/TOEFL; для нидерландоязычной — нидерландский."
+    ],
+    [
+     "Аттестат",
+     "Иностранный аттестат оценивается индивидуально; у ряда программ есть доп. требования."
+    ]
+   ],
+   "process": [
+    "Заполнить онлайн-заявку через онлайн-портал KU Leuven.",
+    "Загрузить аттестат, транскрипт и языковой сертификат.",
+    "Оплатить сбор за заявку до дедлайна.",
+    "Получить решение и подтвердить место.",
+    "Оформить студенческую визу и жильё."
+   ],
+   "sources": [
+    "Официальный сайт",
+    "Плата European Studies (UNIBO/KU Leuven)"
+   ],
+   "hist": [
+    "KU Leuven основан в 1425 году буллой папы Мартина V — старейший университет Нидерландских земель. Здесь преподавал Эразм Роттердамский. В 1968 году разделён на нидерландоязычный и франкоязычный университеты.",
+    [
+     [
+      "1425",
+      "Папа Мартин V основал университет"
+     ],
+     [
+      "1517",
+      "При участии Эразма открыт Коллегиум трёх языков"
+     ],
+     [
+      "1797",
+      "Французские власти закрыли университет"
+     ],
+     [
+      "1834",
+      "Возрождён как Католический университет"
+     ],
+     [
+      "1914",
+      "Во время войны сгорела библиотека"
+     ],
+     [
+      "1968",
+      "Разделение на KU Leuven и UCLouvain"
+     ]
+    ]
+   ]
+  },
+  "en": {
+   "country": "Belgium",
+   "city": "Leuven",
+   "address": "Oude Markt 13, 3000 Leuven, Belgium",
+   "status": "Key data gathered from open sources; check the official page.",
+   "tuition": "For non-EEA students it varies by programme; e.g. the European Studies bachelor — €7,370 / year (2025–26)",
+   "tuition_note": "From 2026–27, fees for non-EEA students at Flemish universities rose by about 20%. Check the official page for the exact amount.",
+   "deadlines": "For non-EEA applicants usually by 1 March (varies by programme).",
+   "aid": "Scholarships are limited (e.g. Science@Leuven for master’s).",
+   "entry": [
+    [
+     "Language",
+     "IELTS/TOEFL for English-taught programmes; Dutch for Dutch-taught ones."
+    ],
+    [
+     "School certificate",
+     "Foreign diplomas are assessed individually; some programmes have extra requirements."
+    ]
+   ],
+   "process": [
+    "Complete the online application via the KU Leuven online portal.",
+    "Upload your school certificate, transcript and language certificate.",
+    "Pay the application fee before the deadline.",
+    "Receive the decision and confirm your place.",
+    "Arrange a student visa and housing."
+   ],
+   "sources": [
+    "Official website",
+    "European Studies fees (UNIBO/KU Leuven)"
+   ],
+   "hist": [
+    "KU Leuven was founded in 1425 by a bull of Pope Martin V — the oldest university in the Low Countries. Erasmus taught here. In 1968 it split into Dutch- and French-speaking universities.",
+    [
+     [
+      "1425",
+      "Pope Martin V founded the university"
+     ],
+     [
+      "1517",
+      "Erasmus helped found the Collegium Trilingue"
+     ],
+     [
+      "1797",
+      "French authorities closed the university"
+     ],
+     [
+      "1834",
+      "Refounded as the Catholic University"
+     ],
+     [
+      "1914",
+      "The library burned during the war"
+     ],
+     [
+      "1968",
+      "Split into KU Leuven and UCLouvain"
+     ]
+    ]
+   ]
+  }
+ },
+ "korea": {
+  "ru": {
+   "country": "Южная Корея",
+   "city": "Сеул",
+   "address": "145 Anam-ro, Seongbuk-gu, Seoul 02841, Южная Корея",
+   "status": "Основные данные взяты с официальных страниц (ноябрь 2026).",
+   "tuition": "Около ₩5 800 000 / семестр (гуманитарные и социальные науки, 2026 учебный год); в других областях выше",
+   "tuition_note": "На официальной странице суммы указаны как «примерные». В году 2 семестра.",
+   "deadlines": "Весенний приём 2027: заявки в августе–сентябре 2026; осенний приём — весной.",
+   "aid": "Автоматические стипендии по итогам приёма: полная оплата или 50% на 4 семестра.",
+   "entry": [
+    [
+     "Язык",
+     "Для корейскоязычных программ — TOPIK; для англоязычных (International Studies и др.) — IELTS/TOEFL."
+    ],
+    [
+     "Финансы",
+     "Принятые предоставляют справку о банковском остатке (не менее ₩20 млн)."
+    ]
+   ],
+   "process": [
+    "Заполнить онлайн-заявку через oia.korea.ac.kr.",
+    "Загрузить аттестат, транскрипт и языковой сертификат.",
+    "Оплатить сбор за заявку до дедлайна.",
+    "Получить решение и подтвердить место.",
+    "Оформить студенческую визу и жильё."
+   ],
+   "sources": [
+    "Плата за обучение (OIA)",
+    "Руководство по приёму"
+   ],
+   "hist": [
+    "Университет Корё основан в 1905 году Ли Ён Иком как колледж Посон. В 1946 году получил нынешнее название. Вместе с Сеульским национальным университетом и Ёнсе входит в престижную тройку «SKY».",
+    [
+     [
+      "1905",
+      "Основан колледж Посон"
+     ],
+     [
+      "1932",
+      "Колледж перешёл к Ким Сон Су"
+     ],
+     [
+      "1946",
+      "Переименован в Университет Корё"
+     ],
+     [
+      "1971",
+      "Расширен кампус Анам"
+     ]
+    ]
+   ]
+  },
+  "en": {
+   "country": "South Korea",
+   "city": "Seoul",
+   "address": "145 Anam-ro, Seongbuk-gu, Seoul 02841, South Korea",
+   "status": "Key data taken from official pages (November 2026).",
+   "tuition": "About ₩5,800,000 / semester (humanities & social sciences, 2026 academic year); higher in other fields",
+   "tuition_note": "The official page lists amounts as approximate. There are 2 semesters a year.",
+   "deadlines": "Spring 2027 intake: applications August–September 2026; fall intake: in spring.",
+   "aid": "Automatic scholarships based on admission results: full or 50% tuition for 4 semesters.",
+   "entry": [
+    [
+     "Language",
+     "TOPIK for Korean-taught programmes; IELTS/TOEFL for English-taught ones (International Studies etc.)."
+    ],
+    [
+     "Finances",
+     "Admitted students submit a bank balance certificate (at least ₩20 million)."
+    ]
+   ],
+   "process": [
+    "Complete the online application via oia.korea.ac.kr.",
+    "Upload your school certificate, transcript and language certificate.",
+    "Pay the application fee before the deadline.",
+    "Receive the decision and confirm your place.",
+    "Arrange a student visa and housing."
+   ],
+   "sources": [
+    "Tuition (OIA)",
+    "Admission guide"
+   ],
+   "hist": [
+    "Korea University was founded in 1905 by Lee Yong-ik as Bosung College. It took its present name in 1946. With Seoul National University and Yonsei it forms Korea’s prestigious “SKY” trio.",
+    [
+     [
+      "1905",
+      "Bosung College founded"
+     ],
+     [
+      "1932",
+      "Kim Seong-su took over the college"
+     ],
+     [
+      "1946",
+      "Renamed Korea University"
+     ],
+     [
+      "1971",
+      "Anam campus expanded"
+     ]
+    ]
+   ]
+  }
+ },
+ "fudan": {
+  "ru": {
+   "country": "Китай",
+   "city": "Шанхай",
+   "address": "220 Handan Road, Yangpu District, Shanghai, Китай",
+   "status": "Основные данные взяты с официальных страниц (ноябрь 2026).",
+   "tuition": "Бакалавриат на китайском: ¥23 000–42 000 / год; англоязычные программы: ¥80 000–100 000 / год (2026)",
+   "tuition_note": "Точная сумма объявляется при зачислении. Сбор за заявку — ¥800.",
+   "deadlines": "Англоязычные программы: 1-й этап 1–15 января, 2-й этап 23 февраля – 6 марта (2026).",
+   "aid": "Есть стипендии правительства Китая (CSC), правительства Шанхая и самого Фуданя.",
+   "entry": [
+    [
+     "Язык",
+     "Для китайскоязычных программ — HSK; для англоязычных — IELTS/TOEFL."
+    ],
+    [
+     "Экзамен",
+     "С 2026 года сдаются нужные для программы предметы теста CSCA."
+    ]
+   ],
+   "process": [
+    "Заполнить онлайн-заявку через istudent.fudan.edu.cn.",
+    "Загрузить аттестат, транскрипт и языковой сертификат.",
+    "Оплатить сбор за заявку до дедлайна.",
+    "Получить решение и подтвердить место.",
+    "Оформить студенческую визу и жильё."
+   ],
+   "sources": [
+    "Бакалавриат на китайском 2026",
+    "Пример англоязычной программы"
+   ],
+   "hist": [
+    "Фудань ведёт историю от школы Фудань, открытой Ма Сянбо в 1905 году. Название взято из древнего стиха о вечно обновляющемся свете солнца и луны. Сегодня это один из лучших университетов Китая.",
+    [
+     [
+      "1905",
+      "Ма Сянбо открыл школу Фудань"
+     ],
+     [
+      "1917",
+      "Стал частным Университетом Фудань"
+     ],
+     [
+      "1952",
+      "Реорганизован в ходе реформы высшего образования"
+     ],
+     [
+      "2000",
+      "Слияние с Шанхайским медицинским университетом"
+     ]
+    ]
+   ]
+  },
+  "en": {
+   "country": "China",
+   "city": "Shanghai",
+   "address": "220 Handan Road, Yangpu District, Shanghai, China",
+   "status": "Key data taken from official pages (November 2026).",
+   "tuition": "Chinese-taught bachelor’s: ¥23,000–42,000 / year; English-taught programmes: ¥80,000–100,000 / year (2026)",
+   "tuition_note": "The exact amount is announced at enrolment. Application fee: ¥800.",
+   "deadlines": "English-taught programmes: phase 1 on 1–15 January, phase 2 on 23 February – 6 March (2026).",
+   "aid": "Chinese Government (CSC), Shanghai Government and Fudan scholarships are available.",
+   "entry": [
+    [
+     "Language",
+     "HSK for Chinese-taught programmes; IELTS/TOEFL for English-taught ones."
+    ],
+    [
+     "Exam",
+     "From 2026, the CSCA test subjects required by the programme must be taken."
+    ]
+   ],
+   "process": [
+    "Complete the online application via istudent.fudan.edu.cn.",
+    "Upload your school certificate, transcript and language certificate.",
+    "Pay the application fee before the deadline.",
+    "Receive the decision and confirm your place.",
+    "Arrange a student visa and housing."
+   ],
+   "sources": [
+    "Chinese-taught bachelor’s 2026",
+    "English-taught programme example"
+   ],
+   "hist": [
+    "Fudan traces its history to the Fudan Public School opened by Ma Xiangbo in 1905. Its name comes from an ancient poem about the ever-renewing light of the sun and moon. Today it is one of China’s top universities.",
+    [
+     [
+      "1905",
+      "Ma Xiangbo opened Fudan school"
+     ],
+     [
+      "1917",
+      "Became the private Fudan University"
+     ],
+     [
+      "1952",
+      "Reorganised during the higher-education reform"
+     ],
+     [
+      "2000",
+      "Merged with Shanghai Medical University"
+     ]
+    ]
+   ]
+  }
  }
 }
