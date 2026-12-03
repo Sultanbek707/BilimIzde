@@ -6,7 +6,7 @@
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const fmt = n => (n == null || n === '' ? '—' : Number(n).toLocaleString('ru-RU'));
   const nm = m => esc(m.name);
-  const uniName = c => { const u = (window.universities || []).find(x => x.code === c); return u ? u.name : c; };
+  const uniName = c => { const u = (window.universities || []).find(x => x.code === c); return u ? u.name : t3('ЖОО коды ', 'Вуз, код ', 'University code ') + c; };
   const uniCity = c => { const u = (window.universities || []).find(x => x.code === c); return u ? u.city : ''; };
 
   /* ===== Сайт туралы ===== */

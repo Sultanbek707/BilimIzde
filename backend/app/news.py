@@ -5,13 +5,14 @@
 """
 from __future__ import annotations
 
+import datetime as dt
 import email.utils
 import html
 import json
 import re
+import tempfile
 import threading
 import time
-import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
@@ -20,29 +21,21 @@ from pathlib import Path
 TTL = 60 * 60          # 1 сағат
 TIMEOUT = 7
 MAX_ITEMS = 80
-CACHE_FILE = Path("/tmp/bilimizde_news.json")
+CACHE_FILE = Path(tempfile.gettempdir()) / "bilimizde_news.json"
 UA = "Mozilla/5.0 (compatible; BilimIzdeNews/1.0; +https://bilimizde.onrender.com)"
 
 
-def _unused_gnews(q: str, lang: str = "ru") -> str:
-    hl = "ru" if lang == "ru" else "kk"
-    return ("https://news.google.com/rss/search?q=" + urllib.parse.quote(q + " when:30d")
-            + f"&hl={hl}&gl=KZ&ceid=KZ:{hl}")
-
-
-FEEDS = [
-    ("tengri", "https://tengrinews.kz/news.rss"),
-    ("tengri-kk", "https://kaz.tengrinews.kz/news.rss"),
+FEEDS = [  # тексерілген күні: 03.12.2026
     ("inform-ru", "https://www.inform.kz/rss/ru.xml"),
-    ("inform-kk", "https://www.inform.kz/rss/kk.xml"),
-    ("zakon", "https://www.zakon.kz/rss/all.xml"),
+    ("egemen", "https://egemen.kz/rss"),
+    ("nur", "https://www.nur.kz/rss/all.rss"),
+    ("24kz", "https://24.kz/ru/news?format=feed"),
+    ("inbusiness", "https://inbusiness.kz/ru/rss"),
+    ("stan", "https://stan.kz/feed/"),
     ("orda", "https://orda.kz/feed/"),
-    ("kursiv", "https://kz.kursiv.media/feed/"),
-    ("informburo", "https://informburo.kz/rss"),
-    ("vlast", "https://vlast.kz/rss/"),
 ]
-NAMES = {"tengri": "Tengrinews", "tengri-kk": "Tengrinews", "inform-ru": "Kazinform", "inform-kk": "Kazinform",
-         "zakon": "Zakon.kz", "orda": "Orda.kz", "kursiv": "Kursiv", "informburo": "Informburo", "vlast": "Власть"}
+NAMES = {"inform-ru": "Kazinform", "egemen": "Egemen Qazaqstan", "nur": "NUR.KZ", "24kz": "24.kz",
+         "inbusiness": "Inbusiness.kz", "stan": "Stan.kz", "orda": "Orda.kz"}
 
 # Аббревиатуралар — бас әріппен, бөлек сөз ретінде ғана («Президент» ішіндегі «ент» емес)
 ABBR = r"\b(?:Болашак\w*|Болашақ\w*|ЕНТ|ҰБТ|ЖОО|ВУЗ\w*|МНВО|ҒЖБМ|НЦТ|ҰТО|КТ)\b"
@@ -61,7 +54,7 @@ def _keep(t: str) -> bool:
 
 TAGS = [
     ("grant", re.compile(r"\b(?:грант\w*|стипенди\w*|шәкіртақы\w*|Болаша\w*|\w* квот\w*)", re.I)),
-    ("ent", re.compile(r"\b(?:ЕНТ|ҰБТ|НЦТ|ҰТО)\b|\b(?:Наццентр\w*|тестировани\w*|тестілеу\w*)", re.I if False else 0)),
+    ("ent", re.compile(r"\b(?:ЕНТ|ҰБТ|НЦТ|ҰТО)\b|\b(?:Наццентр\w*|тестировани\w*|тестілеу\w*)", 0)),
     ("magistr", re.compile(r"\b(?:магистр\w*|докторант\w*|PhD)", re.I)),
     ("uni", re.compile(r"\b(?:ВУЗ\w*|ЖОО)\b|\b(?:вуз\w*|универси\w*|институт\w*|академи\w*)", re.I)),
 ]
@@ -81,6 +74,16 @@ def _text(el, tag: str) -> str:
     return (x.text or "").strip() if x is not None and x.text else ""
 
 
+def _ts(s: str) -> int:
+    """RSS күні: RFC 822 («Thu, 03 Dec 2026 …») немесе ISO («2026-12-03T13:28:00+05:00»)."""
+    for parse in (email.utils.parsedate_to_datetime, dt.datetime.fromisoformat):
+        try:
+            return int(parse(s.strip()).timestamp())
+        except (ValueError, TypeError, IndexError):
+            continue
+    return 0
+
+
 def _parse(feed: str, raw: bytes) -> list[dict]:
     root = ET.fromstring(raw)
     out = []
@@ -95,13 +98,7 @@ def _parse(feed: str, raw: bytes) -> list[dict]:
             title = title[: -len(source) - 3].strip()
         if not source:
             source = NAMES.get(feed, "")
-        ts = 0
-        pd = _text(it, "pubDate")
-        if pd:
-            try:
-                ts = int(email.utils.parsedate_to_datetime(pd).timestamp())
-            except Exception:
-                ts = 0
+        ts = _ts(_text(it, "pubDate"))
         out.append({"title": title, "link": link, "source": source, "ts": ts})
     return out
 
@@ -152,7 +149,7 @@ def _refresh() -> None:
     if items:
         _cache.update(t=now, items=items, status=status)
         try:
-            CACHE_FILE.write_text(json.dumps({"t": now, "items": items}, ensure_ascii=False))
+            CACHE_FILE.write_text(json.dumps({"t": now, "items": items}, ensure_ascii=False), encoding="utf-8")
         except Exception:
             pass
     else:
@@ -162,7 +159,7 @@ def _refresh() -> None:
 def get_news() -> dict:
     if not _cache["items"] and CACHE_FILE.exists():
         try:
-            d = json.loads(CACHE_FILE.read_text())
+            d = json.loads(CACHE_FILE.read_text(encoding="utf-8"))
             _cache.update(t=d.get("t", 0), items=d.get("items", []))
         except Exception:
             pass

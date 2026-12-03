@@ -75,8 +75,9 @@
     if (M.length && U.length) {
       const pairs = [];
       M.forEach(m => U.forEach(u => {
-        const offered = (UXU(u.code).programs || []).includes(m.code);
-        pairs.push({ m, u, offered, pp: pairPassing(m.code, u.code) });
+        const pp = pairPassing(m.code, u.code);
+        // Тізілімде болмаса да, сол жылы грантпен қабылданған болса — оқытылған
+        pairs.push({ m, u, offered: !!pp || (UXU(u.code).programs || []).includes(m.code), pp });
       }));
       html += `<h4 class="dsec">Мамандық × ЖОО</h4><p class="note">Таңдаған мамандығың таңдаған университетіңде бар ма және өткен жылғы өту балы қандай</p><div class="tw"><table class="ptable"><thead><tr><th>Мамандық</th><th>ЖОО</th><th>Оқытыла ма</th><th>Өту балы</th><th>Мүмкіндік</th></tr></thead><tbody>${
         pairs.map(({ m, u, offered, pp }) => `<tr><td>${m.code}</td><td>${esc(u.name)}</td><td>${offered ? '✓ Иә' : '✕ Жоқ'}</td><td>${pp ? `${pp.pass} (${pp.year})` : '—'}</td><td>${offered ? badge(pp ? pairChance(sc, pp) : uniChance(sc, u)) : '—'}</td></tr>`).join('')}</tbody></table></div>`;

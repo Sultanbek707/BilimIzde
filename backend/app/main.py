@@ -11,7 +11,7 @@ import json
 import os
 import re
 import datetime as dt
-import hashlib
+import hmac
 import html as htmlmod
 import time
 import urllib.error
@@ -21,9 +21,10 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Optional
 
-from fastapi import FastAPI, Header, HTTPException, Query, Request
+from fastapi import BackgroundTasks, FastAPI, Header, HTTPException, Query, Request
 from fastapi.responses import HTMLResponse, PlainTextResponse, Response
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -183,13 +184,26 @@ _RATE: dict[str, deque] = defaultdict(deque)
 RATE_LIMIT, RATE_WINDOW = 5, 600
 
 
+ON_RENDER = bool(os.environ.get("RENDER"))  # Render бұл айнымалыны өзі орнатады
+
+
 def client_ip(request: Request) -> str:
-    fwd = request.headers.get("x-forwarded-for", "")
-    return fwd.split(",")[0].strip() or (request.client.host if request.client else "?")
+    """Клиент IP-і. X-Forwarded-For-дың бірінші мәнін клиент өзі жаза алады, сондықтан Render-де
+    Cloudflare қоятын CF-Connecting-IP алынады; басқа ортада прокси тақырыптарына сенбейміз."""
+    if ON_RENDER:
+        ip = request.headers.get("cf-connecting-ip", "").strip()
+        if not ip:
+            ip = request.headers.get("x-forwarded-for", "").split(",")[0].strip()
+        if ip:
+            return ip
+    return request.client.host if request.client else "?"
 
 
 def check_rate(ip: str, limit: int = RATE_LIMIT, window: int = RATE_WINDOW, bucket: str = "club") -> None:
     now = time.time()
+    if len(_RATE) > 5000:  # жады шексіз өспесін: ескірген жазбаларды тазалаймыз
+        for k in [k for k, v in list(_RATE.items()) if not v or now - v[-1] > 3600]:
+            _RATE.pop(k, None)
     q = _RATE[bucket + ip]
     while q and now - q[0] > window:
         q.popleft()
@@ -251,6 +265,7 @@ app = FastAPI(
     version="2.0.0",
 )
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["GET", "POST"], allow_headers=["*"])
+app.add_middleware(GZipMiddleware, minimum_size=1000, compresslevel=6)
 
 
 @app.middleware("http")
@@ -260,6 +275,8 @@ async def no_stale_frontend(request, call_next):
     if not request.url.path.startswith("/api/"):
         resp.headers["Cache-Control"] = "no-cache"
     return resp
+
+
 db.init()
 
 
@@ -514,8 +531,9 @@ def club_add(post: ClubPost, request: Request, authorization: Optional[str] = He
     topic, text = post.topic.strip() or "Пікір", post.text.strip()
     if not text:
         raise HTTPException(422, "Мәтін бос")
+    # Тіркелу қосулы болса, тек кірген қолданушы жаза алады (қонақ оқи алады)
+    u = require_user(authorization) if auth.ENABLED else current_user(authorization)
     check_rate(client_ip(request))
-    u = current_user(authorization)
     author = (u["name"] or "Тіркелген қолданушы") if u else None
     new_id = db.execute("INSERT INTO club_posts (topic, text, author, user_id, created_at) VALUES (?, ?, ?, ?, ?) RETURNING id",
                         (topic, text, author, u["id"] if u else None, now_iso()))
@@ -575,7 +593,7 @@ def uni_post_add(code: str, post: UniPost, request: Request, authorization: Opti
             raise HTTPException(404, "Пікір табылмады")
         if parent["parent_id"]:  # жауапқа жауап — сол пікірдің астына
             parent = {"id": parent["parent_id"]}
-    author = u["name"] or (u["email"] or "").split("@")[0] or "Қолданушы"
+    author = u["name"] or None  # email көрсетілмейді; аты жоқ болса, сайт «Қолданушы» деп жазады
     db.execute("INSERT INTO uni_posts (uni_code, parent_id, kind, role, text, author, user_id, created_at) "
                "VALUES (?, ?, ?, ?, ?, ?, ?, ?) RETURNING id",
                (code, parent["id"] if parent else None, "exp" if parent else post.kind, post.role, text, author, u["id"], now_iso()))
@@ -604,16 +622,49 @@ class TrackBody(BaseModel):
 @app.post("/api/track", tags=["Аналитика"], status_code=204)
 def track(body: TrackBody, request: Request):
     check_rate(client_ip(request), limit=120, window=600, bucket="track")
+    # Email мен телефон сияқты ұзын сандарды сақтамаймыз
+    value = re.sub(r"\S+@\S+", "[email]", body.value.strip().lower())
+    value = re.sub(r"\+?\d(?:[\s()-]*\d){6,}", "[сан]", value)
     db.execute("INSERT INTO events (day, kind, value, lang) VALUES (?, ?, ?, ?)",
-               (dt.date.today().isoformat(), body.kind, body.value.strip().lower()[:120], body.lang[:5]))
+               (dt.date.today().isoformat(), body.kind, value[:120], body.lang[:5]))
+    return Response(status_code=204)
+
+
+def require_admin(request: Request, key: Optional[str]) -> None:
+    """Әкімші кілті X-Admin-Key тақырыбында келеді (URL-де емес, логтарда қалмасын)."""
+    if ADMIN_KEY and key and hmac.compare_digest(key.encode(), ADMIN_KEY.encode()):
+        return
+    check_rate(client_ip(request), limit=20, window=600, bucket="admin")  # кілтті теруден қорғау
+    raise HTTPException(403, "Рұқсат жоқ")
+
+
+@app.get("/api/admin/posts", tags=["Модерация"])
+def admin_posts(request: Request, x_admin_key: Optional[str] = Header(None), limit: int = Query(100, ge=1, le=500)):
+    """Соңғы пікірлер (клуб және ЖОО беттері) — модерация үшін."""
+    require_admin(request, x_admin_key)
+    return {
+        "club": db.query("SELECT id, topic, text, author, created_at FROM club_posts ORDER BY id DESC LIMIT ?", (limit,)),
+        "uni": db.query("SELECT id, uni_code, parent_id, text, author, created_at FROM uni_posts ORDER BY id DESC LIMIT ?", (limit,)),
+    }
+
+
+@app.delete("/api/admin/posts/{kind}/{pid}", tags=["Модерация"], status_code=204)
+def admin_post_del(kind: str, pid: int, request: Request, x_admin_key: Optional[str] = Header(None)):
+    """Пікірді өшіру. ЖОО пікірі жауаптарымен бірге өшеді."""
+    require_admin(request, x_admin_key)
+    if kind == "club":
+        db.execute("DELETE FROM club_posts WHERE id = ?", (pid,))
+    elif kind == "uni":
+        db.execute("DELETE FROM uni_posts WHERE id = ? OR parent_id = ?", (pid, pid))
+    else:
+        raise HTTPException(404)
     return Response(status_code=204)
 
 
 @app.get("/api/admin/stats", tags=["Аналитика"])
-def admin_stats(key: str = "", days: int = Query(30, ge=1, le=365)):
-    """Статистика: BZ_ADMIN_KEY орнатылғанда ғана, ?key=... арқылы."""
-    if not ADMIN_KEY or not hashlib.sha256(key.encode()).digest() == hashlib.sha256(ADMIN_KEY.encode()).digest():
-        raise HTTPException(403, "Рұқсат жоқ")
+def admin_stats(request: Request, x_admin_key: Optional[str] = Header(None), days: int = Query(30, ge=1, le=365)):
+    """Статистика: BZ_ADMIN_KEY орнатылғанда ғана."""
+    require_admin(request, x_admin_key)
     since = (dt.date.today() - dt.timedelta(days=days - 1)).isoformat()
     top = lambda k: db.query("SELECT value, COUNT(*) AS n FROM events WHERE kind = ? AND day >= ? GROUP BY value ORDER BY n DESC LIMIT 30", (k, since))
     return {
@@ -633,14 +684,15 @@ def club_users() -> int:
 # --- Telegram-бот ---
 
 @app.post("/api/telegram/{secret}", include_in_schema=False)
-async def telegram_webhook(secret: str, request: Request):
-    if not telegram_bot.ENABLED or secret != telegram_bot.SECRET:
+async def telegram_webhook(secret: str, request: Request, tasks: BackgroundTasks):
+    if not telegram_bot.ENABLED or not hmac.compare_digest(secret.encode(), telegram_bot.SECRET.encode()):
         raise HTTPException(404)
     upd = await request.json()
     msg = upd.get("message") or upd.get("edited_message") or {}
     chat = (msg.get("chat") or {}).get("id")
     if chat:
-        telegram_bot.send(chat, telegram_bot.answer(msg.get("text", ""), majors(), universities(), is_creative))
+        # Жауап фондық ағында жіберіледі: Telegram баяу болса да, сайт күтпейді
+        tasks.add_task(telegram_bot.send, chat, telegram_bot.answer(msg.get("text", ""), majors(), universities(), is_creative))
     return {"ok": True}
 
 
@@ -665,11 +717,12 @@ def seo_uni(code: str):
         raise HTTPException(404)
     e = htmlmod.escape
     ex = uni_extra(code)
+    mil = {True: "бар", False: "жоқ"}.get(ex.get("military"), "нақтылау керек")
     mm = {m["code"]: m["name"] for m in majors()}
     progs = "".join(f"<li>{p} {e(mm.get(p, ''))}</li>" for p in ex.get("programs", []) if p in mm)
     body = (f"<h1>{e(u['name'])}</h1><p>{e(u['type'])}, {e(u['city'])}. ЖОО коды: {u['code']}.</p>"
             f"<p>Грант балдары: {e(u['grantScore'])}. Оқу ақысы: {e(u['tuition'])}.</p>"
-            f"<p>Жатақхана: {'бар' if ex.get('dorm') else 'нақтылау керек'}. Әскери кафедра: {'бар' if ex.get('military') else 'жоқ'}.</p>"
+            f"<p>Жатақхана: {'бар' if ex.get('dorm') else 'нақтылау керек'}. Әскери кафедра: {mil}.</p>"
             + (f"<h2>Мамандықтар</h2><ul>{progs}</ul>" if progs else ""))
     return _page(u["name"], f"{u['name']} ({u['city']}): ЖОО коды {u['code']}, грант балдары {u['grantScore']}, оқу ақысы, мамандықтар, жатақхана.", body, f"/uni/{code}")
 

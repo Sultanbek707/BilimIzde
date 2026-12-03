@@ -9,8 +9,8 @@
 <script>try{var t=localStorage.getItem('bz-theme')||'dark';document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='light'}</script>
 <meta name="description" content="BilimIzde: Қазақстан мен шетелдегі университеттер, мамандықтар, ҰБТ грант балдары, салыстыру, тест және AI кеңесші."><meta property="og:title" content="BilimIzde: университетіңді ізде, мамандығыңды тап"><meta property="og:type" content="website"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"BilimIzde","inLanguage":"kk","description":"Қазақстан мен шетелдегі университеттер мен мамандықтар порталы"}</script>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#111418"><link rel="apple-touch-icon" href="icon.svg">
-<link rel="stylesheet" href="css/style.css?v=20261129c">
-<script src="js/i18n.js?v=20261129c"></script>
+<link rel="stylesheet" href="css/style.css?v=20261203b">
+<script src="js/i18n.js?v=20261203b"></script>
 </head>
 <body>
 <aside class="rail" aria-label="Бөлімдер">
@@ -79,7 +79,7 @@
 <div class="lsearch"><input id="fQ" type="search" placeholder="Университет, ел немесе қала" autocomplete="off"></div>
 <div class="hints" id="fChips" style="margin:0 0 18px"></div><div class="uni" id="foreignList"></div></div></section>
 <section class="block" id="ai-helper"><div class="wrap"><div class="head"><h2>BilimIzde AI көмекшісі</h2><span>Қазақша және орысша жаза беріңіз</span></div>
-<div class="aiw"><aside class="aiside"><h3>Көмекші не істей алады</h3><ul><li>Шетелдік ЖОО тарихын айтады және жалпы сұрақтарға жауап береді (виза, IELTS, UCAS, Common App, грант)</li><li>Мамандықты шифр немесе атау бойынша табады</li><li>ЖОО-ны код, атау және қала бойынша іздейді</li><li>ҰБТ балыңызға қарай мамандықтарды сүзеді</li><li>Пәндер жұбы бойынша мамандық ұсынады</li><li>Ең арзан және қымбат ЖОО-ны көрсетеді</li><li>Екі ЖОО-ны немесе екі мамандықты салыстырады</li><li>Шетелдік ЖОО-ны ел, баға және IELTS бойынша табады</li><li>Екі шетелдік университетті салыстырады</li><li>Тест арқылы саған сай мамандық таңдайды</li></ul><button class="btn" onclick="startQuiz()">Мамандық таңдау тесті</button><button class="ghost" onclick="clearChat()">Чатты тазалау</button></aside>
+<div class="aiw"><aside class="aiside"><h3>Көмекші не істей алады</h3><ul><li>Шетелдік ЖОО тарихын айтады және жалпы сұрақтарға жауап береді (виза, IELTS, UCAS, Common App, грант)</li><li>Мамандықты шифр немесе атау бойынша табады</li><li>ЖОО-ны код, атау және қала бойынша іздейді</li><li>ҰБТ балыңызға қарай мамандықтарды сүзеді</li><li>Пәндер жұбы бойынша мамандық ұсынады</li><li>Ең арзан және қымбат ЖОО-ны көрсетеді</li><li>Екі ЖОО-ны немесе екі мамандықты салыстырады</li><li>Шетелдік ЖОО-ны ел, баға және IELTS бойынша табады</li><li>Екі шетелдік университетті салыстырады</li><li>Тест арқылы саған сай мамандық таңдайды</li></ul><p class="note">Сұрақтар сайтты жақсарту үшін атсыз сақталады. Аты-жөніңді, телефоныңды не басқа жеке дерегіңді жазба.</p><button class="btn" onclick="startQuiz()">Мамандық таңдау тесті</button><button class="ghost" onclick="clearChat()">Чатты тазалау</button></aside>
 <div class="chat2"><div class="chead"><span class="av">AI</span><div><b>BilimIzde AI</b><small>Базадағы мәліметтер бойынша жауап береді</small></div><span id="sbadge"></span></div><div id="msgs" aria-live="polite"></div><div class="qr" id="qr"></div>
 <div class="row"><input id="aiIn" placeholder="Сұрағыңызды жазыңыз..." aria-label="Сұрақ" onkeydown="if(event.key==='Enter')askAI()"><button id="mic" aria-label="Дауыспен жазу"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="btn" onclick="askAI()">Жіберу</button></div></div></div></div></section>
 <section class="block" id="detail" hidden><div class="wrap"><nav class="crumbs"><a href="#/">Басты бет</a><i>›</i><a id="detBack" href="#/">Бөлім</a><i>›</i><span id="detName"></span></nav><div class="detail" id="detBody"></div></div></section>
@@ -96,6 +96,6 @@
 <div class="fc"><h4 data-i="fCon">Кері байланыс</h4><a href="#/club" data-i="fBug">Қате таптыңыз ба? Пікір қалдырыңыз</a><a href="#/faq" data-i="fFaq">Жиі қойылатын сұрақтар</a></div>
 </div><div class="wrap fb"><span>© 2026 BilimIzde</span><span data-i="fUpd">Деректер: univision.kz, ҚР Ғылым және жоғары білім министрлігі, ЖОО ресми сайттары · 2026</span></div></footer>
 
-<script src="js/api.js?v=20261129c"></script>
+<script src="js/api.js?v=20261203b"></script>
 </body>
 </html>

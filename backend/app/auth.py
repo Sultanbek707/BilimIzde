@@ -55,7 +55,7 @@ def verify(id_token: str) -> dict:
             id_token, pub, algorithms=["RS256"], audience=PROJECT_ID,
             issuer=f"https://securetoken.google.com/{PROJECT_ID}", leeway=60,
         )
-    except jwt.PyJWTError as e:
+    except (jwt.PyJWTError, OSError) as e:  # OSError: Google кілттері жүктелмеді
         raise ValueError(f"Token жарамсыз: {e}") from e
     if not claims.get("sub"):
         raise ValueError("Token-де қолданушы жоқ")

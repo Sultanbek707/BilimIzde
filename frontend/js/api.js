@@ -18,6 +18,9 @@ async function api(path, opts) {
 function translateData(d, lang) {
   const i = lang === 'ru' ? 0 : lang === 'en' ? 1 : -1;
   const T = d.i18n || {};
+  // Басқа тілдегі атаулар: AI кеңесші кез келген тілдегі сұрақты түсінуі үшін
+  d.majors.forEach(m => { m.alt = [m.name, ...((T.majors || {})[m.code] || [])].join(' '); });
+  d.universities.forEach(u => { u.alt = [u.name, ...((T.universities || {})[u.code] || [])].join(' '); });
   // ЖОО-ның қазақша атауын (іздеу мен AI үшін) сақтап қоямыз
   d.universities.forEach(u => { u.name_kk = u.name; });
   d.majors.forEach(m => { m.name_kk = m.name; m.combo_kk = m.combo; });
@@ -62,7 +65,7 @@ function translateData(d, lang) {
     });
     for (const src of ['js/plan.js', 'js/test.js', 'js/more.js', 'js/app.js', 'js/extras.js', 'js/calc.js', 'js/auth.js', 'js/reviews.js', 'js/pages2.js', 'js/track.js']) {
       const s = document.createElement('script');
-      s.src = src + '?v=20261129c'; s.async = false;
+      s.src = src + '?v=20261203b'; s.async = false;
       document.body.appendChild(s);
     }
   } catch (e) {
