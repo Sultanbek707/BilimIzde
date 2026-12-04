@@ -104,7 +104,7 @@ const I={
  '[data-i=fUpd]':['Деректер: univision.kz, ҚР Ғылым және жоғары білім министрлігі, ЖОО ресми сайттары · 2026','Данные: univision.kz, Министерство науки и высшего образования РК, сайты вузов · 2026','Data: univision.kz, Ministry of Science and Higher Education of Kazakhstan, university websites · 2026']
 };
 const PH={'#q':['Шифр (B057), мамандық, ЖОО коды немесе қала','Шифр (B057), специальность, код вуза или город','Code (B057), major, university code or city'],'#score':['ҰБТ балы, мысалы 110','Балл ЕНТ, например 110','UNT score, e.g. 110']};
-const FN={'#/majors':['Мамандықтар','Специальности','Majors'],'#/universities':['Университеттер','Университеты','Universities'],'#/abroad':['Шетелдік ЖОО','Зарубежные вузы','Study abroad'],'#/calc':['Грант есептегіш','Расчёт гранта','Grant calculator'],'#/admit':['Құжат','Документы','Documents'],'#/grants':['Грант','Гранты','Grants'],'#/faq':['FAQ','FAQ','FAQ'],'#/ai':['AI кеңесші','AI-советник','AI advisor']};
+const FN={'#/majors':['Мамандықтар','Специальности','Majors'],'#/universities':['Университеттер','Университеты','Universities'],'#/abroad':['Шетелдік ЖОО','Зарубежные вузы','Study abroad'],'#/calc':['Грант есептегіш','Расчёт гранта','Grant calculator'],'#/admit':['Құжат','Документы','Documents'],'#/grants':['Грант','Гранты','Grants'],'#/faq':['FAQ','FAQ','FAQ'],'#/ai':['AI кеңесші','AI-советник','AI advisor'],'#/about':['Сайт туралы','О сайте','About']};
 function applyLang(){const k={kk:0,ru:1,en:2}[lang()]||0;
  for(const[sel,t]of Object.entries(I))document.querySelectorAll(sel).forEach(el=>el.textContent=t[k]);
  for(const[sel,t]of Object.entries(PH)){const el=document.querySelector(sel);if(el)el.placeholder=t[k]}

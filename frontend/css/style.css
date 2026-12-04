@@ -890,3 +890,12 @@ a.tp-r:hover{border-color:var(--mut);transform:translateY(-1px)}
 .tp-g small{display:block;font-size:10px;font-weight:600;color:var(--mut);margin-top:3px}.tp-g.no{background:var(--surf2);color:var(--mut)}
 [data-theme=light] .tp-g{color:#1f5fbf;background:rgba(31,95,191,.1)}
 @media(max-width:600px){.tp-r{grid-template-columns:52px 1fr auto auto}.tp-g,.tp-v{padding:6px 8px;font-size:14px;min-width:46px}}
+
+/* «Тағы» мәзірінің топтары */
+.mg{display:flex;flex-direction:column}
+.mg+.mg{margin-top:4px;padding-top:4px;border-top:1px solid var(--line)}
+.mg-h{display:block;padding:8px 12px 3px;font:700 10.5px Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--mut)}
+.mg-row{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.rnav .mg-row a{min-width:0}
+.favsec{margin-top:34px}
+@media(max-width:900px){.more .mg,.more .mg-row{display:contents}.more .mg-h{display:none}}
