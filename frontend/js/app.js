@@ -435,7 +435,7 @@ HTMLDialogElement.prototype.showModal=function(){const k=KIND[this.id];if(!k||!D
  if(CUR!=='#/'+key)go('#/'+key);else route()};
 const PG={home:'Басты бет',calc:'Грант есептегіш',search:'Іздеу нәтижелері',majors:'Мамандықтар',universities:'Университеттер',abroad:'Шетелдік ЖОО',ai:'AI кеңесші',detail:''};
 const ACT={uni:'universities',major:'majors',foreign:'abroad'};
-const SEC=[['.hero',['home','search']],['#tiles',['home']],['#how',['home']],['#analyzer',['calc']],['#majors',['majors','search']],['#universities',['universities','search']],['#abroad',['abroad','search']],['#ai-helper',['ai']],['#detail',['detail']]];
+const SEC=[['.hero',['home','search']],['#tiles',['home']],['#how',['home']],['.pban',['home']],['#analyzer',['calc']],['#majors',['majors','search']],['#universities',['universities','search']],['#abroad',['abroad','search']],['#ai-helper',['ai']],['#detail',['detail']]];
 /* Базада жоқ ЖОО, мамандық не шетелдік университет: бос қалмай, хабарлама шығады */
 function notFound(k,id,key){const uni=k==='uni'&&/^\d{3}$/.test(id),b=$('detBody'),back={uni:'/universities',major:'/majors',foreign:'/abroad'}[k];
  b.innerHTML=`<div class="nodata nf"><h3>${uni?L3('ЖОО коды ','Вуз, код ','University code ')+esc(id):L3('Бет табылмады','Страница не найдена','Page not found')}</h3><p>${uni?L3('Бұл ЖОО туралы толық мәлімет базада әзірге жоқ. Коды ресми грант нәтижелерінде кездеседі.','Подробных данных об этом вузе в базе пока нет. Такой код встречается в результатах конкурса грантов.','We do not have details for this university yet. The code appears in the grant results.'):L3('Мекенжайды тексер немесе тізімге орал.','Проверьте адрес или вернитесь к списку.','Check the address or go back to the list.')}</p></div>`;
@@ -474,13 +474,13 @@ const xi=k=>`<svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColo
 /* «Тағы» мәзірі топтарға бөлінген: Таңдаулылар — Жоспарым ішінде, Сайт туралы — футерде */
 const GRP=[['choose',['test','map','compare']],['prep',['unt','plan','admit']],['info',['grants','faq','club']],['after',['masters','doctorate']]];
 const GL={kk:{tools:'Құралдар',choose:'Таңдау',prep:'Дайындық',info:'Ақпарат',after:'Бакалавриаттан кейін'},ru:{tools:'Инструменты',choose:'Выбор',prep:'Подготовка',info:'Информация',after:'После бакалавриата'},en:{tools:'Tools',choose:'Choose',prep:'Prepare',info:'Info',after:'After bachelor’s'}};
-const RAILX=['test','unt','grants','plan'];
-const RGRP=[['tools',['compare','map','admit']],['info',['faq','club']],['after',['masters','doctorate']]];
+const RAILX=['test','unt','grants','plan'],RAILY=['masters','doctorate'];
+const RGRP=[['tools',['compare','map','admit']],['info',['faq','club']]];
 const XM=GRP.flatMap(g=>g[1]);
 const gMenu=(lnk,l,G=GRP)=>G.map(([g,ks])=>`<div class="mg" role="group" aria-label="${(GL[l]||GL.kk)[g]}"><b class="mg-h" aria-hidden="true">${(GL[l]||GL.kk)[g]}</b>${g==='after'?`<div class="mg-row">${ks.map(lnk).join('')}</div>`:ks.map(lnk).join('')}</div>`).join('');
 const nv=document.querySelector('header nav');nv.insertAdjacentHTML('beforeend',`<details class="more"><summary>Тағы</summary><div>${gMenu(k=>`<a href="#/${k}">${NAV[k]}</a>`,LS.g('bz-lang','kk'))}</div></details>`);
 (()=>{const rn=document.querySelector('.rnav');if(!rn)return;const l=LS.g('bz-lang','kk'),lb=k=>(T[l]&&T[l][k])||NAV[k];
-rn.insertAdjacentHTML('beforeend',`<a href="#/ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg><span>${(T[l]||{}).ai||'AI кеңесші'}</span></a><i class="rsep" aria-hidden="true"></i>${RAILX.map(k=>`<a href="#/${k}">${xi(k)}<span>${lb(k)}</span></a>`).join('')}<div class="rmore"><button type="button" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg><span>${{kk:'Тағы',ru:'Ещё',en:'More'}[l]||'Тағы'}</span></button><div class="rmenu" hidden>${gMenu(k=>`<a href="#/${k}">${xi(k)}<span>${lb(k)}</span></a>`,l,RGRP)}</div></div>`);
+rn.insertAdjacentHTML('beforeend',`<a href="#/ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg><span>${(T[l]||{}).ai||'AI кеңесші'}</span></a><i class="rsep" aria-hidden="true"></i>${RAILX.map(k=>`<a href="#/${k}">${xi(k)}<span>${lb(k)}</span></a>`).join('')}<i class="rsep" aria-hidden="true"></i>${RAILY.map(k=>`<a href="#/${k}">${xi(k)}<span>${lb(k)}</span></a>`).join('')}<div class="rmore"><button type="button" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg><span>${{kk:'Тағы',ru:'Ещё',en:'More'}[l]||'Тағы'}</span></button><div class="rmenu" hidden>${gMenu(k=>`<a href="#/${k}">${xi(k)}<span>${lb(k)}</span></a>`,l,RGRP)}</div></div>`);
 const rm=rn.querySelector('.rmore'),bt=rm.querySelector('button'),mn=rm.querySelector('.rmenu'),tg=o=>{mn.hidden=!o;bt.setAttribute('aria-expanded',o);if(o){const r=bt.getBoundingClientRect();mn.style.left=(r.right+10)+'px';mn.style.top=Math.max(12,Math.min(r.top,innerHeight-mn.offsetHeight-12))+'px'}};
 bt.onclick=e=>{e.stopPropagation();tg(mn.hidden)};mn.onclick=()=>tg(false);document.addEventListener('click',e=>{if(!rm.contains(e.target))tg(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape')tg(false)});addEventListener('resize',()=>tg(false))})();
 const kkN={};nv.querySelectorAll('a').forEach(a=>kkN[a.getAttribute('href').slice(2)]=a.textContent);
@@ -581,3 +581,19 @@ const up=()=>{const v=Sl.map(s=>s.value);LS.s('bz-cmm',v);const L=v.filter(Boole
 route();
 })();
 
+
+/* Басты беттегі фото 10 секунд сайын ауысады; әр беттің басында тақырыбына сай фото (Unsplash License) */
+(()=>{const hg=document.querySelector('.hero .wrap.hg');if(!hg)return;
+const S=[['hero-grads','_kd5cxwZOK4','Pang Yuhao','62% 30%'],['hs-library','dsvJgiBJTOs','Will van Wingerden','50% 50%'],['hs-caps','138SbPvRzaQ','Bernd Dittrich','50% 30%'],['hs-campus','KYIZbdm2dsU','Owen Yin','50% 60%'],['hs-walk','YzXF_ZxH8MM','Meredith Spencer','50% 50%']];
+const mob=matchMedia('(max-width:900px)').matches,src=s=>'/img/photos/'+s[0]+(mob?'-m':'')+'.webp';
+const box=document.createElement('span');box.className='hs';box.setAttribute('aria-hidden','true');hg.append(box);
+const els=S.map(s=>{const i=document.createElement('i');i.style.backgroundPosition=s[3];box.append(i);return i});
+const cr=hg.querySelector('.pcr');let k=0;
+const pre=n=>new Promise(r=>{const e=els[n];if(e.dataset.ok)return r();const im=new Image();im.onload=im.onerror=()=>{e.style.backgroundImage='url('+src(S[n])+')';e.dataset.ok=1;r()};im.src=src(S[n])});
+const show=n=>pre(n).then(()=>{els.forEach((e,j)=>e.classList.toggle('on',j===n));if(cr){cr.href='https://unsplash.com/photos/'+S[n][1];cr.textContent='Фото: '+S[n][2]+' / Unsplash'}});
+show(0);if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+setTimeout(()=>pre(1),4000);
+setInterval(()=>{const p=document.body.dataset.page;if(document.hidden||(p!=='home'&&p!=='search'))return;k=(k+1)%S.length;show(k).then(()=>setTimeout(()=>pre((k+1)%S.length),3000))},10000)})();
+(()=>{const PH={majors:'shelves',universities:'campus',abroad:'pg-abroad',ai:'pg-ai',test:'pg-test',compare:'pg-compare',map:'pg-map',admit:'pg-admit',grants:'pg-grants',faq:'pg-faq',club:'pg-club',fav:'shelves',plan:'pg-plan',unt:'pg-unt',about:'lecture',results:'pg-results',news:'pg-news',masters:'pg-masters',doctorate:'pg-doctorate'};
+const b=document.body,up=()=>{const f=PH[b.dataset.page];b.classList.toggle('pgb',!!f);if(f)b.style.setProperty('--pg','url(/img/photos/'+f+'.webp)');else b.style.removeProperty('--pg')};
+new MutationObserver(up).observe(b,{attributes:true,attributeFilter:['data-page']});up()})();
