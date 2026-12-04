@@ -22,7 +22,7 @@ function translateData(d, lang) {
   d.majors.forEach(m => { m.alt = [m.name, ...((T.majors || {})[m.code] || [])].join(' '); });
   d.universities.forEach(u => { u.alt = [u.name, ...((T.universities || {})[u.code] || [])].join(' '); });
   // ЖОО-ның қазақша атауын (іздеу мен AI үшін) сақтап қоямыз
-  d.universities.forEach(u => { u.name_kk = u.name; });
+  d.universities.forEach(u => { u.name_kk = u.name; u.city_kk = u.city; });
   d.majors.forEach(m => { m.name_kk = m.name; m.combo_kk = m.combo; });
   if (i < 0) return;
   d.majors.forEach(m => {
@@ -65,7 +65,7 @@ function translateData(d, lang) {
     });
     for (const src of ['js/plan.js', 'js/test.js', 'js/more.js', 'js/app.js', 'js/extras.js', 'js/calc.js', 'js/auth.js', 'js/reviews.js', 'js/pages2.js', 'js/track.js']) {
       const s = document.createElement('script');
-      s.src = src + '?v=20261204d'; s.async = false;
+      s.src = src + '?v=20261204f'; s.async = false;
       document.body.appendChild(s);
     }
   } catch (e) {

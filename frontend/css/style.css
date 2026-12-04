@@ -1001,3 +1001,51 @@ body.pgb main section:not([hidden])>.wrap>.head:first-child>span *{color:inherit
 /* ===== Жанды фон (жай қара/ақ орнына) ===== */
 body{background-image:radial-gradient(70rem 36rem at 88% -12%,rgba(233,179,107,.11),transparent 62%),radial-gradient(56rem 34rem at -12% 38%,rgba(56,203,232,.06),transparent 62%),radial-gradient(48rem 30rem at 60% 110%,rgba(168,85,247,.05),transparent 60%);background-attachment:fixed}
 [data-theme=light] body{background-image:radial-gradient(70rem 36rem at 88% -12%,rgba(233,160,60,.16),transparent 62%),radial-gradient(56rem 34rem at -12% 38%,rgba(56,160,232,.09),transparent 62%),radial-gradient(48rem 30rem at 60% 110%,rgba(168,85,247,.06),transparent 60%)}
+
+/* ===== Карта 2.0: облыстар, үлкейту, сүзгі, іздеу ===== */
+.kmap{position:relative}
+.km-svg{touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.kmap.zoomed .km-svg{touch-action:none}.kmap.zoomed .km-svg:active{cursor:grabbing}
+.km-shadow{fill:#e9b36b;fill-opacity:.10;stroke:none;filter:url(#kmGlow)}
+.km-rg{stroke:#0d0e12;stroke-width:.9;stroke-linejoin:round;cursor:pointer;transition:fill .25s,filter .25s;vector-effect:non-scaling-stroke}
+.km-rg.z0{fill:#1f1b1a}.km-rg.z1{fill:#3a2b1e}.km-rg.z2{fill:#5b3e20}.km-rg.z3{fill:#87571f}.km-rg.z4{fill:#b8741f}
+.km-rg:hover{filter:brightness(1.35)}
+.km-rg.on{stroke:#f2c98a;stroke-width:2;filter:brightness(1.25)}
+.km-rcity{stroke:#f2c98a;stroke-opacity:.5}
+.km-rivs .km-riv{vector-effect:non-scaling-stroke}
+.km-cl{display:inline-flex;align-items:center;gap:5px;margin-left:auto;font-size:12px;color:#bdb9b1}
+.km-cl i{display:inline-block;width:14px;height:10px;border-radius:3px;margin-left:6px}
+.km-cl .z1{background:#3a2b1e}.km-cl .z2{background:#5b3e20}.km-cl .z3{background:#87571f}.km-cl .z4{background:#b8741f}
+.km-zb{position:absolute;right:14px;bottom:44px;z-index:2;display:flex;flex-direction:column;gap:6px}
+.km-zb button{width:38px;height:38px;border-radius:12px;border:1px solid rgba(242,201,138,.35);background:rgba(18,18,22,.8);color:#f2c98a;font:600 20px/1 Inter,sans-serif;cursor:pointer;backdrop-filter:blur(8px)}
+.km-zb button:hover{background:#e9b36b;color:#16110a}
+.km-src{position:absolute;left:14px;bottom:8px;margin:0;font-size:10.5px;color:#8f9296;z-index:2}.km-src a{color:inherit;text-decoration:underline}
+.km-ctl{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:flex-end;margin-bottom:12px}.km-ctl .km-ty{margin-bottom:0}
+.km-f{display:flex;flex-wrap:wrap;gap:10px;margin-left:auto}
+.km-f label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mut);position:relative}
+.km-f select,.km-f input{font:inherit;font-size:14px;color:var(--ink);background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:9px 12px;min-width:240px;max-width:340px}
+.km-sg{position:absolute;top:100%;left:0;right:0;z-index:20;list-style:none;margin:4px 0 0;padding:6px;border-radius:14px;background:var(--surf);border:1px solid var(--line);box-shadow:0 14px 30px rgba(0,0,0,.3);max-height:320px;overflow:auto}
+.km-sg button{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;font:inherit;font-size:13.5px;color:var(--ink);background:none;border:0;border-radius:9px;padding:8px 10px;cursor:pointer}
+.km-sg button:hover{background:var(--surf2)}.km-sg small{color:var(--mut);white-space:nowrap}
+.km-mj{margin:0 0 12px;padding:10px 14px;border-radius:12px;background:rgba(233,179,107,.12);border:1px solid rgba(233,179,107,.35);font-size:14px}
+.km-mj button{margin-left:8px;border:0;background:none;color:var(--mut);cursor:pointer;font-size:14px}
+.km-tabs{display:flex;gap:6px}.km-tabs button{flex:1;font:inherit;font-size:13px;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--surf);color:var(--mut);cursor:pointer}
+.km-tabs button.on{background:var(--acc);border-color:var(--acc);color:#16110a}
+.km-rank[hidden]{display:none}.km-rank button.z0{opacity:.55}
+.km-rc{border-top:1px solid var(--line);padding-top:8px;margin-top:8px}
+.km-rc>button{display:flex;justify-content:space-between;width:100%;font:600 14px Inter,sans-serif;color:var(--ink);background:none;border:0;padding:4px 2px;cursor:pointer}.km-rc>button b{color:var(--acc)}
+.km-rc ul{max-height:none}
+.km-card small a{color:var(--acc)}
+@media(max-width:900px){.km-f{margin-left:0;width:100%}.km-f label{flex:1 1 100%}.km-f select,.km-f input{min-width:0;max-width:none;width:100%}.km-cl{margin-left:0}.km-zb{bottom:40px;right:10px}}
+.km-rg{fill-rule:evenodd}
+.km-src{background:rgba(13,14,18,.75);padding:2px 8px;border-radius:8px}
+@media(max-width:900px){
+ .km-ctl .km-ty{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -4px;padding:0 4px 2px}.km-ctl .km-ty::-webkit-scrollbar{display:none}
+ .km-ctl .km-ty button{white-space:nowrap;flex:0 0 auto}
+ .kmap{display:flex;flex-direction:column}
+ .km-top{position:static;order:-1;padding:12px 14px 4px;gap:10px;font-size:12px}.km-top b{font-size:16px}
+ .km-cl{width:100%;font-size:11px}
+ .km-zb{position:static;flex-direction:row;justify-content:flex-end;padding:6px 10px 0;order:2}
+ .km-zb button{width:34px;height:34px;font-size:18px}
+ .km-src{position:static;order:3;align-self:flex-start;margin:4px 10px 10px;background:none;padding:0}
+}
