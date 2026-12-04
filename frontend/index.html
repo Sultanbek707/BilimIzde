@@ -9,8 +9,8 @@
 <script>try{var t=localStorage.getItem('bz-theme')||'dark';document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='light'}</script>
 <meta name="description" content="BilimIzde: Қазақстан мен шетелдегі университеттер, мамандықтар, ҰБТ грант балдары, салыстыру, тест және AI кеңесші."><meta property="og:title" content="BilimIzde: университетіңді ізде, мамандығыңды тап"><meta property="og:type" content="website"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"BilimIzde","inLanguage":"kk","description":"Қазақстан мен шетелдегі университеттер мен мамандықтар порталы"}</script>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#111418"><link rel="apple-touch-icon" href="icon.svg">
-<link rel="stylesheet" href="css/style.css?v=20261204a">
-<script src="js/i18n.js?v=20261204a"></script>
+<link rel="stylesheet" href="css/style.css?v=20261204b">
+<script src="js/i18n.js?v=20261204b"></script>
 </head>
 <body>
 <aside class="rail" aria-label="Бөлімдер">
@@ -40,18 +40,20 @@
  <div class="search" role="search"><input id="q" placeholder="Шифр (B057), мамандық, ЖОО коды немесе қала" aria-label="Іздеу" oninput="if(CUR!=='#/search')go('#/search');filterData()"><button class="btn" onclick="go('#/search');filterData()">Іздеу</button></div>
  <div class="hints">Мысалы: <button onclick="hint('B057')">B057</button><button onclick="hint('Алматы')">Алматы</button><button onclick="hint('Медицина')">Медицина</button></div>
  <div class="count" id="count"></div></div>
- <div class="hr"><figure class="seek" id="seek" aria-label="Лупа BilimIzde ішіндегі мүмкіндіктерді өзі тауып көрсетеді"><svg viewBox="0 0 480 400" role="img" aria-label="Шоқжұлдыздан құралған студент қалпағы және жасырын белгілерді іздеп жүрген лупа"><defs><clipPath id="lc"><circle id="lcc" r="60" cx="240" cy="200"/></clipPath><radialGradient id="skg" cx="50%" cy="46%" r="55%"><stop offset="0" stop-color="#E9B36B" stop-opacity=".2"/><stop offset="1" stop-color="#E9B36B" stop-opacity="0"/></radialGradient></defs><circle cx="240" cy="190" r="196" fill="url(#skg)"/><g id="skBase" class="base"></g><g id="skTrail"></g><g clip-path="url(#lc)"><rect class="lp" width="480" height="400"/><g id="skLit" class="lit"></g></g><g id="skFx"></g><g id="lensG"><g class="orb"><circle class="halo" r="78"/><circle class="dash" r="70"/></g><circle class="ring" r="60"/><path class="hdl" d="M43 43 90 90"/><path class="gl" d="M-40 -28A49 49 0 0 1 -8 -49"/></g></svg><figcaption id="skCap"></figcaption></figure></div></div></section>
+ <div class="hr"><div class="hq"><a href="#/calc"><small>ҰБТ · 140</small><span data-i="hq1">Грантқа өтесің бе? Балыңды тексер</span><i>→</i></a><a href="#/test"><small>Тест</small><span data-i="hq2">Саған лайық мамандықты тап</span><i>→</i></a><a href="#/abroad"><small>World</small><span data-i="hq3">Шетелдік университеттер мен талаптар</span><i>→</i></a></div><a class="pcr" href="https://unsplash.com/photos/_kd5cxwZOK4" target="_blank" rel="noopener">Фото: Pang Yuhao / Unsplash</a></div></div></section>
 
 <section class="block" id="tiles"><div class="wrap"><div class="tiles">
-<a class="tile" href="#/majors"><small>01</small><h3>Мамандықтар</h3><b id="tM"></b><span>шифр, пән және балл бойынша</span><i>→</i></a>
-<a class="tile" href="#/universities"><small>02</small><h3>Университеттер</h3><b id="tU"></b><span>код, қала және грант балдары</span><i>→</i></a>
-<a class="tile" href="#/abroad"><small>03</small><h3>Шетелдік ЖОО</h3><b id="tF"></b><span>талаптар, баға, тарих</span><i>→</i></a>
-<a class="tile" href="#/calc"><small>04</small><h3>Грант есептегіш</h3><b>140</b><span>ҰБТ балыңызды тексеріңіз</span><i>→</i></a>
-<a class="tile" href="#/ai"><small>05</small><h3>AI кеңесші</h3><b>AI</b><span>ЖОО, мамандық және грант туралы сұрақтар</span><i>→</i></a></div></div></section>
+<a class="tile ph" href="#/majors" style="--ph:url(/img/photos/shelves.webp)"><small>01</small><h3>Мамандықтар</h3><b id="tM"></b><span>шифр, пән және балл бойынша</span><i>→</i></a>
+<a class="tile ph" href="#/universities" style="--ph:url(/img/photos/campus.webp)"><small>02</small><h3>Университеттер</h3><b id="tU"></b><span>код, қала және грант балдары</span><i>→</i></a>
+<a class="tile ph" href="#/abroad" style="--ph:url(/img/photos/grad-sky.webp)"><small>03</small><h3>Шетелдік ЖОО</h3><b id="tF"></b><span>талаптар, баға, тарих</span><i>→</i></a>
+<a class="tile ph" href="#/calc" style="--ph:url(/img/photos/library.webp)"><small>04</small><h3>Грант есептегіш</h3><b>140</b><span>ҰБТ балыңызды тексеріңіз</span><i>→</i></a>
+<a class="tile ph" href="#/ai" style="--ph:url(/img/photos/students.webp)"><small>05</small><h3>AI кеңесші</h3><b>AI</b><span>ЖОО, мамандық және грант туралы сұрақтар</span><i>→</i></a></div></div></section>
 <section class="band" id="analyzer"><div class="wrap calc">
  <div><h2>ҰБТ балыңызға қарай мүмкіндікті бағалаңыз</h2><p>Балыңызды енгізіп, бейіндік пәндер жұбын таңдаңыз. Балыңыз 2026 жылғы өту балынан асатын мамандықтарды және түсуге болатын университеттерді көрсетеміз.</p></div>
  <div><div class="row"><input type="number" id="score" min="0" max="140" placeholder="ҰБТ балы, мысалы 110" aria-label="ҰБТ балы"><button class="btn" onclick="calc()">Тексеру</button></div></div><div id="calcOut" aria-live="polite"></div>
 </div></section>
+
+<section class="pban"><div class="pb-in"><p class="pb-k">BilimIzde</p><h2 data-i="pb1">Болашағың бүгінгі таңдаудан басталады</h2><p data-i="pb2">Мамандықты қызығушылығыңа қарай таңда, ал ЖОО-ны дерекке сүйеніп сал.</p><a class="btn" href="#/test" data-i="pb3">Мамандық тестін бастау</a></div><a class="pcr" href="https://unsplash.com/photos/TB5HpfJf7mA" target="_blank" rel="noopener">Фото: Vitaly Gariev / Unsplash</a></section>
 
 <section class="block" id="how"><div class="wrap"><div class="head"><h2>Түсудің бес қадамы</h2></div>
 <ol class="steps">
@@ -96,6 +98,6 @@
 <div class="fc"><h4 data-i="fCon">Кері байланыс</h4><a href="#/club" data-i="fBug">Қате таптыңыз ба? Пікір қалдырыңыз</a><a href="#/faq" data-i="fFaq">Жиі қойылатын сұрақтар</a></div>
 </div><div class="wrap fb"><span>© 2026 BilimIzde</span><span data-i="fUpd">Деректер: univision.kz, ҚР Ғылым және жоғары білім министрлігі, ЖОО ресми сайттары · 2026</span></div></footer>
 
-<script src="js/api.js?v=20261204a"></script>
+<script src="js/api.js?v=20261204b"></script>
 </body>
 </html>
