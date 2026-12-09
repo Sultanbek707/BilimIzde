@@ -1070,13 +1070,13 @@ body{background-image:radial-gradient(70rem 36rem at 88% -12%,rgba(233,179,107,.
 @keyframes hs-split{from{clip-path:inset(50% 0 50% 0)}to{clip-path:inset(0 0 0 0)}}
 @keyframes hs-zoom{from{opacity:0;filter:blur(18px) brightness(1.35);scale:1.18}to{opacity:1;filter:none;scale:1}}
 @keyframes hs-slide{from{clip-path:inset(0 0 0 100%);translate:14% 0}to{clip-path:inset(0 0 0 0);translate:0 0}}
-.hs-nav{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;gap:6px;z-index:3}
-.hs-nav button{width:36px;padding:8px 0;border:0;background:none;cursor:pointer}
-.hs-nav button i{position:relative;display:block;height:3px;border-radius:3px;overflow:hidden;background:rgba(255,255,255,.28);transition:background .2s}
-.hs-nav button i::after{content:"";position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left}
-.hs-nav button:hover i{background:rgba(255,255,255,.5)}
-.hs-nav button.on i::after{animation:hs-prog 10s linear forwards}
-.hs-nav button:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:4px}
-@keyframes hs-prog{to{transform:scaleX(1)}}
-@media(max-width:900px){.hs-nav{bottom:10px}.hs-nav button{width:26px}}
-@media(prefers-reduced-motion:reduce){.hs-nav button.on i::after{animation:none;transform:none}}
+
+
+
+
+
+
+
+
+
+

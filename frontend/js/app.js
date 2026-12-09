@@ -504,7 +504,7 @@ const RGI={};const regOf=c=>{if(c in RGI)return RGI[c];const p=CITY[c];if(!p||!(
 const RN=k=>{const r=(window.KZR||[]).find(x=>x.k===k);return r?r.n[{ru:1,en:2}[document.documentElement.lang]||0]:k};
 const MUset=c=>{const m=(window.MU||{})[c];if(!m)return null;const y=Object.keys(m).sort().pop();return{y,s:new Set((m[y]||[]).map(r=>r[0]))}};
 P.map=e=>{
-if(!window.KZR){e.innerHTML=`<p class="km-intro">${KT('Карта жүктеліп жатыр…','Карта загружается…','Loading the map…')}</p>`;if(!P.map._l){P.map._l=1;const s=document.createElement('script');s.src='js/kzmap.js?v=20261209d';s.onload=()=>{if(document.body.dataset.page==='map')P.map(e)};s.onerror=()=>{window.KZR=[];if(document.body.dataset.page==='map')P.map(e)};document.head.append(s)}return}
+if(!window.KZR){e.innerHTML=`<p class="km-intro">${KT('Карта жүктеліп жатыр…','Карта загружается…','Loading the map…')}</p>`;if(!P.map._l){P.map._l=1;const s=document.createElement('script');s.src='js/kzmap.js?v=20261209e';s.onload=()=>{if(document.body.dataset.page==='map')P.map(e)};s.onerror=()=>{window.KZR=[];if(document.body.dataset.page==='map')P.map(e)};document.head.append(s)}return}
 const CK=u=>u.city_kk||u.city,TY=[...new Set(universities.map(u=>u.type))].filter(Boolean),MS=S.mj?MUset(S.mj):null;
 const UL=universities.filter(u=>(!S.mt||u.type===S.mt)&&(!MS||MS.s.has(u.code))),cnt={},by={};UL.forEach(u=>{const c=CK(u);cnt[c]=(cnt[c]||0)+1;(by[c]=by[c]||[]).push(u)});
 const CN={};universities.forEach(u=>{CN[CK(u)]=u.city});const cn=c=>CN[c]||c;
@@ -644,18 +644,14 @@ const L=document.documentElement.lang||'kk',RM=matchMedia('(prefers-reduced-moti
 const FX=['fx-iris','fx-wipe','fx-zoom','fx-split','fx-slide'];
 const box=document.createElement('span');box.className='hs';box.setAttribute('aria-hidden','true');hg.append(box);
 const els=S.map(s=>{const i=document.createElement('i');i.style.backgroundPosition=s[3];box.append(i);return i});
-const nav=document.createElement('div');nav.className='hs-nav';nav.setAttribute('role','group');nav.setAttribute('aria-label',{kk:'Басты бет суреттері',ru:'Фото на главной',en:'Home photos'}[L]||'Басты бет суреттері');
-nav.innerHTML=S.map((s,j)=>`<button type="button" aria-label="${({kk:'Сурет',ru:'Фото',en:'Photo'}[L]||'Сурет')+' '+(j+1)+' / '+S.length}"><i></i></button>`).join('');hg.append(nav);const dots=[...nav.children];
-const cr=hg.querySelector('.pcr');let k=-1,f=0,t=null,want=-1,pt=null;
+let k=-1,f=0,t=null,want=-1,pt=null;
 const pre=n=>new Promise(r=>{const e=els[n];if(e.dataset.ok)return r();const im=new Image();im.onload=im.onerror=()=>{e.style.backgroundImage='url('+src(S[n])+')';e.dataset.ok=1;r()};im.src=src(S[n])});
 const show=n=>{if(n===k||n===want)return;want=n;pre(n).then(()=>{if(want!==n)return;want=-1;const prev=k>=0?els[k]:null;clearTimeout(pt);
  els.forEach(e=>{e.classList.remove('on','prev',...FX);if(e===prev)e.classList.add('prev')});const e=els[n];void e.offsetWidth;e.classList.add('on');
  if(prev&&!RM){e.style.setProperty('--cx',Math.round(30+Math.random()*40)+'%');e.style.setProperty('--cy',Math.round(30+Math.random()*30)+'%');e.classList.add(FX[f++%FX.length])}
- k=n;dots.forEach((d,j)=>{d.classList.toggle('on',j===n);d.setAttribute('aria-current',j===n?'true':'false')});
- if(cr){cr.href='https://unsplash.com/photos/'+S[n][1];cr.innerHTML='<span data-i="pho">'+(L==='en'?'Photo':'Фото')+'</span>: '+S[n][2]+' / Unsplash'}
+ k=n;
  pt=setTimeout(()=>{if(prev)prev.classList.remove("prev")},1700);pre((n+1)%S.length)})};
 const tick=()=>{clearTimeout(t);if(RM)return;t=setTimeout(()=>{const p=document.body.dataset.page;if(!document.hidden&&(p==='home'||p==='search'))show((k+1)%S.length);tick()},10000)};
-nav.onclick=e=>{const b=e.target.closest("button");if(!b)return;show(dots.indexOf(b));tick()};nav.addEventListener("pointerover",e=>{const b=e.target.closest("button");if(b)pre(dots.indexOf(b))});
 show(0);tick()})();
 (()=>{const PH={majors:'shelves',universities:'campus',abroad:'pg-abroad',ai:'pg-ai',test:'pg-test',compare:'pg-compare',map:'pg-map',admit:'pg-admit',grants:'pg-grants',faq:'pg-faq',club:'pg-club',fav:'shelves',plan:'pg-plan',unt:'pg-unt',about:'lecture',results:'pg-results',news:'pg-news'};
 const b=document.body,up=()=>{const f=PH[b.dataset.page];b.classList.toggle('pgb',!!f);if(f)b.style.setProperty('--pg','url(/img/photos/'+f+'.webp)');else b.style.removeProperty('--pg')};
