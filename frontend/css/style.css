@@ -1083,3 +1083,60 @@ body{background-image:radial-gradient(70rem 36rem at 88% -12%,rgba(233,179,107,.
  .rail .rlogo{width:clamp(34px,calc(var(--rs) * .95),48px);height:clamp(34px,calc(var(--rs) * .95),48px)}
  .rail .rlogo svg{width:82%;height:82%}
 }
+
+/* ===== Бірыңғай тізім карточкалары: ЖОО, мамандықтар, ЖОО бетіндегі мамандықтар (2026-12-09) ===== */
+.lcl{display:grid;gap:10px;margin-top:6px}
+.lcl.tp{margin:8px 0 14px}
+.lc{--g:#E9B36B;--sj:#6FCF97;--crc:#C3A6FF;--bl:#8FB6FF;position:relative;display:grid;grid-template-columns:64px minmax(0,1fr) auto 38px;align-items:center;gap:18px;padding:14px 16px 14px 14px;
+ border:1px solid var(--line);border-radius:18px;color:inherit;text-decoration:none;cursor:pointer;overflow:hidden;isolation:isolate;
+ background:linear-gradient(120deg,color-mix(in srgb,var(--surf2) 94%,var(--g) 6%),var(--surf) 60%);
+ transition:transform .22s cubic-bezier(.2,.7,.2,1),border-color .22s,box-shadow .22s;animation:lc-in .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0) * 35ms)}
+.lc::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:linear-gradient(var(--g),color-mix(in srgb,var(--g) 10%,transparent));transform:scaleY(0);transform-origin:top;transition:transform .3s}
+.lc::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(420px 120px at 0% 50%,color-mix(in srgb,var(--g) 12%,transparent),transparent 70%);opacity:0;transition:opacity .3s}
+.lc:hover,.lc:focus-visible{transform:translateY(-2px);border-color:color-mix(in srgb,var(--g) 45%,var(--line));box-shadow:0 16px 36px -20px color-mix(in srgb,var(--g) 70%,transparent)}
+.lc:hover::before,.lc:focus-visible::before{transform:scaleY(1)}.lc:hover::after,.lc:focus-visible::after{opacity:1}
+.lc:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+.lc-b{position:relative;display:grid;place-items:center;width:64px;height:64px;border-radius:16px;font:800 15px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.02em;color:var(--g);
+ background:color-mix(in srgb,var(--g) 13%,transparent);border:1px solid color-mix(in srgb,var(--g) 30%,transparent);transition:transform .25s}
+.lc:hover .lc-b{transform:rotate(-4deg) scale(1.05)}
+.lc-b.logo{background:#fff;border-color:transparent;box-shadow:0 6px 16px -8px rgba(0,0,0,.5)}
+.lc-b.logo .lg{width:64px;height:64px;border-radius:16px}
+.lc-b.logo em{position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);font:800 10.5px ui-monospace,Menlo,Consolas,monospace;font-style:normal;padding:2px 7px;border-radius:7px;color:var(--g);background:var(--bg);border:1px solid color-mix(in srgb,var(--g) 40%,transparent);white-space:nowrap}
+.lc-m{min-width:0}
+.lc-m h3{margin:0;font-size:16.5px;font-weight:650;line-height:1.32;color:var(--ink)}
+.lc-tg{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.lc-tg:empty{display:none}
+.lc-tg span{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:500;line-height:1.3;padding:4px 10px;border-radius:999px;color:var(--mut);background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.lc-tg span svg{width:13px;height:13px;flex:none}
+.lc-tg .sj{color:var(--sj);background:color-mix(in srgb,var(--sj) 13%,transparent)}
+.lc-tg .cr{color:var(--crc);background:color-mix(in srgb,var(--crc) 14%,transparent)}
+.lc-tg .ct{color:var(--ink)}
+.lc-s{display:flex;gap:8px}
+.lc-st{display:grid;justify-items:center;align-content:center;min-width:92px;padding:8px 12px;border-radius:14px;text-align:center;border:1px solid var(--line);background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.lc-st small{font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);white-space:nowrap}
+.lc-st b{font-size:21px;font-weight:750;line-height:1.2;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
+.lc-st i{font-style:normal;font-size:10.5px;color:var(--mut)}
+.lc-st.own{border-color:color-mix(in srgb,var(--sj) 40%,transparent);background:color-mix(in srgb,var(--sj) 10%,transparent)}.lc-st.own b{color:var(--sj)}
+.lc-st.gr{border-color:color-mix(in srgb,var(--bl) 40%,transparent);background:color-mix(in srgb,var(--bl) 11%,transparent)}.lc-st.gr b{color:var(--bl)}
+.lc-st.no b{color:var(--mut);font-weight:500}
+.lc-go{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;color:var(--mut);border:1px solid var(--line);transition:background .22s,color .22s,border-color .22s,transform .22s}
+.lc-go svg{width:17px;height:17px}.lc-go.off{border:0}
+.lc:hover .lc-go{color:#14110b;background:var(--g);border-color:var(--g);transform:translateX(3px)}
+div.lc:not([role]){cursor:default}
+@keyframes lc-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+[data-theme=light] .lc{--g:#B7791F;--sj:#16733F;--crc:#6B3FB8;--bl:#2457C5;background:linear-gradient(120deg,#fff,color-mix(in srgb,#fff 94%,var(--g) 6%))}
+[data-theme=light] .lc-b.logo{box-shadow:0 4px 12px -6px rgba(0,0,0,.25);border:1px solid var(--line)}
+[data-theme=light] .lc:hover .lc-go{color:#fff}
+@media(max-width:760px){
+ .lc{grid-template-columns:52px minmax(0,1fr);gap:8px 14px;padding:14px}
+ .lc-b,.lc-b.logo .lg{width:52px;height:52px;border-radius:14px;font-size:13px}
+ .lc-b{grid-row:span 2;align-self:start}
+ .lc-s{grid-column:2}.lc-st{min-width:0;flex:1;padding:6px 10px}.lc-st b{font-size:18px}
+ .lc-go{display:none}
+ .lc-m h3{font-size:15.5px}
+}
+@media(prefers-reduced-motion:reduce){.lc{animation:none;transition:none}.lc:hover{transform:none}.lc:hover .lc-b{transform:none}}
+.lc-m h3{text-transform:none!important;letter-spacing:normal!important;font-family:Inter,"Noto Sans",system-ui,sans-serif!important;font-size:16.5px!important;margin:0!important}@media(max-width:760px){.lc-m h3{font-size:15.5px!important}}
+/* ЖОО карточкасы: код логотиптің жанында бөлек, грант балдары тек ЖОО бетінде */
+.lc.lc-u{grid-template-columns:64px auto minmax(0,1fr) 38px}
+.lc-cd{display:grid;place-items:center;min-width:62px;height:38px;padding:0 12px;border-radius:12px;font:800 14px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.03em;color:var(--g);background:color-mix(in srgb,var(--g) 12%,transparent);border:1px solid color-mix(in srgb,var(--g) 30%,transparent)}
+@media(max-width:760px){.lc.lc-u{grid-template-columns:52px minmax(0,1fr);gap:6px 14px}.lc.lc-u .lc-b{grid-row:span 2}.lc.lc-u .lc-cd{justify-self:start;min-width:0;height:26px;padding:0 9px;border-radius:9px;font-size:12px}}
