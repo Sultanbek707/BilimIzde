@@ -1140,3 +1140,73 @@ div.lc:not([role]){cursor:default}
 .lc.lc-u{grid-template-columns:64px auto minmax(0,1fr) 38px}
 .lc-cd{display:grid;place-items:center;min-width:62px;height:38px;padding:0 12px;border-radius:12px;font:800 14px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.03em;color:var(--g);background:color-mix(in srgb,var(--g) 12%,transparent);border:1px solid color-mix(in srgb,var(--g) 30%,transparent)}
 @media(max-width:760px){.lc.lc-u{grid-template-columns:52px minmax(0,1fr);gap:6px 14px}.lc.lc-u .lc-b{grid-row:span 2}.lc.lc-u .lc-cd{justify-self:start;min-width:0;height:26px;padding:0 9px;border-radius:9px;font-size:12px}}
+
+/* ===== Телефон нұсқасы: қосымша сияқты (2026-12-09). Тек 760 px-тен тар экранда ===== */
+.mtab,.msh,.mhome{display:none}
+@media(max-width:760px){
+ :root{--tabh:64px}
+ body{padding-bottom:calc(var(--tabh) + env(safe-area-inset-bottom,0px) + 8px)}
+ /* жұқа жоғарғы панель */
+ header{margin:8px 10px 0;top:8px;border-radius:14px}
+ header .wrap{padding-top:8px!important;padding-bottom:8px!important;row-gap:0!important}
+ header nav,header .pill{display:none!important}
+ header .logo{font-size:19px}header .logo .lm svg{width:30px;height:30px}
+ header #lang,header #theme{height:40px;min-height:40px}
+ /* төменгі панель */
+ .mtab{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:70;height:calc(var(--tabh) + env(safe-area-inset-bottom,0px));padding:6px 4px env(safe-area-inset-bottom,0px);
+  background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border-top:1px solid var(--line)}
+ .mtab>a,.mtab>button{display:grid;justify-items:center;align-content:center;gap:3px;min-height:52px;padding:0;border:0;background:none;color:var(--mut);font:500 11px/1.1 Inter,'Noto Sans',system-ui,sans-serif;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;position:relative}
+ .mtab span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 2px}
+ .mtab svg{width:24px;height:24px;transition:transform .2s}
+ .mtab .on{color:var(--gold,#E9B36B);font-weight:650}
+ .mtab .on svg{transform:translateY(-1px)}
+ .mtab .on::before{content:"";position:absolute;top:-6px;left:50%;width:28px;height:3px;border-radius:0 0 3px 3px;background:currentColor;transform:translateX(-50%)}
+ .mtab>:focus-visible{outline:2px solid var(--gold,#E9B36B);outline-offset:-2px;border-radius:12px}
+ /* «Тағы» парағы */
+ .msh{display:block;position:fixed;inset:0;z-index:80}
+ .msh[hidden]{display:none}
+ .msh-bg{position:absolute;inset:0;background:rgba(0,0,0,.5);opacity:0;transition:opacity .22s}
+ .msh-p{position:absolute;left:0;right:0;bottom:0;max-height:86vh;overflow:auto;padding:8px 16px calc(20px + env(safe-area-inset-bottom,0px));border-radius:24px 24px 0 0;background:var(--dlg,var(--bg));border-top:1px solid var(--line);transform:translateY(100%);transition:transform .24s cubic-bezier(.2,.8,.2,1);box-shadow:0 -20px 50px -20px rgba(0,0,0,.5)}
+ .msh.on .msh-bg{opacity:1}.msh.on .msh-p{transform:none}
+ .msh-hd{display:block;width:40px;height:5px;border-radius:5px;margin:2px auto 10px;background:var(--line)}
+ .msh-t{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+ .msh-t h2{margin:0;font:700 19px/1.2 Inter,'Noto Sans',system-ui,sans-serif!important;text-transform:none!important;letter-spacing:0!important}
+ .msh-x{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}.msh-x svg{width:20px;height:20px}
+ html.msh-lock{overflow:hidden}
+ /* қызметтер торы */
+ .msv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 8px}
+ .msv a{display:grid;justify-items:center;gap:7px;text-decoration:none;color:var(--ink);-webkit-tap-highlight-color:transparent}
+ .msv-i{position:relative;display:grid;place-items:center;width:100%;max-width:68px;aspect-ratio:1;border-radius:20px;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);border:1px solid color-mix(in srgb,var(--c) 22%,transparent);transition:transform .15s}
+ .msv a:active .msv-i{transform:scale(.93)}
+ .msv-i svg{width:28px;height:28px}
+ .msv-i em{position:absolute;top:-8px;right:-6px;font:700 9.5px/1 Inter,sans-serif;font-style:normal;padding:4px 6px;border-radius:6px;background:#22A55B;color:#fff;letter-spacing:.02em}
+ .msv b{font:500 12.5px/1.25 Inter,'Noto Sans',system-ui,sans-serif;text-align:center;overflow-wrap:anywhere}
+ .msv .h0{--c:#E9B36B}.msv .h1{--c:#7FB0FF}.msv .h2{--c:#5FD497}.msv .h3{--c:#C3A6FF}
+ [data-theme=light] .msv .h0{--c:#A86A10}[data-theme=light] .msv .h1{--c:#2457C5}[data-theme=light] .msv .h2{--c:#16733F}[data-theme=light] .msv .h3{--c:#6B3FB8}
+ /* басты бет */
+ .mhome{display:block;margin-top:18px}
+ body:not([data-page=home]) .mhome{display:none}
+ .hero p,.hero .hints,.hero .count,.hero .hr,.hero .badge{display:none!important}
+ #tiles,.pban{display:none!important}
+ .hero h1{text-transform:none!important;font-weight:700!important;font-size:26px!important;line-height:1.15!important;letter-spacing:-.01em!important;max-width:none!important}
+ .msc{padding:16px;border-radius:20px;background:var(--surf2);border:1px solid var(--line)}
+ .msc label{display:block;font:700 17px/1.25 Inter,'Noto Sans',system-ui,sans-serif;color:var(--ink);margin-bottom:10px}
+ .msc-r{display:flex;gap:8px}
+ .msc input{flex:1;min-width:0;height:52px;padding:0 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:700 20px Inter,sans-serif}
+ .msc input:focus{outline:none;border-color:var(--gold,#E9B36B)}
+ .msc .btn{height:52px;padding:0 18px;border-radius:14px;font-size:15px}
+ .msc small{display:block;margin-top:8px;font-size:12.5px;color:var(--mut);line-height:1.4}
+ .msv-h{margin:24px 0 14px!important;font:700 19px/1.2 Inter,'Noto Sans',system-ui,sans-serif!important;text-transform:none!important;letter-spacing:0!important;color:var(--ink)}
+ /* барлық беттерге ортақ: оқылатын тақырып, iPhone үлкейтпейтін өріс, ұсақ жазусыз */
+ .head h2,.band h2,.detail h3,.pban h2{text-transform:none!important;font-weight:700!important;font-size:clamp(22px,6.6vw,28px)!important;line-height:1.15!important;letter-spacing:-.01em!important}
+ input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:max(16px,1em)!important}
+ .lc-st small{font-size:11px;letter-spacing:.03em}.lc-st i{font-size:11.5px}
+ /* жылжыған кезде нәтижеге апару үшін */
+ html{scroll-padding-top:72px}
+}
+@media(max-width:760px) and (prefers-reduced-motion:reduce){.msh-p,.msh-bg,.mtab svg,.msv-i{transition:none}}
+@media(max-width:760px){
+ .mhome{margin:0;padding:6px 0 10px}.mhome .wrap{padding:0 16px}
+ .msv b{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;overflow-wrap:normal;letter-spacing:-.01em}
+ .hero{padding-bottom:18px!important}
+}

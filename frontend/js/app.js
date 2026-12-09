@@ -463,7 +463,7 @@ $('theme').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?
 const LS={g(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},s(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const X={test:'Мамандық таңдау тесті',compare:'ЖОО салыстыру',map:'Университеттер картасы',admit:'Құжат чек-парағы және күнтізбе',grants:'Грант және шәкіртақы',faq:'Жиі қойылатын сұрақтар',club:'Пікірлер мен әңгімелер',fav:'Таңдаулылар',plan:'Менің жоспарым',unt:'Ұлттық бірыңғай тестілеу (ҰБТ)',about:'Сайт туралы',results:'Өткен жылдардың грант нәтижелері',news:'ЖОО жаңалықтары'};
 const NAV={test:'Мамандық тесті',compare:'Салыстыру',map:'Карта',admit:'Құжаттар',grants:'Гранттар',faq:'Сұрақ-жауап',club:'Пікірлер',fav:'Таңдаулылар',plan:'Жоспарым',unt:'ҰБТ',about:'Сайт туралы',results:'Өткен жылдар',news:'Жаңалықтар'};
-const T={ru:{calc:'Расчёт гранта',majors:'Специальности',universities:'Университеты',abroad:'Зарубежные вузы',ai:'AI-советник',test:'Тест профориентации',compare:'Сравнение',map:'Карта',admit:'Документы',grants:'Гранты',faq:'Вопросы и ответы',club:'Отзывы',fav:'Избранное',plan:'Мой план',unt:'ЕНТ',about:'О сайте',results:'Прошлые годы',news:'Новости'},en:{calc:'Grant calculator',majors:'Majors',universities:'Universities',abroad:'Study abroad',ai:'AI advisor',test:'Major quiz',compare:'Compare',map:'Map',admit:'Documents',grants:'Grants',faq:'Questions',club:'Reviews',fav:'Favorites',plan:'My plan',unt:'UNT',about:'About',results:'Past years',news:'News'}};
+const T={ru:{calc:'Расчёт гранта',majors:'Специальности',universities:'Университеты',abroad:'Зарубежные вузы',ai:'AI-советник',test:'Тест профориентации',compare:'Сравнение',map:'Карта',admit:'Документы',grants:'Гранты',faq:'Вопросы и ответы',club:'Отзывы',fav:'Избранное',plan:'Мой план',unt:'ЕНТ',about:'О сайте',results:'Итоги',news:'Новости'},en:{calc:'Grant calculator',majors:'Majors',universities:'Universities',abroad:'Study abroad',ai:'AI advisor',test:'Major quiz',compare:'Compare',map:'Map',admit:'Documents',grants:'Grants',faq:'Questions',club:'Reviews',fav:'Favorites',plan:'My plan',unt:'UNT',about:'About',results:'Results',news:'News'}};
 Object.assign(PG,X);SEC.push(['#x',Object.keys(X)]);
 const P={},H=t=>t;const TT={ru:{test:'Тест по выбору специальности',compare:'Сравнение',map:'Карта вузов',admit:'Документы и календарь',grants:'Гранты и стипендии',faq:'Частые вопросы',club:'Отзывы и истории',fav:'Избранное',plan:'Мой план поступления',unt:'Единое национальное тестирование (ЕНТ)',about:'О сайте',results:'Итоги грантов прошлых лет',news:'Новости вузов'},en:{test:'Major finder quiz',compare:'Compare',map:'University map',admit:'Documents & calendar',grants:'Grants & scholarships',faq:'FAQ',club:'Reviews & stories',fav:'Favorites',plan:'My admission plan',unt:'Unified National Testing (UNT)',about:'About the site',results:'Past grant results',news:'University news'}};
 const XI={"test": "<path d=\"M9 6h11M9 12h11M9 18h11\"/><path d=\"M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2\"/>", "compare": "<rect x=\"3.5\" y=\"4\" width=\"7\" height=\"16\" rx=\"1.5\"/><rect x=\"13.5\" y=\"4\" width=\"7\" height=\"16\" rx=\"1.5\"/>", "map": "<path d=\"M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z\"/><circle cx=\"12\" cy=\"10\" r=\"2.4\"/>", "admit": "<path d=\"M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z\"/><path d=\"M14 3v5h5M9 13h6M9 17h4\"/>", "grants": "<circle cx=\"12\" cy=\"9\" r=\"5.5\"/><path d=\"M8.5 13.3 7 21l5-2.6 5 2.6-1.5-7.7\"/>", "faq": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M9.6 9.4a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.7M12 17h.01\"/>", "club": "<path d=\"M20 15a2 2 0 0 1-2 2H8l-4 3.5V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2z\"/>", "fav": "<path d=\"M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z\"/>", "plan": "<rect x=\"5\" y=\"4.5\" width=\"14\" height=\"16\" rx=\"2\"/><path d=\"M9 3.5h6v3H9zM8.5 11h7M8.5 15h5\"/>", "unt": "<path d=\"M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17v3z\"/><path d=\"M14.5 7.5l2 2\"/>", "about": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 11v5.5M12 7.8h.01\"/>", "results": "<path d=\"M4 20h16\"/><path d=\"M7 16v-5M12 16V6M17 16v-8\"/>"};
@@ -505,7 +505,7 @@ const RGI={};const regOf=c=>{if(c in RGI)return RGI[c];const p=CITY[c];if(!p||!(
 const RN=k=>{const r=(window.KZR||[]).find(x=>x.k===k);return r?r.n[{ru:1,en:2}[document.documentElement.lang]||0]:k};
 const MUset=c=>{const m=(window.MU||{})[c];if(!m)return null;const y=Object.keys(m).sort().pop();return{y,s:new Set((m[y]||[]).map(r=>r[0]))}};
 P.map=e=>{
-if(!window.KZR){e.innerHTML=`<p class="km-intro">${KT('Карта жүктеліп жатыр…','Карта загружается…','Loading the map…')}</p>`;if(!P.map._l){P.map._l=1;const s=document.createElement('script');s.src='js/kzmap.js?v=20261209h';s.onload=()=>{if(document.body.dataset.page==='map')P.map(e)};s.onerror=()=>{window.KZR=[];if(document.body.dataset.page==='map')P.map(e)};document.head.append(s)}return}
+if(!window.KZR){e.innerHTML=`<p class="km-intro">${KT('Карта жүктеліп жатыр…','Карта загружается…','Loading the map…')}</p>`;if(!P.map._l){P.map._l=1;const s=document.createElement('script');s.src='js/kzmap.js?v=20261209j';s.onload=()=>{if(document.body.dataset.page==='map')P.map(e)};s.onerror=()=>{window.KZR=[];if(document.body.dataset.page==='map')P.map(e)};document.head.append(s)}return}
 const CK=u=>u.city_kk||u.city,TY=[...new Set(universities.map(u=>u.type))].filter(Boolean),MS=S.mj?MUset(S.mj):null;
 const UL=universities.filter(u=>(!S.mt||u.type===S.mt)&&(!MS||MS.s.has(u.code))),cnt={},by={};UL.forEach(u=>{const c=CK(u);cnt[c]=(cnt[c]||0)+1;(by[c]=by[c]||[]).push(u)});
 const CN={};universities.forEach(u=>{CN[CK(u)]=u.city});const cn=c=>CN[c]||c;
@@ -667,3 +667,50 @@ const hide=()=>{if(cur)cur.removeAttribute('aria-describedby');cur=null;tip.clas
 rail.addEventListener('pointerover',e=>{const a=e.target.closest('[data-tip]');if(a&&a!==cur)show(a)});
 rail.addEventListener('pointerleave',hide);rail.addEventListener('focusin',e=>{const a=e.target.closest('[data-tip]');if(a)show(a)});rail.addEventListener('focusout',hide);
 rail.addEventListener('scroll',hide,{passive:true});rail.addEventListener('click',hide);addEventListener('resize',hide);addEventListener('keydown',e=>{if(e.key==='Escape')hide()})})();
+
+/* === Телефон нұсқасы: төменгі панель, «Тағы» парағы, басты беттегі «Қызметтер» торы (2026-12-09) === */
+(()=>{
+const L=document.documentElement.lang==='ru'?'ru':document.documentElement.lang==='en'?'en':'kk';
+const N={kk:{calc:'Есептегіш',majors:'Мамандықтар',universities:'ЖОО-лар',abroad:'Шетел',results:'Нәтижелер',news:'Жаңалықтар',ai:'AI кеңесші',test:'Тест',unt:'ҰБТ',grants:'Гранттар',plan:'Жоспарым',compare:'Салыстыру',map:'Карта',admit:'Құжаттар',faq:'Сұрақтар',club:'Пікірлер'},
+ ru:{calc:'Расчёт',majors:'Специальности',universities:'Вузы',abroad:'Зарубеж',results:'Итоги',news:'Новости',ai:'AI-советник',test:'Тест',unt:'ЕНТ',grants:'Гранты',plan:'Мой план',compare:'Сравнение',map:'Карта',admit:'Документы',faq:'Вопросы',club:'Отзывы'},
+ en:{calc:'Calculator',majors:'Majors',universities:'Universities',abroad:'Abroad',results:'Results',news:'News',ai:'AI advisor',test:'Quiz',unt:'UNT',grants:'Grants',plan:'My plan',compare:'Compare',map:'Map',admit:'Documents',faq:'FAQ',club:'Reviews'}}[L];
+const W={kk:{home:'Басты',calc:'Есептегіш',majors:'Мамандық',universities:'ЖОО',more:'Тағы',all:'Барлық бөлімдер',svc:'Қызметтер',q:'Грантқа өтесің бе?',ph:'ҰБТ балың',go:'Тексеру',new:'Жаңа',close:'Жабу',hint:'Балыңды енгіз – 2026 жылғы өту балдарымен салыстырамыз'},
+ ru:{home:'Главная',calc:'Расчёт',majors:'Специальн.',universities:'Вузы',more:'Ещё',all:'Все разделы',svc:'Сервисы',q:'Пройдёшь на грант?',ph:'Твой балл ЕНТ',go:'Проверить',new:'Новое',close:'Закрыть',hint:'Введи балл – сравним с проходными баллами 2026 года'},
+ en:{home:'Home',calc:'Calculator',majors:'Majors',universities:'Universities',more:'More',all:'All sections',svc:'Services',q:'Will you get a grant?',ph:'Your UNT score',go:'Check',new:'New',close:'Close',hint:'Enter your score – we compare it with 2026 passing scores'}}[L];
+const ORD=['calc','majors','universities','abroad','results','news','ai','test','unt','grants','plan','compare','map','admit','faq','club'];
+const HUE={calc:0,majors:0,universities:0,abroad:0,results:1,news:1,ai:1,test:1,unt:2,grants:2,plan:2,compare:2,map:3,admit:3,faq:3,club:3};
+const NEW=new Set(['results','news']);
+const ico=k=>{const s=document.querySelector(`.rnav a[href="#/${k}"] svg`);return s?`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${s.innerHTML}</svg>`:''};
+const grid=()=>`<div class="msv">${ORD.map(k=>`<a href="#/${k}" class="h${HUE[k]}"><span class="msv-i">${ico(k)}${NEW.has(k)?`<em>${W.new}</em>`:''}</span><b>${N[k]}</b></a>`).join('')}</div>`;
+const I={home:'<path d="M3.5 10.5 12 4l8.5 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-4v-6h-6v6H5A1.5 1.5 0 0 1 3.5 19z"/>',more:'<circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/>'};
+const sv=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+/* төменгі панель */
+const tb=document.createElement('nav');tb.className='mtab';tb.setAttribute('aria-label',W.all);
+tb.innerHTML=`<a href="#/" data-k="home">${sv(I.home)}<span>${W.home}</span></a><a href="#/calc" data-k="calc">${ico('calc')}<span>${W.calc}</span></a><a href="#/majors" data-k="majors">${ico('majors')}<span>${W.majors}</span></a><a href="#/universities" data-k="universities">${ico('universities')}<span>${W.universities}</span></a><button type="button" data-k="more" aria-haspopup="dialog" aria-expanded="false">${sv(I.more)}<span>${W.more}</span></button>`;
+document.body.append(tb);
+/* «Тағы» парағы */
+const sh=document.createElement('div');sh.className='msh';sh.hidden=true;
+sh.innerHTML=`<div class="msh-bg" data-x></div><div class="msh-p" role="dialog" aria-modal="true" aria-label="${W.all}"><i class="msh-hd" aria-hidden="true"></i><div class="msh-t"><h2>${W.all}</h2><button type="button" class="msh-x" data-x aria-label="${W.close}">${sv('<path d="M6 6l12 12M18 6 6 18"/>')}</button></div>${grid()}</div>`;
+document.body.append(sh);
+const mb=tb.querySelector('[data-k=more]');
+const open=()=>{sh.hidden=false;requestAnimationFrame(()=>sh.classList.add('on'));mb.setAttribute('aria-expanded','true');document.documentElement.classList.add('msh-lock');const f=sh.querySelector('.msv a');f&&f.focus({preventScroll:true})};
+const close=(back)=>{if(sh.hidden)return;sh.classList.remove('on');mb.setAttribute('aria-expanded','false');document.documentElement.classList.remove('msh-lock');setTimeout(()=>{sh.hidden=true},220);back&&mb.focus()};
+mb.onclick=()=>sh.hidden?open():close(true);
+sh.addEventListener('click',e=>{if(e.target.closest('[data-x]'))close(true);else if(e.target.closest('a'))close()});
+addEventListener('keydown',e=>{if(e.key==='Escape')close(true)});
+/* басты бет: балл өрісі және «Қызметтер» торы */
+const hw=document.querySelector('section.hero');
+if(hw){const m=document.createElement('section');m.className='mhome';
+ m.innerHTML=`<div class="wrap"><form class="msc" novalidate><label for="mScore">${W.q}</label><div class="msc-r"><input id="mScore" type="number" inputmode="numeric" min="0" max="140" placeholder="${W.ph}" aria-describedby="mScoreH"><button class="btn" type="submit">${W.go}</button></div><small id="mScoreH">${W.hint}</small></form><h2 class="msv-h">${W.svc}</h2>${grid()}</div>`;
+ hw.after(m);
+ m.querySelector('form').onsubmit=e=>{e.preventDefault();const v=parseInt(m.querySelector('input').value);location.hash='#/calc';setTimeout(()=>{const s=document.getElementById('score');if(s&&!isNaN(v)){s.value=Math.max(0,Math.min(140,v));window.calc&&window.calc();toRes()}},60)};}
+/* есептегіш: телефонда нәтижеге өзі жылжиды */
+const mob=()=>matchMedia('(max-width:760px)').matches;
+const toRes=()=>{if(!mob())return;setTimeout(()=>{const o=document.getElementById('calcOut');if(o&&o.firstElementChild){const y=o.getBoundingClientRect().top+scrollY-70;scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}},120)};
+const an=document.getElementById('analyzer');
+if(an){an.addEventListener('click',e=>{if(e.target.closest('.row .btn'))toRes()});const sc=document.getElementById('score');sc&&sc.addEventListener('keydown',e=>{if(e.key==='Enter')toRes()})}
+/* белсенді батырма */
+const act=()=>{const h=location.hash||'#/';let k='more';if(h==='#/'||h==='#'||h==='#/search')k='home';else if(h.startsWith('#/calc'))k='calc';else if(h.startsWith('#/majors')||h.startsWith('#/major/'))k='majors';else if(h.startsWith('#/universities')||h.startsWith('#/uni/'))k='universities';
+ tb.querySelectorAll('[data-k]').forEach(a=>{const on=a.dataset.k===k;a.classList.toggle('on',on);on&&a.tagName==='A'?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});close()};
+addEventListener('hashchange',act);act();
+})();
