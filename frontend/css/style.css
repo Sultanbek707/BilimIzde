@@ -1028,3 +1028,9 @@ body{background-image:radial-gradient(70rem 36rem at 88% -12%,rgba(233,179,107,.
  .km-zb button{width:34px;height:34px;font-size:18px}
  .km-src{position:static;order:3;align-self:flex-start;margin:4px 10px 10px;background:none;padding:0}
 }
+
+/* ===== Сол жақ панель: «Тағы» мәзірі жоқ, 16 белгі (2026-12-09) ===== */
+@media (min-width:1001px) and (max-height:960px){.rail{gap:10px;padding:12px 0}.rnav{gap:2px}.rnav>a{width:42px;height:42px}}
+@media (min-width:1001px) and (max-height:860px){.rail{gap:8px;padding:10px 0}.rnav>a{width:40px;height:40px}.rnav>a svg{width:21px;height:21px}}
+@media (min-width:1001px) and (max-height:800px){.rnav{gap:1px}.rnav>a{width:36px;height:36px}.rnav>a svg{width:20px;height:20px}.rnav .rsep{margin:1px 0}.rail .rlogo{width:34px;height:34px}.rail .rlogo svg{width:30px;height:30px}}
+@media (min-width:1001px) and (max-height:720px){.rnav{gap:0}.rnav>a{width:34px;height:34px}.rnav>a svg{width:19px;height:19px}}
