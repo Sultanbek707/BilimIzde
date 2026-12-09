@@ -802,7 +802,6 @@ body:not([data-page=home]):not([data-page=search]) main{padding-top:36px}
 .nw-t,.nw-new{font-size:11.5px;font-weight:600;letter-spacing:.02em;padding:3px 9px;border-radius:999px;background:var(--surf2);color:var(--mut)}
 .nw-t.grant{color:#e6b450;background:rgba(230,180,80,.12)}
 .nw-t.ent{color:#7fb4ff;background:rgba(127,180,255,.12)}
-.nw-t.magistr{color:#c39bff;background:rgba(195,155,255,.12)}
 .nw-t.uni{color:#6fcf97;background:rgba(111,207,151,.12)}
 .nw-new{background:#e5484d;color:#fff}
 .nw-s{display:flex;gap:7px;align-items:center;font-size:13px;color:var(--mut)}
@@ -840,7 +839,6 @@ a.tp-r:hover{border-color:var(--mut);transform:translateY(-1px)}
 [data-theme=light] .tp-t.cr{color:#6b3fb8;background:rgba(107,63,184,.1)}
 [data-theme=light] .nw-t.grant{color:#9a6100;background:rgba(230,160,40,.16)}
 [data-theme=light] .nw-t.ent{color:#1d5fd6;background:rgba(29,95,214,.1)}
-[data-theme=light] .nw-t.magistr{color:#6b3fb8;background:rgba(107,63,184,.1)}
 [data-theme=light] .nw-t.uni{color:#16733f;background:rgba(22,115,63,.1)}
 
 /* Тізім беттеріндегі іздеу */
@@ -852,17 +850,8 @@ a.tp-r:hover{border-color:var(--mut);transform:translateY(-1px)}
 /* Шетелдік ЖОО карточкасы: «Тарихы» батырмасы сурет үстінде анық көрінсін */
 #foreignList .ur.fo .hb{position:relative;z-index:2;background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 
-/* ===== Магистратура ===== */
-.ms{max-width:1000px}
-.ms-ex{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:4px 0 22px}
-.ms-ex>div{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--surf)}
-.ms-ex h4{margin:0 0 8px;font-size:15px}.ms-ex p{margin:0 0 10px;color:var(--mut);font-size:14px;line-height:1.5}
-.ms-t{width:100%;border-collapse:collapse;font-size:14.5px}.ms-t th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);padding:8px 10px;border-bottom:1px solid var(--line)}
-.ms-t td{padding:10px;border-bottom:1px solid var(--line)}.ms-t td.n,.ms-t th:nth-child(n+3){text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.ms-c{color:#e6b450}[data-theme=light] .ms-c{color:#9a6100}
-.ms-o{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-bottom:12px}
-.ms-o div{display:flex;justify-content:space-between;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--surf);font-size:14px}.ms-o b{font-variant-numeric:tabular-nums}
-@media(max-width:800px){.ms-ex{grid-template-columns:1fr}.rs-k{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* ===== Нәтижелер, тіркелу, мәзір ===== */
+@media(max-width:800px){.rs-k{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* Есептегіш: ұсынылатын мамандықтар және ЖОО-лар */
 .cpick{display:grid;gap:6px}
@@ -877,14 +866,6 @@ a.tp-r:hover{border-color:var(--mut);transform:translateY(-1px)}
 .authbox .guestb{width:100%;background:transparent;color:var(--ink);border:1px dashed var(--line);justify-content:center}
 .authbox .guestb:hover{border-color:var(--acc,#e6b450)}
 .authbox .gnote{margin-top:6px;font-size:12.5px}
-.dc-u{display:grid;gap:8px;margin-bottom:16px;max-height:640px;overflow:auto}
-.dc-u details{border:1px solid var(--line);border-radius:12px;background:var(--surf)}
-.dc-u summary{display:flex;justify-content:space-between;gap:12px;padding:11px 14px;cursor:pointer;font-size:14px;list-style:none}
-.dc-u summary::-webkit-details-marker{display:none}
-.dc-u summary b{font-variant-numeric:tabular-nums;white-space:nowrap}.dc-u summary small{font-weight:500;opacity:.7}
-.dc-g{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 12px}
-.dc-g span{font-size:12.5px;border:1px solid var(--line);border-radius:8px;padding:4px 8px}.dc-g span b{color:var(--acc,#0a7)}
-.ms-t tr[data-g]{cursor:pointer}
 
 .tp-g{justify-self:end;min-width:58px;text-align:center;padding:8px 12px;border-radius:10px;background:rgba(86,156,255,.13);color:#7fb2ff;font-weight:700;font-size:16px;line-height:1}
 .tp-g small{display:block;font-size:10px;font-weight:600;color:var(--mut);margin-top:3px}.tp-g.no{background:var(--surf2);color:var(--mut)}
@@ -895,10 +876,8 @@ a.tp-r:hover{border-color:var(--mut);transform:translateY(-1px)}
 .mg{display:flex;flex-direction:column}
 .mg+.mg{margin-top:4px;padding-top:4px;border-top:1px solid var(--line)}
 .mg-h{display:block;padding:8px 12px 3px;font:700 10.5px Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--mut)}
-.mg-row{display:grid;grid-template-columns:1fr 1fr;gap:2px}
-.rnav .mg-row a{min-width:0}
 .favsec{margin-top:34px}
-@media(max-width:900px){.more .mg,.more .mg-row{display:contents}.more .mg-h{display:none}}
+@media(max-width:900px){.more .mg{display:contents}.more .mg-h{display:none}}
 
 /* ===== Фото дизайн (2026-12) — суреттер: Unsplash License ===== */
 .hero .wrap.hg{background:#121014}
