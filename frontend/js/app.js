@@ -432,7 +432,7 @@ HTMLDialogElement.prototype.showModal=function(){const k=KIND[this.id];if(!k||!D
  if(CUR!=='#/'+key)go('#/'+key);else route()};
 const PG={home:'Басты бет',calc:'Грант есептегіш',search:'Іздеу нәтижелері',majors:'Мамандықтар',universities:'Университеттер',abroad:'Шетелдік ЖОО',ai:'AI кеңесші',detail:''};
 const ACT={uni:'universities',major:'majors',foreign:'abroad'};
-const SEC=[['.hero',['home','search']],['#tiles',['home']],['#how',['home']],['.pban',['home']],['#analyzer',['calc']],['#majors',['majors','search']],['#universities',['universities','search']],['#abroad',['abroad','search']],['#ai-helper',['ai']],['#detail',['detail']]];
+const SEC=[['.hero',['home','search']],['#tiles',['home']],['.pban',['home']],['#analyzer',['calc']],['#majors',['majors','search']],['#universities',['universities','search']],['#abroad',['abroad','search']],['#ai-helper',['ai']],['#detail',['detail']]];
 /* Базада жоқ ЖОО, мамандық не шетелдік университет: бос қалмай, хабарлама шығады */
 function notFound(k,id,key){const uni=k==='uni'&&/^\d{3}$/.test(id),b=$('detBody'),back={uni:'/universities',major:'/majors',foreign:'/abroad'}[k];
  b.innerHTML=`<div class="nodata nf"><h3>${uni?L3('ЖОО коды ','Вуз, код ','University code ')+esc(id):L3('Бет табылмады','Страница не найдена','Page not found')}</h3><p>${uni?L3('Бұл ЖОО туралы толық мәлімет базада әзірге жоқ. Коды ресми грант нәтижелерінде кездеседі.','Подробных данных об этом вузе в базе пока нет. Такой код встречается в результатах конкурса грантов.','We do not have details for this university yet. The code appears in the grant results.'):L3('Мекенжайды тексер немесе тізімге орал.','Проверьте адрес или вернитесь к списку.','Check the address or go back to the list.')}</p></div>`;
@@ -504,7 +504,7 @@ const RGI={};const regOf=c=>{if(c in RGI)return RGI[c];const p=CITY[c];if(!p||!(
 const RN=k=>{const r=(window.KZR||[]).find(x=>x.k===k);return r?r.n[{ru:1,en:2}[document.documentElement.lang]||0]:k};
 const MUset=c=>{const m=(window.MU||{})[c];if(!m)return null;const y=Object.keys(m).sort().pop();return{y,s:new Set((m[y]||[]).map(r=>r[0]))}};
 P.map=e=>{
-if(!window.KZR){e.innerHTML=`<p class="km-intro">${KT('Карта жүктеліп жатыр…','Карта загружается…','Loading the map…')}</p>`;if(!P.map._l){P.map._l=1;const s=document.createElement('script');s.src='js/kzmap.js?v=20261209e';s.onload=()=>{if(document.body.dataset.page==='map')P.map(e)};s.onerror=()=>{window.KZR=[];if(document.body.dataset.page==='map')P.map(e)};document.head.append(s)}return}
+if(!window.KZR){e.innerHTML=`<p class="km-intro">${KT('Карта жүктеліп жатыр…','Карта загружается…','Loading the map…')}</p>`;if(!P.map._l){P.map._l=1;const s=document.createElement('script');s.src='js/kzmap.js?v=20261209f';s.onload=()=>{if(document.body.dataset.page==='map')P.map(e)};s.onerror=()=>{window.KZR=[];if(document.body.dataset.page==='map')P.map(e)};document.head.append(s)}return}
 const CK=u=>u.city_kk||u.city,TY=[...new Set(universities.map(u=>u.type))].filter(Boolean),MS=S.mj?MUset(S.mj):null;
 const UL=universities.filter(u=>(!S.mt||u.type===S.mt)&&(!MS||MS.s.has(u.code))),cnt={},by={};UL.forEach(u=>{const c=CK(u);cnt[c]=(cnt[c]||0)+1;(by[c]=by[c]||[]).push(u)});
 const CN={};universities.forEach(u=>{CN[CK(u)]=u.city});const cn=c=>CN[c]||c;
