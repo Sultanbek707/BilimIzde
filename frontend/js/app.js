@@ -209,7 +209,7 @@ function bubble(html,me){const d=document.createElement('div');if(me){d.classNam
 function setQR(a){$('sbadge').textContent=S.score!=null?'Балыңыз: '+S.score:'';$('qr').innerHTML=a.map(t=>`<button onclick="say(this.textContent)">${esc(t)}</button>`).join('')}
 function say(t){$('aiIn').value=t;askAI()}
 function clearChat(){mbox().innerHTML='';S.flow=null;S.lm=S.lu=null;greet(true)}
-function greet(first){bubble(`Сәлеметсіз бе! Мен <b>BilimIzde AI</b> көмекшісімін. Мамандықтар мен университеттерді табуға, ҰБТ балыңызды бағалауға және пән таңдауға көмектесемін. Қазақша да, орысша да жаза беріңіз.`);setQR(['Мамандық таңдау тесті','B057 деген не?','Алматыдағы ЖОО','Ең арзан университеттер','110 балл бар, не істей аламын?','ҰБТ құрылымы'])}
+function greet(first){bubble(`Сәлем! Мен <b>BilimIzde AI</b> көмекшісімін. Мамандық, ЖОО және ҰБТ туралы сұра.`);setQR(['Мамандық таңдау тесті','B057 деген не?','Алматыдағы ЖОО','Ең арзан университеттер','110 балл бар, не істей аламын?','ҰБТ құрылымы'])}
 function bestM(q,extra=[]){const t=[...new Set([...toks(q),...extra])];return MN.map(e=>({m:e.m,s:t.reduce((a,w)=>a+(e.k.includes(w)?idM(w):0),0)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s||thr(a.m)-thr(b.m))}
 function bestU(q){const al=aliasU(q);if(al)return[{u:al,s:99}];const t=[...new Set(toks(q))];return UN.map(e=>({u:e.u,s:t.reduce((a,w)=>a+(e.k.includes(w)?idU(w):0),0)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s)}
 function cityOf(q){const t=nz(q).split(' ');for(const w of t){const s=st(w);for(const c of CITIES)if(st(nz(c))===s)return c;for(const k in CITYALIAS)if(w.startsWith(k))return CITYALIAS[k]}return null}
@@ -505,7 +505,7 @@ const RGI={};const regOf=c=>{if(c in RGI)return RGI[c];const p=CITY[c];if(!p||!(
 const RN=k=>{const r=(window.KZR||[]).find(x=>x.k===k);return r?r.n[{ru:1,en:2}[document.documentElement.lang]||0]:k};
 const MUset=c=>{const m=(window.MU||{})[c];if(!m)return null;const y=Object.keys(m).sort().pop();return{y,s:new Set((m[y]||[]).map(r=>r[0]))}};
 P.map=e=>{
-if(!window.KZR){e.innerHTML=`<p class="km-intro">${KT('Карта жүктеліп жатыр…','Карта загружается…','Loading the map…')}</p>`;if(!P.map._l){P.map._l=1;const s=document.createElement('script');s.src='js/kzmap.js?v=20261209j';s.onload=()=>{if(document.body.dataset.page==='map')P.map(e)};s.onerror=()=>{window.KZR=[];if(document.body.dataset.page==='map')P.map(e)};document.head.append(s)}return}
+if(!window.KZR){e.innerHTML=`<p class="km-intro">${KT('Карта жүктеліп жатыр…','Карта загружается…','Loading the map…')}</p>`;if(!P.map._l){P.map._l=1;const s=document.createElement('script');s.src='js/kzmap.js?v=20261209o';s.onload=()=>{if(document.body.dataset.page==='map')P.map(e)};s.onerror=()=>{window.KZR=[];if(document.body.dataset.page==='map')P.map(e)};document.head.append(s)}return}
 const CK=u=>u.city_kk||u.city,TY=[...new Set(universities.map(u=>u.type))].filter(Boolean),MS=S.mj?MUset(S.mj):null;
 const UL=universities.filter(u=>(!S.mt||u.type===S.mt)&&(!MS||MS.s.has(u.code))),cnt={},by={};UL.forEach(u=>{const c=CK(u);cnt[c]=(cnt[c]||0)+1;(by[c]=by[c]||[]).push(u)});
 const CN={};universities.forEach(u=>{CN[CK(u)]=u.city});const cn=c=>CN[c]||c;
@@ -714,3 +714,23 @@ const act=()=>{const h=location.hash||'#/';let k='more';if(h==='#/'||h==='#'||h=
  tb.querySelectorAll('[data-k]').forEach(a=>{const on=a.dataset.k===k;a.classList.toggle('on',on);on&&a.tagName==='A'?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});close()};
 addEventListener('hashchange',act);act();
 })();
+
+
+/* === Ұзын түсініктемелер мен дереккөздер «Түсініктеме және дереккөз» блогына жиналады (2026-12-09) === */
+(()=>{
+const SEL='p.note,p.rs-note,p.fnote,p.km-intro,#nwN';
+const SKIP=new Set(['unt','grants','about','faq']);
+const lbl=()=>({ru:'Пояснение и источники',en:'Notes and sources'})[document.documentElement.lang]||'Түсініктеме және дереккөз';
+const fold=()=>{const pg=(location.hash.match(/^#\/([a-z]+)/)||[])[1]||'';if(SKIP.has(pg))return;
+ document.querySelectorAll(SEL.split(',').map(x=>'main '+x).join(',')).forEach(n=>{
+  if(n.closest('details.fold')||!n.parentNode)return;
+  const grp=[n];let s=n.nextElementSibling;while(s&&s.matches(SEL)){grp.push(s);s=s.nextElementSibling}
+  if(grp.reduce((t,x)=>t+x.textContent.trim().length,0)<90)return;
+  const d=document.createElement('details');d.className='fold';d.innerHTML=`<summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>${lbl()}</summary>`;
+  n.before(d);grp.forEach(x=>d.append(x))})};
+let t;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(fold,60)}).observe(document.querySelector('main'),{childList:true,subtree:true});
+addEventListener('hashchange',()=>setTimeout(fold,80));setTimeout(fold,500);
+})();
+
+/* Грант есептегіш: балл өрісінің «/ 140» белгісі (2026-12-09) */
+(()=>{const s=document.getElementById('score');if(s&&!(s.nextElementSibling&&s.nextElementSibling.classList.contains('sc-max')))s.insertAdjacentHTML('afterend','<span class="sc-max" aria-hidden="true">/ 140</span>')})();

@@ -48,10 +48,10 @@ addEventListener('hashchange',()=>{const f=document.querySelector('[data-n="fav"
 /* ---------- Тіл ауыстыру: интерфейс мәтіндері ---------- */
 const I={
  '.hero h1':['Университетіңді ізде. Мамандығыңды тап.','Найди свой университет. Выбери специальность.','Find your university. Choose your major.'],
- '.hero p':['Қазақстандағы барлық жоғары оқу орындары мен мамандық шифрлары, сондай-ақ ресми деректен тексерілген шетелдік университеттер бір жүйеде.','Все вузы Казахстана и шифры специальностей, а также зарубежные университеты с проверенными официальными данными — в одном месте.','All Kazakhstan universities and major codes, plus foreign universities checked against official sources — in one place.'],
+ '.hero p':['Қазақстанның барлық ЖОО-лары мен мамандықтары және тексерілген шетелдік университеттер – бір жерде.','Все вузы и специальности Казахстана и проверенные зарубежные университеты – в одном месте.','All Kazakhstan universities and majors, plus verified universities abroad – in one place.'],
  '.hero .search .btn':['Іздеу','Найти','Search'],
  '#analyzer h2':['ҰБТ балыңызға қарай мүмкіндікті бағалаңыз','Оцените шансы по баллу ЕНТ','Check your chances by UNT score'],
- '#analyzer .calc>div:first-child p':['Балыңызды енгізіп, бейіндік пәндер жұбын таңдаңыз. Балыңыз 2026 жылғы өту балынан асатын мамандықтарды және түсуге болатын университеттерді көрсетеміз.','Введите балл и выберите пару профильных предметов. Покажем специальности, где ваш балл выше проходного 2026 года, и вузы, куда можно поступить.','Enter your score and choose your subject pair. We show majors where your score beats the 2026 passing score and the universities you can get into.'],
+ '#analyzer .calc>div:first-child p':['Балыңды енгіз, пәндер жұбын таңда – грантқа түсуге болатын мамандықтар мен ЖОО-ларды көрсетеміз.','Введи балл и пару предметов – покажем специальности и вузы, куда можно пройти на грант.','Enter your score and subject pair – we show majors and universities where you can get a grant.'],
  '#analyzer .row .btn':['Тексеру','Проверить','Check'],
  '#majors h2':['Барлық мамандықтар мен шифрлар','Все специальности и шифры','All majors and codes'],
  '#universities h2':['Барлық университеттер мен кодтары','Все университеты и коды','All universities and codes'],
@@ -102,7 +102,7 @@ const I={
  '[data-i=fFaq]':['Жиі қойылатын сұрақтар','Частые вопросы','FAQ'],
  '[data-i=fUpd]':['Деректер: univision.kz, ҚР Ғылым және жоғары білім министрлігі, ЖОО ресми сайттары · 2026','Данные: univision.kz, Министерство науки и высшего образования РК, сайты вузов · 2026','Data: univision.kz, Ministry of Science and Higher Education of Kazakhstan, university websites · 2026']
 };
-const PH={'#q':['Шифр (B057), мамандық, ЖОО коды немесе қала','Шифр (B057), специальность, код вуза или город','Code (B057), major, university code or city'],'#score':['ҰБТ балы, мысалы 110','Балл ЕНТ, например 110','UNT score, e.g. 110']};
+const PH={'#q':['Шифр (B057), мамандық, ЖОО коды немесе қала','Шифр (B057), специальность, код вуза или город','Code (B057), major, university code or city'],'#score':['ҰБТ балың','Твой балл ЕНТ','Your UNT score']};
 const FN={'#/majors':['Мамандықтар','Специальности','Majors'],'#/universities':['Университеттер','Университеты','Universities'],'#/abroad':['Шетелдік ЖОО','Зарубежные вузы','Study abroad'],'#/calc':['Грант есептегіш','Расчёт гранта','Grant calculator'],'#/admit':['Құжат','Документы','Documents'],'#/grants':['Грант','Гранты','Grants'],'#/faq':['FAQ','FAQ','FAQ'],'#/ai':['AI кеңесші','AI-советник','AI advisor'],'#/about':['Сайт туралы','О сайте','About']};
 function applyLang(){const k={kk:0,ru:1,en:2}[lang()]||0;
  for(const[sel,t]of Object.entries(I))document.querySelectorAll(sel).forEach(el=>el.textContent=t[k]);

@@ -61,7 +61,7 @@
     const FN = window.FIELDS || {};
     const sum = (k) => R.reduce((s, r) => s + (r[k] || 0), 0), s25 = sum('g25'), s26 = sum('g26');
     e.innerHTML = `<div class="rs">
-      <p class="rs-lead">${t3('Әр мамандыққа бөлінген грант саны мен өту балдарын салыстырып, өзің талда. Бағанның атын басып сұрыпта, мамандықты басып толығырақ қара.', 'Сравнивай число грантов и проходные баллы по специальностям. Нажми на заголовок столбца для сортировки, на специальность — для деталей.', 'Compare grant counts and passing scores by major. Click a column to sort, a major for details.')}</p>
+      <p class="rs-lead">${t3('Грант саны мен өту балдары. Сұрыптау үшін баған атын бас.', 'Число грантов и проходные баллы. Нажми на столбец для сортировки.', 'Grant counts and passing scores. Tap a column to sort.')}</p>
       <div class="rs-k">
         <div><span>${t3('2025 жылы гранттар', 'Грантов в 2025', 'Grants in 2025')}</span><b>${fmt(s25)}</b></div>
         <div><span>${t3('2026 жылы гранттар', 'Грантов в 2026', 'Grants in 2026')}</span><b>${fmt(s26)}</b><i class="${s26 >= s25 ? 'up' : 'dn'}">${s25 ? (s26 >= s25 ? '+' : '') + Math.round((s26 - s25) / s25 * 100) + '%' : ''}</i></div>

@@ -37,7 +37,7 @@ function ui() {
   const pairs = [...new Map((window.majors || []).filter(m => m.combo_kk).map(m => [m.combo_kk, m.combo])).entries()].sort((a, b) => cre({ combo_kk: a[0] }) - cre({ combo_kk: b[0] }) || a[1].localeCompare(b[1]));
   $('score').closest('.row').insertAdjacentHTML('afterend', `<div id="cxBox" class="cx">
    <div class="cxt" role="tablist"><button type="button" data-m="sum" class="${st.mode !== 'sub' ? 'on' : ''}">${t3('Жалпы балл', 'Общий балл', 'Total score')}</button><button type="button" data-m="sub" class="${st.mode === 'sub' ? 'on' : ''}">${t3('Пәндер бойынша', 'По предметам', 'By subject')}</button></div>
-   <div class="cxr"><input type="range" id="cxR" min="0" max="140" step="1" value="${LS.g('bz-score', 100)}" aria-label="${t3('ҰБТ балы', 'Балл ЕНТ', 'UNT score')}"><div class="cxq">${[70, 90, 100, 110, 120, 130].map(v => `<button type="button" data-v="${v}">${v}</button>`).join('')}</div></div>
+   <div class="cxr"><input type="range" id="cxR" min="0" max="140" step="1" value="${LS.g('bz-score', 100)}" aria-label="${t3('ҰБТ балы', 'Балл ЕНТ', 'UNT score')}"></div>
    <div class="cxs" ${st.mode === 'sub' ? '' : 'hidden'}>${SUB.map(([k, n, mx, mn]) => `<label>${n[li()]} <small>(0–${mx}, ${t3('шегі', 'порог', 'min')} ${mn})</small><input type="number" class="cxi" data-k="${k}" min="0" max="${mx}" value="${st.s && st.s[k] != null ? st.s[k] : ''}" placeholder="0–${mx}"></label>`).join('')}<div class="cxsum"></div></div>
    <div class="cxf"><label>${t3('Бейіндік пәндер жұбы', 'Пара профильных предметов', 'Profile subject pair')}<select id="cxPair"><option value="">${t3('Барлық жұп', 'Все пары', 'All pairs')}</option>${pairs.map(([k, v]) => `<option value="${esc(k)}" ${st.pair === k ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select></label></div>
   </div>`);
@@ -52,7 +52,6 @@ function ui() {
   const live = () => { clearTimeout(tm); tm = setTimeout(() => { const v = parseInt(sc.value); if (!isNaN(v) && v >= 0 && v <= 140) window.calc(); }, 180); };
   sc.addEventListener('input', () => { const v = parseInt(sc.value); if (!isNaN(v) && v >= 0 && v <= 140) R.value = v; live(); });
   R.addEventListener('input', () => { if (sc.readOnly) return; sc.value = R.value; live(); });
-  S.querySelector('.cxq').onclick = e => { const b = e.target.closest('button'); if (!b || sc.readOnly) return; sc.value = R.value = b.dataset.v; window.calc(); };
   if (sc.value === '' && st.mode !== 'sub') { const v = LS.g('bz-score', null); if (v != null) { sc.value = R.value = v; setTimeout(window.calc, 0); } }
 }
 

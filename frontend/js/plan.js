@@ -62,7 +62,7 @@
       <button class="btn" id="plAdd">Жоспарға қосу</button></div>`;
     let html = scoreBox + addBox;
     if (empty) {
-      html += `<div class="nodata"><p><b>Жоспарың әзірге бос.</b></p><p>ЖОО немесе мамандық бетіндегі «＋ Жоспарға қосу» батырмасын бас немесе жоғарыдағы жолға атауын жаз. Таңдағандарың, олардың шектік балы, грант мүмкіндігі және түсу мерзімдері осы жерге жиналады.</p></div>`;
+      html += `<div class="nodata"><p><b>Жоспарың әзірге бос.</b></p><p>Мамандық не ЖОО бетінде «＋ Жоспарға қосу» батырмасын бас – бәрі осы жерге жиналады.</p></div>`;
     }
     if (M.length) {
       html += `<h4 class="dsec">Мамандықтар <small>${M.length}</small></h4><div class="tw"><table class="ptable"><thead><tr><th>Шифр</th><th>Мамандық</th><th>Шектік бал</th><th>Грант 2026</th><th>Мүмкіндік</th><th></th></tr></thead><tbody>${
