@@ -504,7 +504,7 @@ const RGI={};const regOf=c=>{if(c in RGI)return RGI[c];const p=CITY[c];if(!p||!(
 const RN=k=>{const r=(window.KZR||[]).find(x=>x.k===k);return r?r.n[{ru:1,en:2}[document.documentElement.lang]||0]:k};
 const MUset=c=>{const m=(window.MU||{})[c];if(!m)return null;const y=Object.keys(m).sort().pop();return{y,s:new Set((m[y]||[]).map(r=>r[0]))}};
 P.map=e=>{
-if(!window.KZR){e.innerHTML=`<p class="km-intro">${KT('Карта жүктеліп жатыр…','Карта загружается…','Loading the map…')}</p>`;if(!P.map._l){P.map._l=1;const s=document.createElement('script');s.src='js/kzmap.js?v=20261209b';s.onload=()=>{if(document.body.dataset.page==='map')P.map(e)};s.onerror=()=>{window.KZR=[];if(document.body.dataset.page==='map')P.map(e)};document.head.append(s)}return}
+if(!window.KZR){e.innerHTML=`<p class="km-intro">${KT('Карта жүктеліп жатыр…','Карта загружается…','Loading the map…')}</p>`;if(!P.map._l){P.map._l=1;const s=document.createElement('script');s.src='js/kzmap.js?v=20261209c';s.onload=()=>{if(document.body.dataset.page==='map')P.map(e)};s.onerror=()=>{window.KZR=[];if(document.body.dataset.page==='map')P.map(e)};document.head.append(s)}return}
 const CK=u=>u.city_kk||u.city,TY=[...new Set(universities.map(u=>u.type))].filter(Boolean),MS=S.mj?MUset(S.mj):null;
 const UL=universities.filter(u=>(!S.mt||u.type===S.mt)&&(!MS||MS.s.has(u.code))),cnt={},by={};UL.forEach(u=>{const c=CK(u);cnt[c]=(cnt[c]||0)+1;(by[c]=by[c]||[]).push(u)});
 const CN={};universities.forEach(u=>{CN[CK(u)]=u.city});const cn=c=>CN[c]||c;
@@ -651,3 +651,13 @@ setInterval(()=>{const p=document.body.dataset.page;if(document.hidden||(p!=='ho
 (()=>{const PH={majors:'shelves',universities:'campus',abroad:'pg-abroad',ai:'pg-ai',test:'pg-test',compare:'pg-compare',map:'pg-map',admit:'pg-admit',grants:'pg-grants',faq:'pg-faq',club:'pg-club',fav:'shelves',plan:'pg-plan',unt:'pg-unt',about:'lecture',results:'pg-results',news:'pg-news'};
 const b=document.body,up=()=>{const f=PH[b.dataset.page];b.classList.toggle('pgb',!!f);if(f)b.style.setProperty('--pg','url(/img/photos/'+f+'.webp)');else b.style.removeProperty('--pg')};
 new MutationObserver(up).observe(b,{attributes:true,attributeFilter:['data-page']});up()})();
+/* Сол жақ панель: белгінің үстіне апарғанда бөлімнің аты жанынан шығады (панель overflow-пен кесілмеуі үшін body-ге бекітілген) */
+(()=>{const rail=document.querySelector('.rail');if(!rail)return;const l=document.documentElement.lang||'kk';
+const tip=document.createElement('div');tip.className='rtip';tip.setAttribute('role','tooltip');tip.id='rtip';document.body.append(tip);
+const lg=rail.querySelector('.rlogo');if(lg)lg.dataset.tip={kk:'Басты бет',ru:'Главная',en:'Home'}[l]||'Басты бет';
+rail.querySelectorAll('.rnav>a').forEach(a=>{const s=a.querySelector('span');if(s){a.dataset.tip=s.textContent.trim();a.setAttribute('aria-label',a.dataset.tip)}});
+let cur=null;const show=a=>{cur=a;tip.textContent=a.dataset.tip;const r=a.getBoundingClientRect();tip.style.top=(r.top+r.height/2)+'px';tip.style.left=(r.right+14)+'px';tip.classList.add('on');a.setAttribute('aria-describedby','rtip')};
+const hide=()=>{if(cur)cur.removeAttribute('aria-describedby');cur=null;tip.classList.remove('on')};
+rail.addEventListener('pointerover',e=>{const a=e.target.closest('[data-tip]');if(a&&a!==cur)show(a)});
+rail.addEventListener('pointerleave',hide);rail.addEventListener('focusin',e=>{const a=e.target.closest('[data-tip]');if(a)show(a)});rail.addEventListener('focusout',hide);
+rail.addEventListener('scroll',hide,{passive:true});rail.addEventListener('click',hide);addEventListener('resize',hide);addEventListener('keydown',e=>{if(e.key==='Escape')hide()})})();
