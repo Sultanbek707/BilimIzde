@@ -98,7 +98,7 @@ nav a,.pill{white-space:nowrap}nav{gap:22px}@media(max-width:1180px){.pill{displ
 [data-theme=dark]{--bg:#0A1319;--surf:#0F1B23;--surf2:#13222C;--ink:#E9F1F5;--mut:#8EA2AE;--line:rgba(233,241,245,.14);--acc:#38CBE8;--gold:#F2C230;--glow:rgba(0,0,0,.3);--glass:rgba(10,19,25,.9);--dlg:#0F1B23;--li:#7BD88F}
 body::before,.blob{display:none}
 body{font:400 16px/1.65 Inter,'Noto Sans',system-ui,sans-serif}
-h1,h2,h3,.logo,.st3 b{font-family:Inter,system-ui,sans-serif}
+h1,h2,h3,.logo,.st3 b{font-family:Manrope,Inter,system-ui,sans-serif}
 h1,h2,h3{font-weight:700;letter-spacing:-.035em}
 .grad{background:none;color:inherit;-webkit-text-fill-color:currentColor}
 .logo .grad{color:var(--acc);-webkit-text-fill-color:var(--acc)}
@@ -223,7 +223,7 @@ dialog{border-radius:20px}
 
 /* ЖОО логотиптері */
 .lg{position:relative;display:inline-grid;width:44px;height:44px;border-radius:10px;overflow:hidden;flex:none;vertical-align:middle}
-.lgm{display:grid;place-items:center;width:100%;height:100%;font:700 14px Inter,sans-serif;color:#fff;background:hsl(var(--h,200) 42% 30%)}
+.lgm{display:grid;place-items:center;width:100%;height:100%;font:700 14px Manrope,Inter,sans-serif;color:#fff;background:hsl(var(--h,200) 42% 30%)}
 .lg img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:6px}
 .ur>.c{display:flex;align-items:center;gap:10px;min-width:0}.ur>.c em{font:normal 12px ui-monospace,Menlo,monospace;color:var(--mut)}
 .ur:not(.fo){grid-template-columns:116px 1fr 150px 20px}
@@ -241,8 +241,8 @@ main>section:not([hidden]){animation:pg .5s cubic-bezier(.2,.7,.2,1) both}
 @keyframes pg{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 nav a.on{color:var(--ink);box-shadow:inset 0 -2px 0 var(--acc)}
 .hb{margin-top:12px;border:1px solid rgba(255,255,255,.45);background:rgba(0,0,0,.32);color:#fff;border-radius:99px;padding:7px 15px;font:600 13px Inter,sans-serif;cursor:pointer;transition:background .2s,color .2s}.hb:hover{background:#fff;color:#111}
-.hist{margin-top:22px;border-top:1px solid var(--line);padding-top:14px}.hist summary{cursor:pointer;font:700 17px Inter,sans-serif;list-style:none}.hist summary::after{content:" +";color:var(--acc)}.hist[open] summary::after{content:" −"}
-.tl{list-style:none;margin:14px 0 0;padding:0 0 0 18px;border-left:1.5px solid var(--acc)}.tl li{position:relative;display:grid;grid-template-columns:92px 1fr;gap:12px;padding:8px 0}.tl li::before{content:"";position:absolute;left:-23px;top:15px;width:8px;height:8px;border-radius:50%;background:var(--acc)}.tl b{font-family:Inter,sans-serif;color:var(--acc)}
+.hist{margin-top:22px;border-top:1px solid var(--line);padding-top:14px}.hist summary{cursor:pointer;font:700 17px Manrope,sans-serif;list-style:none}.hist summary::after{content:" +";color:var(--acc)}.hist[open] summary::after{content:" −"}
+.tl{list-style:none;margin:14px 0 0;padding:0 0 0 18px;border-left:1.5px solid var(--acc)}.tl li{position:relative;display:grid;grid-template-columns:92px 1fr;gap:12px;padding:8px 0}.tl li::before{content:"";position:absolute;left:-23px;top:15px;width:8px;height:8px;border-radius:50%;background:var(--acc)}.tl b{font-family:Manrope,sans-serif;color:var(--acc)}
 
 /* v14: беттер, карточкалар, мобильді мәзір */
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:40px}
@@ -250,7 +250,7 @@ nav a.on{color:var(--ink);box-shadow:inset 0 -2px 0 var(--acc)}
 .tile::after{content:"";position:absolute;inset:auto 0 0 0;height:50%;z-index:-1;background:var(--sil) bottom/100% 100% no-repeat;opacity:0;transition:opacity .4s}
 .tile:hover{transform:translateY(-6px);border-color:var(--acc)}.tile:hover::after{opacity:.9}
 .tile small{color:var(--mut);font:500 12px ui-monospace,Menlo,monospace}.tile h3{font-size:20px;font-weight:500;margin:0}
-.tile b{margin-top:auto;font:300 56px/1 Inter,sans-serif;letter-spacing:-.04em}.tile span{color:var(--mut);font-size:13px}
+.tile b{margin-top:auto;font:300 56px/1 Manrope,sans-serif;letter-spacing:-.04em}.tile span{color:var(--mut);font-size:13px}
 .tile i{position:absolute;right:20px;top:18px;font-style:normal;font-size:22px;transition:transform .3s}.tile:hover i{transform:translateX(5px);color:var(--acc)}
 .back{display:inline-block;margin:0 0 22px;color:var(--mut);font-weight:500}.back:hover{color:var(--acc)}
 .detail{max-width:860px;margin:0 auto;padding:0 0 70px}
@@ -1212,14 +1212,7 @@ div.lc:not([role]){cursor:default}
 }
 
 
-/* ===== Типография 2.0: Inter, бас әріпсіз тақырыптар, бірыңғай өлшемдер (2026-12-09) ===== */
-body,button,input,select,textarea{font-family:Inter,'Noto Sans',system-ui,sans-serif}
-body{line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-.hero h1{text-transform:none!important;font-weight:750!important;font-size:clamp(28px,4.4vw,58px)!important;line-height:1.08!important;letter-spacing:-.025em!important;max-width:16ch!important;text-wrap:balance}
-.head h2,.band h2,.pban h2,.detail h3{text-transform:none!important;font-weight:700!important;font-size:clamp(24px,3.2vw,42px)!important;line-height:1.12!important;letter-spacing:-.02em!important;text-wrap:balance}
-h2,h3,h4{text-wrap:balance}
-.hq small,.pb-k,.mg-h,.km-side h4,footer .fc h4{letter-spacing:.04em}
-.lc-st small{text-transform:none;letter-spacing:0;font-size:11.5px;font-weight:500}
+/* ===== Түсініктеме блогы (2026-12-09) ===== */
 /* түсініктеме блогы */
 details.fold{margin:12px 0;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--ink) 3%,transparent)}
 details.fold>summary{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;cursor:pointer;list-style:none;font-size:14px;font-weight:600;color:var(--mut)}
@@ -1228,10 +1221,7 @@ details.fold>summary::after{content:"";margin-left:auto;width:8px;height:8px;bor
 details.fold[open]>summary::after{transform:rotate(-135deg)}
 details.fold>summary svg{width:18px;height:18px;flex:none}
 details.fold>:not(summary){margin:0;padding:0 14px 12px;font-size:14px;line-height:1.55}
-@media(max-width:760px){.hero h1{font-size:27px!important;max-width:none!important}.head h2,.band h2,.pban h2,.detail h3{font-size:clamp(22px,6.4vw,28px)!important}}
 details.fold>summary::after{content:""!important;font-size:0!important}
-.hero h1{font-weight:700!important}
-.head h2,.band h2,.pban h2,.detail h3{font-weight:650!important}
 @media(max-width:760px){.band .calc>div:first-child{padding:20px!important;min-height:0!important}.band .calc>div:first-child h2{margin-bottom:6px!important}}
 
 /* ===== Грант есептегіш: балл өрісі (2026-12-09) ===== */
