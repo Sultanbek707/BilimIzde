@@ -68,6 +68,18 @@
         <div><span>${t3('Мамандық тобы', 'Групп программ', 'Program groups')}</span><b>${R.length}</b></div>
         <div><span>${t3('Өту балы белгілі', 'Известен проходной', 'Passing score known')}</span><b>${R.filter(r => r.min != null).length}</b></div>
       </div>
+      <div class="rs-docs">
+        <h4>${t3('Грант конкурсының ресми нәтижелері (PDF)', 'Официальные итоги конкурса грантов (PDF)', 'Official grant competition results (PDF)')}</h4>
+        <p>${t3('ҒЖБМ жариялаған бакалавриат грант иегерлерінің толық тізімі. Файл үлкен, ашылуы біраз уақыт алады.', 'Полный список обладателей грантов бакалавриата, опубликованный МНВО. Файл большой, открывается не сразу.', 'Full list of bachelor grant holders published by the Ministry. Large file, may take a while to open.')}</p>
+        ${[['2026–2027', '07.08.2026', 50.8, 'grant-2026-2027.pdf', 'https://www.gov.kz/memleket/entities/sci/press/news/details/1270585?lang=kk'],
+           ['2025–2026', '07.08.2025', 34.2, 'grant-2025-2026.pdf', 'https://www.gov.kz/memleket/entities/sci/press/news/details/1047249?lang=kk'],
+           ['2024–2025', '03.08.2024', 25.5, 'grant-2024-2025.pdf', 'https://www.gov.kz/memleket/entities/sci/documents/details/701261?lang=kk']]
+          .map(([y, d, mb, f, src]) => `<div class="rs-doc">
+            <span class="rs-doc-i" aria-hidden="true">PDF</span>
+            <div class="rs-doc-m"><b>${y} ${t3('оқу жылы', 'учебный год', 'academic year')}</b><small>${t3('Жарияланды', 'Опубликовано', 'Published')} ${d} · ${String(mb).replace('.', L() === 2 ? '.' : ',')} ${t3('МБ', 'МБ', 'MB')} · <a href="${src}" target="_blank" rel="noopener">gov.kz ↗</a></small></div>
+            <a class="rs-doc-b" href="/docs/grants/${f}" target="_blank" rel="noopener">${t3('Ашу', 'Открыть', 'Open')}</a>
+          </div>`).join('')}
+      </div>
       <div class="rs-f">
         <input id="rsQ" type="search" placeholder="${t3('Мамандық: B057 немесе атауы', 'Специальность: B057 или название', 'Major: B057 or name')}" value="${esc(ST.q)}" aria-label="${t3('Мамандық іздеу', 'Поиск', 'Search')}">
         <select id="rsF" aria-label="${t3('Сала', 'Область', 'Field')}"><option value="">${t3('Барлық сала', 'Все области', 'All fields')}</option>${fields.map(f => `<option value="${esc(f)}"${f === ST.field ? ' selected' : ''}>${esc((FN[f] && FN[f][0]) || f)}</option>`).join('')}</select>

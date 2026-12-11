@@ -1238,3 +1238,15 @@ details.fold>summary::after{content:""!important;font-size:0!important}
 [data-theme=light] #analyzer .calc .row{background:#fff}
 [data-theme=light] #analyzer .calc .row .btn{background:#A86A10!important;color:#fff!important}
 @media(max-width:760px){#analyzer .calc .row{padding:6px 6px 6px 16px;border-radius:18px}#analyzer .calc .row #score{height:54px;font-size:30px!important}#analyzer .calc .row .btn{height:52px;padding:0 18px;font-size:15px}}
+
+/* Өткен жылдар: ресми PDF тізімдер */
+.rs-docs{border:1px solid var(--line);border-radius:18px;background:var(--surf);padding:16px 18px;margin-bottom:18px}
+.rs-docs h4{margin:0 0 4px;font-size:16px;text-transform:none;letter-spacing:0}
+.rs-docs>p{margin:0 0 10px;font-size:13px;color:var(--mut)}
+.rs-doc{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.rs-doc-i{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:11px;font-weight:800;letter-spacing:.04em;color:#e5484d;background:rgba(229,72,77,.12)}
+.rs-doc-m{flex:1;min-width:0}.rs-doc-m b{display:block;font-size:15px}
+.rs-doc-m small{font-size:12.5px;color:var(--mut)}.rs-doc-m small a{color:inherit;text-decoration:underline}
+.rs-doc-b{flex:none;min-height:40px;padding:0 18px;border-radius:12px;display:inline-flex;align-items:center;font-weight:700;font-size:14px;text-decoration:none;background:#e3b341;color:#1a1405}
+.rs-doc-b:hover{filter:brightness(1.07)}
+@media(max-width:760px){.rs-docs{padding:14px}.rs-doc-b{padding:0 14px}}

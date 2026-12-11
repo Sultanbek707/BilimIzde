@@ -1,5 +1,5 @@
 /* BilimIzde service worker: сайт интернетсіз де ашылады (соңғы жүктелген нұсқа). */
-const CACHE = 'bilimizde-v46';
+const CACHE = 'bilimizde-v47';
 const SHELL = ['/', '/index.html', '/css/style.css', '/js/i18n.js', '/js/api.js', '/js/plan.js', '/js/test.js', '/js/more.js', '/js/app.js', '/js/calc.js',
   '/js/extras.js', '/js/auth.js', '/js/reviews.js', '/js/pages2.js', '/js/track.js', '/icon.svg', '/manifest.webmanifest'];
 
@@ -16,6 +16,7 @@ self.addEventListener('fetch', e => {
   if (url.origin !== location.origin) return;
   // Тек /api/bootstrap кэштеледі (интернетсіз деректер), қалған API тікелей
   if (url.pathname.startsWith('/api/') && url.pathname !== '/api/bootstrap') return;
+  if (url.pathname.startsWith('/docs/')) return; // үлкен PDF-тер кэшке түспейді
   // Алдымен желі, болмаса кэш — жаңа нұсқа әрқашан бірінші
   e.respondWith(
     fetch(req).then(res => {
