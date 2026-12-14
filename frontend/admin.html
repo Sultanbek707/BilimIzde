@@ -1,41 +1,239 @@
 <!DOCTYPE html>
-<html lang="kk">
+<html lang="kk" translate="no">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
-<title>BilimIzde · Статистика</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>BilimIzde · Басқару панелі</title>
+<link rel="icon" href="/icon.svg">
 <style>
-body{font-family:system-ui,sans-serif;background:#111418;color:#ece9e2;max-width:1000px;margin:0 auto;padding:28px 18px}
-h1{font-size:24px;margin:0 0 6px}p{color:#9aa0a6}
-.k{display:flex;gap:10px;margin:16px 0}input,button{font:inherit;padding:10px 12px;border-radius:10px;border:1px solid #2c3036;background:#1a1d22;color:inherit}button{cursor:pointer;background:#ece9e2;color:#111;font-weight:600}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0}
-.card{background:#1a1d22;border:1px solid #2c3036;border-radius:14px;padding:14px 16px}.card b{font-size:26px;display:block}.card span{color:#9aa0a6;font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
-table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:7px 8px;border-bottom:1px solid #2c3036;text-align:left}th{color:#9aa0a6;font-weight:600}td:last-child{text-align:right}
-.bars{display:flex;align-items:flex-end;gap:3px;height:120px;margin:10px 0 4px}.bars div{flex:1;background:#e8a13a;border-radius:3px 3px 0 0;min-height:2px}
-.err{color:#f87171}
+:root{--bg:#0f1115;--surf:#171a20;--surf2:#1d2129;--line:#2a2f38;--tx:#ece9e2;--mut:#9aa0a8;--g:#e3b341;--ok:#4ade80;--bad:#f87171;--bl:#7aa2ff}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--tx);font-size:14px}
+button,input,select{font:inherit;color:inherit}
+a{color:var(--g)}
+/* кіру */
+.login{min-height:100vh;display:grid;place-items:center;padding:20px}
+.login form{width:100%;max-width:380px;background:var(--surf);border:1px solid var(--line);border-radius:20px;padding:28px}
+.login h1{margin:0 0 6px;font-size:22px}.login p{margin:0 0 18px;color:var(--mut);font-size:13px;line-height:1.5}
+.in{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surf2);outline:none}
+.in:focus{border-color:var(--g)}
+.btn{padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--surf2);cursor:pointer;font-weight:600}
+.btn:hover{border-color:var(--g)}
+.btn.p{background:var(--g);border-color:var(--g);color:#1a1405}.btn.d{color:var(--bad)}.btn.d:hover{border-color:var(--bad)}
+.btn.s{padding:6px 10px;font-size:12.5px;border-radius:10px}
+.login .btn{width:100%;margin-top:12px;padding:12px}
+.err{color:var(--bad);margin-top:10px;font-size:13px}
+.lbox{width:100%;max-width:440px;background:var(--surf);border:1px solid var(--line);border-radius:20px;padding:28px}.lbox h1{margin:0 0 8px;font-size:20px}.lbox p{color:var(--mut);font-size:13px;line-height:1.55;margin:0 0 12px}
+.code{font:700 20px/1.2 ui-monospace,Consolas,monospace;letter-spacing:.06em;background:var(--surf2);border:1px dashed var(--g);color:var(--g);border-radius:12px;padding:12px;text-align:center;user-select:all;margin:6px 0 14px}
+/* қаңқа */
+.app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+.side{background:var(--surf);border-right:1px solid var(--line);padding:20px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px}
+.brand{font-weight:800;font-size:18px;padding:4px 10px 18px}.brand span{color:var(--g)}
+.nav{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;cursor:pointer;color:var(--mut);border:0;background:none;text-align:left;width:100%}
+.nav:hover{background:var(--surf2);color:var(--tx)}.nav.on{background:color-mix(in srgb,var(--g) 14%,transparent);color:var(--g);font-weight:600}
+.nav svg{width:18px;height:18px;flex:none}
+.side .sp{flex:1}
+.main{padding:26px 30px 60px;min-width:0}
+.head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.head h2{margin:0;font-size:22px}
+.st{display:flex;gap:8px;flex-wrap:wrap}
+.pill{font-size:12px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mut)}
+.pill.ok{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 40%,transparent)}.pill.w{color:var(--g);border-color:color-mix(in srgb,var(--g) 40%,transparent)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:18px}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.card b{font-size:28px;display:block;font-variant-numeric:tabular-nums}.card span{color:var(--mut);font-size:12.5px}
+.box{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:16px;min-width:0}
+.box h3{margin:0 0 12px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.bars{display:flex;align-items:flex-end;gap:3px;height:120px}.bars div{flex:1;background:var(--g);border-radius:3px 3px 0 0;min-height:2px;opacity:.85}
+.bars div:hover{opacity:1}
+.ax{display:flex;justify-content:space-between;color:var(--mut);font-size:11.5px;margin-top:6px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--mut);font-weight:600;font-size:12px;white-space:nowrap}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.cl{cursor:pointer}tr.cl:hover td{background:var(--surf2)}
+.tw{overflow-x:auto}
+.muted{color:var(--mut)}.sm{font-size:12.5px}
+.tb{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap;align-items:center}.tb .in{max-width:340px}
+.pg{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:12px;color:var(--mut)}
+.empty{color:var(--mut);padding:18px 4px}
+.tag{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:999px;background:var(--surf2);border:1px solid var(--line);margin:2px 4px 2px 0}
+.post{border-bottom:1px solid var(--line);padding:12px 0;display:flex;gap:12px;align-items:flex-start}.post:last-child{border:0}
+.post .t{flex:1;min-width:0;white-space:pre-wrap;word-break:break-word}.post small{color:var(--mut)}
+/* терезе */
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;justify-content:flex-end;z-index:9}
+.dlg[hidden]{display:none}
+.dlg .pn{width:min(560px,100%);height:100%;overflow:auto;background:var(--bg);border-left:1px solid var(--line);padding:22px}
+.kv{display:grid;grid-template-columns:140px 1fr;gap:8px 12px;margin-bottom:14px}.kv dt{color:var(--mut)}.kv dd{margin:0;word-break:break-word}
+@media(max-width:860px){
+ .app{grid-template-columns:1fr}
+ .side{position:sticky;top:0;height:auto;flex-direction:row;overflow-x:auto;padding:10px;z-index:5;border-right:0;border-bottom:1px solid var(--line)}
+ .brand{display:none}.side .sp{display:none}.nav{white-space:nowrap;width:auto}
+ .main{padding:18px 14px 50px}
+ .grid{grid-template-columns:1fr}
+ .ut th:nth-child(3),.ut td:nth-child(3),.ut th:nth-child(5),.ut td:nth-child(5){display:none}
+ .kv{grid-template-columns:110px 1fr}
+}
 </style>
 </head>
 <body>
-<h1>BilimIzde · Статистика</h1>
-<p>Кілт — серверде орнатылған BZ_ADMIN_KEY. IP сақталмайды; іздеу мен AI сұрақтары атсыз сақталады.</p>
-<div class="k"><input id="key" type="password" placeholder="Әкімші кілті"><select id="days"><option value="7">7 күн</option><option value="30" selected>30 күн</option><option value="90">90 күн</option></select><button id="go">Көрсету</button></div>
-<div id="out"></div>
+<div id="login" class="login">
+ <form id="lf" hidden>
+  <h1>Bilim<span style="color:var(--g)">Izde</span> · Басқару</h1>
+  <p>Панель тек рұқсат етілген құрылғыдан, логин мен құпиясөз арқылы ашылады.</p>
+  <input id="lu" class="in" type="text" placeholder="Логин" autocomplete="username" required maxlength="100">
+  <input id="lp" class="in" type="password" placeholder="Құпиясөз" autocomplete="current-password" required maxlength="200" style="margin-top:10px">
+  <button class="btn p" type="submit">Кіру</button>
+  <div id="lerr" class="err" role="alert"></div>
+ </form>
+ <div id="ldev" class="lbox" hidden></div>
+</div>
+
+<div id="app" class="app" hidden>
+ <aside class="side">
+  <div class="brand">Bilim<span>Izde</span> · Басқару</div>
+  <button class="nav" data-v="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Шолу</button>
+  <button class="nav" data-v="users"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.7.8 2.7 2.6 3 5.2"/></svg>Қолданушылар</button>
+  <button class="nav" data-v="posts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg>Пікірлер</button>
+  <button class="nav" data-v="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/></svg>Статистика</button>
+  <button class="nav" data-v="data"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>Деректер</button>
+  <div class="sp"></div>
+  <a class="nav" href="/" target="_blank" rel="noopener">↗ Сайтқа өту</a>
+  <button class="nav" id="out">Шығу</button>
+ </aside>
+ <main class="main" id="view"></main>
+</div>
+
+<div id="dlg" class="dlg" hidden><div class="pn" id="dlgb"></div></div>
+
 <script>
-const $=id=>document.getElementById(id),e=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
-$('key').value=sessionStorage.getItem('bzk')||'';
-const tbl=(t,rows)=>`<div><h3>${t}</h3><table>${rows.length?rows.map(r=>`<tr><td>${e(r.value||r.lang||'')}</td><td>${r.n}</td></tr>`).join(''):'<tr><td>Дерек жоқ</td><td></td></tr>'}</table></div>`;
-$('go').onclick=async()=>{const k=$('key').value.trim();sessionStorage.setItem('bzk',k);
- const r=await fetch(`/api/admin/stats?days=${$('days').value}`,{headers:{'X-Admin-Key':k}}).catch(()=>({ok:false,status:'желі'}));
- if(!r.ok){$('out').innerHTML=`<p class="err">${r.status===403?'Кілт қате немесе BZ_ADMIN_KEY орнатылмаған':'Қате: '+r.status}</p>`;return}
- const d=await r.json(),views=d.per_day.reduce((a,x)=>a+x.n,0),mx=Math.max(1,...d.per_day.map(x=>x.n));
- $('out').innerHTML=`<div class="cards"><div class="card"><b>${views}</b><span>бет қаралды (${d.days} күн)</span></div><div class="card"><b>${d.searches.reduce((a,x)=>a+x.n,0)}</b><span>іздеу</span></div><div class="card"><b>${d.ai_questions.reduce((a,x)=>a+x.n,0)}</b><span>AI сұрағы</span></div><div class="card"><b>${d.users}</b><span>тіркелген қолданушы</span></div><div class="card"><b>${d.club_posts}</b><span>клуб пікірі</span></div></div>
- <h3>Күн сайынғы қаралым</h3><div class="bars">${d.per_day.map(x=>`<div title="${x.day}: ${x.n}" style="height:${x.n/mx*100}%"></div>`).join('')}</div>
- <div class="grid">${tbl('Ең көп ашылған беттер',d.pages)}${tbl('Не іздейді',d.searches)}${tbl('AI-ға сұрақтар',d.ai_questions)}${tbl('Тілдер',d.langs)}</div><h3>Пікірлерді модерациялау</h3><div id="mod"></div>`;mod(k)};
-async function mod(k){const r=await fetch('/api/admin/posts',{headers:{'X-Admin-Key':k}});if(!r.ok)return;const d=await r.json();
- const row=(t,x,w)=>`<tr><td>${e(w)}</td><td><b>${e(x.author||'Қолданушы')}</b>: ${e(x.text)}<br><small>${e(x.created_at)}</small></td><td><button data-k="${t}" data-id="${x.id}">Өшіру</button></td></tr>`;
- const rows=[...d.uni.map(x=>row('uni',x,'ЖОО '+x.uni_code+(x.parent_id?' (жауап)':''))),...d.club.map(x=>row('club',x,'Клуб: '+x.topic))];
- $('mod').innerHTML=rows.length?`<table>${rows.join('')}</table>`:'<p>Пікір жоқ</p>';
- $('mod').onclick=async ev=>{const b=ev.target.closest('button');if(!b||!confirm('Пікір біржола өшеді. Жалғастырасың ба?'))return;const q=await fetch(`/api/admin/posts/${b.dataset.k}/${b.dataset.id}`,{method:'DELETE',headers:{'X-Admin-Key':k}});q.ok?mod(k):alert('Өшіру мүмкін болмады: '+q.status)}}
+'use strict';
+const $=id=>document.getElementById(id);
+const E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const N=n=>(+n||0).toLocaleString('ru-RU');
+const D=s=>{if(!s)return '—';const d=new Date(s);return isNaN(d)?E(s):d.toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})};
+let VIEW='overview';
+
+async function api(path,opt={}){
+ const r=await fetch(path,{...opt,credentials:'same-origin',headers:{...(opt.headers||{}),'X-BZ-Admin':'1'}});
+ if(r.status===401){gate();throw new Error('401')}
+ if(r.status===429){throw new Error('Тым көп әрекет. 15 минуттан кейін қайталаңыз.')}
+ if(!r.ok){let m='Сервер қатесі: '+r.status;try{m=(await r.json()).detail||m}catch(e){}throw new Error(m)}
+ return r.status===204?null:(r.headers.get('content-type')||'').includes('json')?r.json():r;
+}
+async function gate(){$('app').hidden=true;$('login').hidden=false;$('lf').hidden=true;$('ldev').hidden=true;
+ let d;try{d=await (await fetch('/api/admin/device',{credentials:'same-origin'})).json()}catch(e){$('ldev').hidden=false;$('ldev').innerHTML='<p class="err">Серверге қосылу мүмкін болмады.</p>';return}
+ if(d.logged_in&&d.allowed)return start();
+ if(!d.configured){$('ldev').hidden=false;$('ldev').innerHTML='<h1>Панель әлі бапталмаған</h1><p>Render-де <b>BZ_ADMIN_USER</b> және <b>BZ_ADMIN_PASSWORD_HASH</b> орнатылмаған.</p>';return}
+ if(!d.allowed){$('ldev').hidden=false;$('ldev').innerHTML=`<h1>Бұл құрылғыға рұқсат жоқ</h1><p>Панель тек тіркелген құрылғыдан ашылады. Бұл сенің құрылғың болса, төмендегі кодты Render-дегі <b>BZ_ADMIN_DEVICES</b> айнымалысына қос (бірнеше код болса, үтірмен бөл). Render қайта қосылған соң бетті жаңарт.</p><div class="code">${E(d.code)}</div><p>Код осы браузерге байланған. Браузердің деректерін (cookie) тазаласаң, жаңа код шығады.</p>`;return}
+ $('lf').hidden=false;$('lu').focus()}
+$('lf').onsubmit=async ev=>{ev.preventDefault();$('lerr').textContent='';const btn=ev.submitter||$('lf').querySelector('button');btn.disabled=true;
+ try{const r=await fetch('/api/admin/login',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-BZ-Admin':'1'},body:JSON.stringify({username:$('lu').value,password:$('lp').value})});
+  $('lp').value='';
+  if(r.status===204)return start();
+  if(r.status===403)return gate();
+  $('lerr').textContent=r.status===401?'Логин немесе құпиясөз қате.':r.status===429?'Тым көп әрекет. 15 минуттан кейін қайталаңыз.':'Қате: '+r.status;
+ }catch(e){$('lerr').textContent='Серверге қосылу мүмкін болмады.'}finally{btn.disabled=false}};
+$('out').onclick=async()=>{await fetch('/api/admin/logout',{method:'POST',credentials:'same-origin',headers:{'X-BZ-Admin':'1'}}).catch(()=>{});gate()};
+document.querySelectorAll('.nav[data-v]').forEach(b=>b.onclick=()=>go(b.dataset.v));
+function start(){$('login').hidden=true;$('app').hidden=false;$('lf').hidden=true;go(location.hash.slice(1)||'overview')}
+function go(v){VIEW=V[v]?v:'overview';history.replaceState(null,'','#'+VIEW);document.querySelectorAll('.nav[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===VIEW));
+ $('view').innerHTML='<p class="muted">Жүктелуде…</p>';V[VIEW]($('view')).catch(e=>{if(e.message!=='401')$('view').innerHTML=`<p class="err">${E(e.message)}</p>`})}
+const bars=(rows,days)=>{const m=new Map(rows.map(r=>[r.day,r.n])),L=[];for(let i=days-1;i>=0;i--){const d=new Date(Date.now()-i*864e5).toISOString().slice(0,10);L.push([d,m.get(d)||0])}
+ const mx=Math.max(1,...L.map(x=>x[1]));return `<div class="bars">${L.map(([d,n])=>`<div title="${d}: ${n}" style="height:${n/mx*100}%"></div>`).join('')}</div><div class="ax"><span>${L[0][0]}</span><span>${L[L.length-1][0]}</span></div>`};
+const list=(rows,fn)=>rows.length?`<table>${rows.map(fn).join('')}</table>`:'<p class="empty">Дерек жоқ</p>';
+
+const V={
+async overview(el){const d=await api('/api/admin/overview');
+ el.innerHTML=`<div class="head"><h2>Шолу</h2><div class="st">
+  <span class="pill ${d.db==='postgres'?'ok':'w'}">Дерекқор: ${d.db==='postgres'?'PostgreSQL (тұрақты)':'SQLite (уақытша)'}</span>
+  <span class="pill ${d.ai_enabled?'ok':'w'}">AI көмекші: ${d.ai_enabled?'қосулы':'өшік'}</span></div></div>
+ ${d.db!=='postgres'?'<div class="box sm" style="border-color:color-mix(in srgb,var(--g) 45%,transparent)"><b style="color:var(--g)">Назар аударыңыз:</b> дерекқор уақытша (SQLite). Render сайтты жаңартқан немесе қайта қосқан сайын қолданушылар, жоспарлар мен пікірлер өшеді. Тұрақты болуы үшін Render-ге <b>DATABASE_URL</b> (Neon PostgreSQL) қосыңыз.</div>':''}
+ <div class="cards">
+  <div class="card"><b>${N(d.users.total)}</b><span>тіркелген қолданушы</span></div>
+  <div class="card"><b>${N(d.users.today)}</b><span>бүгін тіркелді</span></div>
+  <div class="card"><b>${N(d.users.week)}</b><span>соңғы 7 күнде тіркелді</span></div>
+  <div class="card"><b>${N(d.users.active_week)}</b><span>7 күнде кірген</span></div>
+  <div class="card"><b>${N(d.plans)}</b><span>жоспар сақтаған</span></div>
+  <div class="card"><b>${N(d.posts.uni+d.posts.club)}</b><span>пікір (ЖОО ${N(d.posts.uni)} · клуб ${N(d.posts.club)})</span></div>
+  <div class="card"><b>${N(d.views_week)}</b><span>бет қаралды (7 күн)</span></div>
+ </div>
+ <div class="box"><h3>Күн сайын тіркелгендер (30 күн)</h3>${bars(d.signups_per_day,30)}</div>
+ <div class="grid">
+  <div class="box"><h3>Жоспарға ең көп қосылған мамандықтар</h3>${list(d.top_plan_majors,r=>`<tr><td><b>${E(r.code)}</b> ${E(r.name)}</td><td class="n">${N(r.n)}</td></tr>`)}</div>
+  <div class="box"><h3>Жоспарға ең көп қосылған ЖОО-лар</h3>${list(d.top_plan_unis,r=>`<tr><td>${E(r.name)}</td><td class="n">${N(r.n)}</td></tr>`)}</div>
+ </div>`},
+
+async users(el,st={q:'',off:0}){const LIM=50;
+ const d=await api(`/api/admin/users?q=${encodeURIComponent(st.q)}&limit=${LIM}&offset=${st.off}`);
+ el.innerHTML=`<div class="head"><h2>Қолданушылар <span class="muted" style="font-weight:400">${N(d.total)}</span></h2><button class="btn" id="csv">CSV жүктеу (Excel)</button></div>
+ <div class="tb"><input class="in" id="uq" type="search" placeholder="Аты, email немесе телефон" value="${E(st.q)}"></div>
+ <div class="box tw">${d.items.length?`<table class="ut"><thead><tr><th>Аты</th><th>Email / телефон</th><th>Кіру тәсілі</th><th>Тіркелген</th><th>Соңғы кіру</th><th class="n">Жоспар</th><th class="n">Пікір</th></tr></thead><tbody>
+ ${d.items.map(u=>`<tr class="cl" data-id="${E(u.id)}"><td><b>${E(u.name||'—')}</b></td><td>${E(u.email||u.phone||'—')}</td><td class="muted">${E(u.provider||'—')}</td><td>${D(u.created_at)}</td><td>${D(u.last_login)}</td><td class="n">${u.plan_majors} / ${u.plan_unis}</td><td class="n">${u.posts}</td></tr>`).join('')}</tbody></table>`:'<p class="empty">Қолданушы табылмады</p>'}
+ ${d.total>LIM?`<div class="pg"><button class="btn s" id="pp" ${st.off?'':'disabled'}>← Алдыңғы</button><span>${st.off+1}–${Math.min(st.off+LIM,d.total)} / ${N(d.total)}</span><button class="btn s" id="pn" ${st.off+LIM<d.total?'':'disabled'}>Келесі →</button></div>`:''}</div>
+ <p class="muted sm">«Жоспар» бағаны: мамандық саны / ЖОО саны. Жолды бассаң, толық ақпарат ашылады.</p>`;
+ let t;$('uq').oninput=ev=>{clearTimeout(t);t=setTimeout(()=>V.users(el,{q:ev.target.value.trim(),off:0}).then(()=>{const i=$('uq');i.focus();i.setSelectionRange(i.value.length,i.value.length)}),300)};
+ if($('pp'))$('pp').onclick=()=>V.users(el,{...st,off:Math.max(0,st.off-LIM)});
+ if($('pn'))$('pn').onclick=()=>V.users(el,{...st,off:st.off+LIM});
+ $('csv').onclick=async()=>{const r=await api('/api/admin/users.csv');const b=await r.blob();const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`bilimizde-users-${new Date().toISOString().slice(0,10)}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+ el.querySelectorAll('tr.cl').forEach(tr=>tr.onclick=()=>user(tr.dataset.id,()=>V.users(el,st)))},
+
+async posts(el){const d=await api('/api/admin/posts?limit=300');
+ const all=[...d.uni.map(x=>({...x,k:'uni',w:'ЖОО '+x.uni_code+(x.parent_id?' · жауап':'')})),...d.club.map(x=>({...x,k:'club',w:'Клуб · '+x.topic}))].sort((a,b)=>String(b.created_at).localeCompare(String(a.created_at)));
+ el.innerHTML=`<div class="head"><h2>Пікірлер <span class="muted" style="font-weight:400">${N(all.length)}</span></h2><select class="in" id="pf" style="width:auto"><option value="">Барлығы</option><option value="uni">ЖОО беттері</option><option value="club">Клуб</option></select></div>
+ <div class="box" id="pl"></div>`;
+ const draw=()=>{const f=$('pf').value,L=all.filter(x=>!f||x.k===f);
+  $('pl').innerHTML=L.length?L.map(x=>`<div class="post"><div class="t"><span class="tag">${E(x.w)}</span> <b>${E(x.user_name||x.author||'Қолданушы')}</b> <small>${E(x.user_email||'')} · ${D(x.created_at)}</small><div>${E(x.text)}</div></div><button class="btn s d" data-k="${x.k}" data-id="${x.id}">Өшіру</button></div>`).join(''):'<p class="empty">Пікір жоқ</p>'};
+ $('pf').onchange=draw;draw();
+ $('pl').onclick=async ev=>{const b=ev.target.closest('button[data-id]');if(!b||!confirm('Пікір біржола өшеді (ЖОО пікірі болса, оған жазылған жауаптар да). Жалғастырасыз ба?'))return;
+  try{await api(`/api/admin/posts/${b.dataset.k}/${b.dataset.id}`,{method:'DELETE'});V.posts(el)}catch(e){alert(e.message)}}},
+
+async stats(el,days=30){const d=await api(`/api/admin/stats?days=${days}`),views=d.per_day.reduce((a,x)=>a+x.n,0);
+ const t=(h,rows)=>`<div class="box"><h3>${h}</h3>${list(rows,r=>`<tr><td>${E(r.value||r.lang||'—')}</td><td class="n">${N(r.n)}</td></tr>`)}</div>`;
+ el.innerHTML=`<div class="head"><h2>Статистика</h2><select class="in" id="sd" style="width:auto">${[7,30,90,365].map(n=>`<option value="${n}" ${n==days?'selected':''}>${n} күн</option>`).join('')}</select></div>
+ <div class="cards"><div class="card"><b>${N(views)}</b><span>бет қаралды</span></div><div class="card"><b>${N(d.searches.reduce((a,x)=>a+x.n,0))}</b><span>іздеу</span></div><div class="card"><b>${N(d.ai_questions.reduce((a,x)=>a+x.n,0))}</b><span>AI сұрағы</span></div></div>
+ <div class="box"><h3>Күн сайынғы қаралым</h3>${bars(d.per_day,days)}</div>
+ <div class="grid">${t('Ең көп ашылған беттер',d.pages)}${t('Не іздейді',d.searches)}${t('AI-ға қойылған сұрақтар',d.ai_questions)}${t('Тілдер',d.langs)}</div>
+ <p class="muted sm">IP мекенжай сақталмайды. Іздеу мен AI сұрақтарындағы email мен телефон нөмірлері сақталмас бұрын жасырылады.</p>`;
+ $('sd').onchange=ev=>V.stats(el,+ev.target.value)},
+
+async data(el){const d=await api('/api/admin/overview'),x=d.data;
+ const row=(a,b,c)=>`<tr><td><b>${a}</b></td><td class="n">${b}</td><td class="muted">${c}</td></tr>`;
+ el.innerHTML=`<div class="head"><h2>Деректер</h2></div>
+ <div class="box tw"><h3>Сайттағы анықтамалық деректер (JSON файлдар)</h3><table><thead><tr><th>Жиын</th><th class="n">Саны</th><th>Файл</th></tr></thead><tbody>
+ ${row('Мамандық топтары',N(x.majors),'backend/app/data/majors.json')}
+ ${row('Қазақстан ЖОО-лары',N(x.universities),'universities.json, university_extra.json')}
+ ${row('Шетелдік университеттер',N(x.foreign),'foreign.json')}
+ ${row('ЖОО-ның өз шекті балдары',N(x.uni_thresholds)+' ЖОО · '+N(x.threshold_rows)+' жол','uni_thresholds.json')}
+ ${row('Сұрақ-жауап (AI базасы)',N(x.faq),'faq.json')}
+ </tbody></table><p class="muted sm">Бұл деректерді өзгерту үшін JSON файлды түзетіп, GitHub-қа салу керек — Render сайтты өзі жаңартады.</p></div>
+ <div class="box tw"><h3>Дерекқор (пайдаланушы деректері)</h3><table><thead><tr><th>Кесте</th><th class="n">Жазба</th><th>Мазмұны</th></tr></thead><tbody>
+ ${row('users',N(d.users.total),'Тіркелгендер: аты, email, кіру тәсілі, күндер')}
+ ${row('plans',N(d.plans),'«Жоспарым»: таңдалған мамандықтар мен ЖОО-лар')}
+ ${row('uni_posts',N(d.posts.uni),'ЖОО беттеріндегі пікірлер мен жауаптар')}
+ ${row('club_posts',N(d.posts.club),'Клуб жазбалары')}
+ </tbody></table><p class="muted sm">Дерекқор: ${d.db==='postgres'?'PostgreSQL (тұрақты)':'SQLite (уақытша — Render қайта қосылса өшеді)'}.</p></div>`}
+};
+
+async function user(id,back){const b=$('dlgb');$('dlg').hidden=false;b.innerHTML='<p class="muted">Жүктелуде…</p>';
+ try{const u=await api('/api/admin/users/'+encodeURIComponent(id));
+  b.innerHTML=`<div class="head"><h2>${E(u.name||'Аты жоқ')}</h2><button class="btn s" id="dx">✕ Жабу</button></div>
+  <dl class="kv"><dt>Email</dt><dd>${E(u.email||'—')}</dd><dt>Телефон</dt><dd>${E(u.phone||'—')}</dd><dt>Кіру тәсілі</dt><dd>${E(u.provider||'—')}</dd><dt>Тіркелген</dt><dd>${D(u.created_at)}</dd><dt>Соңғы кіру</dt><dd>${D(u.last_login)}</dd><dt>ID</dt><dd class="muted sm">${E(u.id)}</dd></dl>
+  <div class="box"><h3>Жоспары ${u.plan.updated_at?`<small class="muted" style="font-weight:400">· жаңартылды ${D(u.plan.updated_at)}</small>`:''}</h3>
+   <p class="muted sm" style="margin:0 0 6px">Мамандықтар</p>${u.plan.majors.length?u.plan.majors.map(m=>`<span class="tag">${E(m.code)} ${E(m.name)}</span>`).join(''):'<span class="muted">—</span>'}
+   <p class="muted sm" style="margin:12px 0 6px">ЖОО-лар</p>${u.plan.unis.length?u.plan.unis.map(m=>`<span class="tag">${E(m.name)}</span>`).join(''):'<span class="muted">—</span>'}</div>
+  <div class="box"><h3>Пікірлері (${u.uni_posts.length+u.club_posts.length})</h3>${[...u.uni_posts.map(p=>`<div class="post"><div class="t"><span class="tag">ЖОО ${E(p.uni_code)}${p.parent_id?' · жауап':''}</span> <small>${D(p.created_at)}</small><div>${E(p.text)}</div></div></div>`),...u.club_posts.map(p=>`<div class="post"><div class="t"><span class="tag">Клуб · ${E(p.topic)}</span> <small>${D(p.created_at)}</small><div>${E(p.text)}</div></div></div>`)].join('')||'<p class="empty">Пікір жоқ</p>'}</div>
+  <div class="box"><h3>Қолданушыны өшіру</h3><p class="muted sm" style="margin:0 0 10px">Профилі, жоспары және барлық пікірлері біржола өшеді. Адам өз деректерін өшіруді сұраса қолданыңыз.</p><button class="btn d" id="ddel">Біржола өшіру</button></div>`;
+  $('dx').onclick=close;
+  $('ddel').onclick=async()=>{if(!confirm(`«${u.name||u.email||u.id}» қолданушысы мен оның барлық деректері біржола өшеді. Қайтару мүмкін емес. Жалғастырасыз ба?`))return;
+   try{await api('/api/admin/users/'+encodeURIComponent(id),{method:'DELETE'});close();back&&back()}catch(e){alert(e.message)}};
+ }catch(e){if(e.message!=='401')b.innerHTML=`<p class="err">${E(e.message)}</p><button class="btn s" onclick="document.getElementById('dlg').hidden=true">Жабу</button>`}}
+function close(){$('dlg').hidden=true}
+$('dlg').onclick=ev=>{if(ev.target.id==='dlg')close()};
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape')close()});
+
+gate();
 </script>
 </body>
 </html>

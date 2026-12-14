@@ -44,7 +44,7 @@ frontend/
   js/pages2.js           «Сайт туралы», «Өткен жылдар», «Магистратура», «Жаңалықтар»
   js/reviews.js          ЖОО пікірлері мен талқылауы
   js/plan.js, test.js, more.js, extras.js, auth.js, track.js, i18n.js
-  admin.html             статистика беті (BZ_ADMIN_KEY)
+  admin.html             басқару панелі (логин + құпиясөз + рұқсат етілген құрылғы)
 Shekti-ball-ozgertu.html ЖОО шекті балдарын ыңғайлы өзгерту беті
 render.yaml              Render баптауы
 ```
@@ -79,7 +79,7 @@ Render → сервис → **Environment** бөлімінде қосылады.
 | Айнымалы | Не үшін |
 |---|---|
 | `BZ_SITE_URL` | Сайттың толық адресі (мысалы `https://bilimizde.onrender.com`). sitemap.xml, SEO беттері, Telegram-бот сілтемелері үшін |
-| `BZ_ADMIN_KEY` | `/admin.html` статистика және модерация бетінің құпия кілті (өзің ойлап тап) |
+| `BZ_ADMIN_USER`, `BZ_ADMIN_PASSWORD_HASH`, `BZ_ADMIN_DEVICES` | `/admin.html` басқару панелі: логин, құпиясөз хэші (`python -m backend.app.adminauth` жасайды) және панель ашылатын құрылғы кодтары |
 | `DATABASE_URL` | Render PostgreSQL адресі. Болмаса — SQLite (тегін Render-де қайта іске қосқанда тазаланады) |
 | `FIREBASE_PROJECT_ID`, `FIREBASE_WEB_CONFIG` | Google және телефон арқылы кіру. WEB_CONFIG — Firebase Console → Project settings → Web app конфигі (JSON бір жолмен) |
 | `AUTH_REQUIRED` | `1` (әдепкі) — Firebase қосулы болса, әр адам Google/телефон арқылы кірмейінше сайтты қолдана алмайды. `0` — кіру міндетті емес |
@@ -128,7 +128,7 @@ Service-account JSON **керек емес** және оны ешкімге бе
 | `GET /api/faq` | AI білім қоры |
 | `POST /api/ask` | AI сұрағы `{question, context}` |
 | `GET /api/club`, `POST /api/club` | клуб пікірлері `{topic, text}` (Firebase қосулы болса, жазу үшін кіру керек) |
-| `GET /api/admin/posts`, `DELETE /api/admin/posts/{uni\|club}/{id}` | модерация, `X-Admin-Key` тақырыбымен |
+| `GET /api/admin/posts`, `DELETE /api/admin/posts/{uni\|club}/{id}` | модерация, панельге кірген сессия (cookie) және `X-BZ-Admin: 1` тақырыбымен |
 | `GET /api/bootstrap` | сайтқа керек барлық мәлімет бір сұраныспен |
 
 ## Render-ге орналастыру (тегін)

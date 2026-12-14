@@ -28,13 +28,12 @@ from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from . import auth, db, news as newsmod, telegram_bot
+from . import adminauth, auth, db, news as newsmod, telegram_bot
 
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
 FRONTEND_DIR = BASE_DIR.parent.parent / "frontend"
 SITE_URL = os.environ.get("BZ_SITE_URL", "").rstrip("/")
-ADMIN_KEY = os.environ.get("BZ_ADMIN_KEY", "").strip()
 
 ANTHROPIC_API_KEY = os.environ.get("ANTHROPIC_API_KEY", "").strip()
 AI_MODEL = os.environ.get("BZ_AI_MODEL", "claude-haiku-5-5")
@@ -630,28 +629,85 @@ def track(body: TrackBody, request: Request):
     return Response(status_code=204)
 
 
-def require_admin(request: Request, key: Optional[str]) -> None:
-    """Әкімші кілті X-Admin-Key тақырыбында келеді (URL-де емес, логтарда қалмасын)."""
-    if ADMIN_KEY and key and hmac.compare_digest(key.encode(), ADMIN_KEY.encode()):
+def _is_https(request: Request) -> bool:
+    return request.headers.get("x-forwarded-proto", request.url.scheme) == "https"
+
+
+def require_admin(request: Request) -> None:
+    """Панельге тек логин+құпиясөзбен кірген, рұқсат етілген құрылғыдан ғана болады."""
+    ok = (request.headers.get("x-bz-admin") == "1"  # басқа сайттан жіберілген сұрауға жол жоқ
+          and adminauth.check_session(request.cookies.get(adminauth.SESSION_COOKIE), request.cookies.get(adminauth.DEVICE_COOKIE)))
+    if ok:
         return
-    check_rate(client_ip(request), limit=20, window=600, bucket="admin")  # кілтті теруден қорғау
-    raise HTTPException(403, "Рұқсат жоқ")
+    check_rate(client_ip(request), limit=30, window=600, bucket="admin")
+    raise HTTPException(401, "Кіру қажет")
+
+
+def _set_cookie(resp: Response, request: Request, name: str, value: str, max_age: int) -> None:
+    resp.set_cookie(name, value, max_age=max_age, path=adminauth.COOKIE_PATH, httponly=True,
+                    secure=_is_https(request), samesite="strict")
+
+
+@app.get("/api/admin/device", tags=["Модерация"])
+def admin_device(request: Request):
+    """Осы браузердің құрылғы кодын береді (жоқ болса жасайды). Код BZ_ADMIN_DEVICES тізімінде болуы керек."""
+    tok = request.cookies.get(adminauth.DEVICE_COOKIE)
+    fresh = not tok
+    if fresh:
+        check_rate(client_ip(request), limit=30, window=600, bucket="admin-dev")
+        tok = adminauth.new_device_token()
+    resp = Response(json.dumps({"code": adminauth.device_code(tok), "allowed": adminauth.device_allowed(tok),
+                                "configured": adminauth.enabled(),
+                                "logged_in": adminauth.check_session(request.cookies.get(adminauth.SESSION_COOKIE), tok)}),
+                    media_type="application/json")
+    if fresh:
+        _set_cookie(resp, request, adminauth.DEVICE_COOKIE, tok, 5 * 365 * 86400)
+    return resp
+
+
+class AdminLogin(BaseModel):
+    username: str = Field(..., max_length=100)
+    password: str = Field(..., max_length=200)
+
+
+@app.post("/api/admin/login", tags=["Модерация"])
+def admin_login(body: AdminLogin, request: Request):
+    if request.headers.get("x-bz-admin") != "1":
+        raise HTTPException(400)
+    check_rate(client_ip(request), limit=5, window=900, bucket="admin-login")  # 15 минутта 5 әрекет
+    if not adminauth.enabled():
+        raise HTTPException(503, "Панель бапталмаған: Render-де BZ_ADMIN_USER мен BZ_ADMIN_PASSWORD_HASH жоқ")
+    dev = request.cookies.get(adminauth.DEVICE_COOKIE)
+    if not adminauth.device_allowed(dev):
+        raise HTTPException(403, "Бұл құрылғыға рұқсат жоқ")
+    if not adminauth.check_login(body.username, body.password):
+        raise HTTPException(401, "Логин немесе құпиясөз қате")
+    resp = Response(status_code=204)
+    _set_cookie(resp, request, adminauth.SESSION_COOKIE, adminauth.make_session(dev), adminauth.SESSION_TTL)
+    return resp
+
+
+@app.post("/api/admin/logout", tags=["Модерация"], status_code=204)
+def admin_logout(request: Request):
+    resp = Response(status_code=204)
+    resp.delete_cookie(adminauth.SESSION_COOKIE, path=adminauth.COOKIE_PATH)
+    return resp
 
 
 @app.get("/api/admin/posts", tags=["Модерация"])
-def admin_posts(request: Request, x_admin_key: Optional[str] = Header(None), limit: int = Query(100, ge=1, le=500)):
+def admin_posts(request: Request, limit: int = Query(100, ge=1, le=500)):
     """Соңғы пікірлер (клуб және ЖОО беттері) — модерация үшін."""
-    require_admin(request, x_admin_key)
+    require_admin(request)
     return {
-        "club": db.query("SELECT id, topic, text, author, created_at FROM club_posts ORDER BY id DESC LIMIT ?", (limit,)),
-        "uni": db.query("SELECT id, uni_code, parent_id, text, author, created_at FROM uni_posts ORDER BY id DESC LIMIT ?", (limit,)),
+        "club": db.query("SELECT p.id, p.topic, p.text, p.author, p.user_id, p.created_at, u.name AS user_name, u.email AS user_email FROM club_posts p LEFT JOIN users u ON u.id = p.user_id ORDER BY p.id DESC LIMIT ?", (limit,)),
+        "uni": db.query("SELECT p.id, p.uni_code, p.parent_id, p.text, p.author, p.user_id, p.created_at, u.name AS user_name, u.email AS user_email FROM uni_posts p LEFT JOIN users u ON u.id = p.user_id ORDER BY p.id DESC LIMIT ?", (limit,)),
     }
 
 
 @app.delete("/api/admin/posts/{kind}/{pid}", tags=["Модерация"], status_code=204)
-def admin_post_del(kind: str, pid: int, request: Request, x_admin_key: Optional[str] = Header(None)):
+def admin_post_del(kind: str, pid: int, request: Request):
     """Пікірді өшіру. ЖОО пікірі жауаптарымен бірге өшеді."""
-    require_admin(request, x_admin_key)
+    require_admin(request)
     if kind == "club":
         db.execute("DELETE FROM club_posts WHERE id = ?", (pid,))
     elif kind == "uni":
@@ -662,9 +718,9 @@ def admin_post_del(kind: str, pid: int, request: Request, x_admin_key: Optional[
 
 
 @app.get("/api/admin/stats", tags=["Аналитика"])
-def admin_stats(request: Request, x_admin_key: Optional[str] = Header(None), days: int = Query(30, ge=1, le=365)):
-    """Статистика: BZ_ADMIN_KEY орнатылғанда ғана."""
-    require_admin(request, x_admin_key)
+def admin_stats(request: Request, days: int = Query(30, ge=1, le=365)):
+    """Статистика."""
+    require_admin(request)
     since = (dt.date.today() - dt.timedelta(days=days - 1)).isoformat()
     top = lambda k: db.query("SELECT value, COUNT(*) AS n FROM events WHERE kind = ? AND day >= ? GROUP BY value ORDER BY n DESC LIMIT 30", (k, since))
     return {
@@ -679,6 +735,149 @@ def admin_stats(request: Request, x_admin_key: Optional[str] = Header(None), day
 def club_users() -> int:
     r = db.one("SELECT COUNT(*) AS n FROM users")
     return int(r["n"]) if r else 0
+
+
+# --- Әкімші панелі: қолданушылар, жоспарлар, пікірлер, деректер ---
+
+def _plan_of(uid: str) -> dict:
+    r = db.one("SELECT data, updated_at FROM plans WHERE user_id = ?", (uid,))
+    if not r:
+        return {"majors": [], "unis": [], "updated_at": None}
+    try:
+        d = json.loads(r["data"])
+    except (TypeError, ValueError):
+        d = {}
+    return {"majors": d.get("majors", []), "unis": d.get("unis", []), "updated_at": r["updated_at"]}
+
+
+def _counts_by_user(table: str) -> dict:
+    return {r["user_id"]: int(r["n"]) for r in db.query(f"SELECT user_id, COUNT(*) AS n FROM {table} WHERE user_id IS NOT NULL GROUP BY user_id")}
+
+
+def _users_rows(q: str = "") -> list[dict]:
+    sql = "SELECT id, name, email, phone, provider, created_at, last_login FROM users"
+    params: tuple = ()
+    if q:
+        sql += " WHERE LOWER(COALESCE(name, '')) LIKE ? OR LOWER(COALESCE(email, '')) LIKE ? OR LOWER(COALESCE(phone, '')) LIKE ?"
+        like = f"%{q.lower()}%"
+        params = (like, like, like)
+    rows = db.query(sql + " ORDER BY created_at DESC", params)
+    up, cp = _counts_by_user("uni_posts"), _counts_by_user("club_posts")
+    plans = {r["user_id"]: r["data"] for r in db.query("SELECT user_id, data FROM plans")}
+    for r in rows:
+        try:
+            p = json.loads(plans.get(r["id"]) or "{}")
+        except ValueError:
+            p = {}
+        r["plan_majors"] = len(p.get("majors", []))
+        r["plan_unis"] = len(p.get("unis", []))
+        r["posts"] = up.get(r["id"], 0) + cp.get(r["id"], 0)
+    return rows
+
+
+@app.get("/api/admin/overview", tags=["Модерация"])
+def admin_overview(request: Request):
+    """Басқару панелінің басты беті: қолданушылар, белсенділік, деректер көлемі."""
+    require_admin(request)
+    today = dt.date.today()
+    since = lambda d: (today - dt.timedelta(days=d - 1)).isoformat()
+    cnt = lambda q, p=(): int((db.one(q, p) or {"n": 0})["n"])
+    signups = db.query("SELECT SUBSTR(created_at, 1, 10) AS day, COUNT(*) AS n FROM users WHERE created_at >= ? GROUP BY SUBSTR(created_at, 1, 10) ORDER BY day", (since(30),))
+    pm, pu = defaultdict(int), defaultdict(int)
+    for r in db.query("SELECT data FROM plans"):
+        try:
+            d = json.loads(r["data"])
+        except ValueError:
+            continue
+        for c in d.get("majors", []):
+            pm[c] += 1
+        for c in d.get("unis", []):
+            pu[c] += 1
+    mn = {m["code"]: m["name"] for m in majors()}
+    un = {u["code"]: u["name"] for u in universities()}
+    top = lambda m, names: [{"code": k, "name": names.get(k, k), "n": n} for k, n in sorted(m.items(), key=lambda x: -x[1])[:10]]
+    ut = load("uni_thresholds").get("unis", {})
+    return {
+        "db": "postgres" if db.IS_PG else "sqlite",
+        "ai_enabled": bool(ANTHROPIC_API_KEY),
+        "users": {
+            "total": cnt("SELECT COUNT(*) AS n FROM users"),
+            "today": cnt("SELECT COUNT(*) AS n FROM users WHERE created_at >= ?", (today.isoformat(),)),
+            "week": cnt("SELECT COUNT(*) AS n FROM users WHERE created_at >= ?", (since(7),)),
+            "month": cnt("SELECT COUNT(*) AS n FROM users WHERE created_at >= ?", (since(30),)),
+            "active_week": cnt("SELECT COUNT(*) AS n FROM users WHERE last_login >= ?", (since(7),)),
+        },
+        "signups_per_day": signups,
+        "plans": cnt("SELECT COUNT(*) AS n FROM plans"),
+        "top_plan_majors": top(pm, mn),
+        "top_plan_unis": top(pu, un),
+        "posts": {"uni": cnt("SELECT COUNT(*) AS n FROM uni_posts"), "club": cnt("SELECT COUNT(*) AS n FROM club_posts")},
+        "views_week": cnt("SELECT COUNT(*) AS n FROM events WHERE kind = 'page' AND day >= ?", (since(7),)),
+        "data": {
+            "majors": len(majors()), "universities": len(universities()), "foreign": len(foreign()),
+            "uni_thresholds": len(ut), "threshold_rows": sum(len(v.get("t", {})) for v in ut.values()),
+            "faq": len(load("faq")),
+        },
+    }
+
+
+@app.get("/api/admin/users", tags=["Модерация"])
+def admin_users(request: Request,
+                q: str = Query("", max_length=100), limit: int = Query(50, ge=1, le=500), offset: int = Query(0, ge=0)):
+    """Тіркелген қолданушылар: іздеу, беттеп көрсету."""
+    require_admin(request)
+    rows = _users_rows(q.strip())
+    return {"total": len(rows), "items": rows[offset:offset + limit]}
+
+
+@app.get("/api/admin/users.csv", tags=["Модерация"])
+def admin_users_csv(request: Request):
+    """Қолданушылар тізімі CSV файл ретінде (Excel ашады)."""
+    require_admin(request)
+    import csv
+    import io
+    buf = io.StringIO()
+    w = csv.writer(buf)
+    cols = ["id", "name", "email", "phone", "provider", "created_at", "last_login", "plan_majors", "plan_unis", "posts"]
+    w.writerow(cols)
+    for r in _users_rows():
+        # Excel формула ретінде оқымасын (=, +, -, @ басталатын мәндер)
+        w.writerow(["'" + v if isinstance(v, str) and v and v[0] in "=+-@" else v for v in (r.get(c) for c in cols)])
+    return Response("﻿" + buf.getvalue(), media_type="text/csv; charset=utf-8",
+                    headers={"Content-Disposition": f"attachment; filename=bilimizde-users-{dt.date.today().isoformat()}.csv"})
+
+
+@app.get("/api/admin/users/{uid}", tags=["Модерация"])
+def admin_user(uid: str, request: Request):
+    """Бір қолданушы: профилі, жоспары, жазған пікірлері."""
+    require_admin(request)
+    u = db.one("SELECT id, name, email, phone, provider, created_at, last_login FROM users WHERE id = ?", (uid,))
+    if not u:
+        raise HTTPException(404, "Қолданушы табылмады")
+    p = _plan_of(uid)
+    mn = {m["code"]: m["name"] for m in majors()}
+    un = {x["code"]: x["name"] for x in universities()}
+    return {
+        **u,
+        "plan": {"updated_at": p["updated_at"],
+                 "majors": [{"code": c, "name": mn.get(c, c)} for c in p["majors"]],
+                 "unis": [{"code": c, "name": un.get(c, c)} for c in p["unis"]]},
+        "uni_posts": db.query("SELECT id, uni_code, parent_id, text, created_at FROM uni_posts WHERE user_id = ? ORDER BY id DESC", (uid,)),
+        "club_posts": db.query("SELECT id, topic, text, created_at FROM club_posts WHERE user_id = ? ORDER BY id DESC", (uid,)),
+    }
+
+
+@app.delete("/api/admin/users/{uid}", tags=["Модерация"], status_code=204)
+def admin_user_del(uid: str, request: Request):
+    """Қолданушыны және оның барлық деректерін өшіру (мысалы, ол өзі сұраса)."""
+    require_admin(request)
+    ids = [r["id"] for r in db.query("SELECT id FROM uni_posts WHERE user_id = ?", (uid,))]
+    for pid in ids:
+        db.execute("DELETE FROM uni_posts WHERE id = ? OR parent_id = ?", (pid, pid))
+    db.execute("DELETE FROM club_posts WHERE user_id = ?", (uid,))
+    db.execute("DELETE FROM plans WHERE user_id = ?", (uid,))
+    db.execute("DELETE FROM users WHERE id = ?", (uid,))
+    return Response(status_code=204)
 
 
 # --- Telegram-бот ---

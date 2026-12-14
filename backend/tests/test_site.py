@@ -10,17 +10,28 @@ os.environ.pop("DATABASE_URL", None)
 import pytest
 from fastapi.testclient import TestClient
 
-from backend.app import auth, main, news, telegram_bot
+from backend.app import adminauth, auth, main, news, telegram_bot
 
 c = TestClient(main.app)
-KEY = {"X-Admin-Key": "test-key"}
+H = {"X-BZ-Admin": "1"}
 
 
 @pytest.fixture(autouse=True)
 def clean(monkeypatch):
     main._RATE.clear()
-    monkeypatch.setattr(main, "ADMIN_KEY", "test-key")
+    monkeypatch.setattr(adminauth, "USER", "admin")
+    monkeypatch.setattr(adminauth, "PASSWORD_HASH", adminauth.hash_password("дұрыс-құпиясөз-123", iterations=1000))
+    monkeypatch.setattr(adminauth, "DEVICES", set())
     monkeypatch.setattr(auth, "ENABLED", False)
+
+
+def admin_client():
+    """Рұқсат етілген құрылғыдан логин+құпиясөзбен кірген браузер."""
+    a = TestClient(main.app, headers=H)
+    code = a.get("/api/admin/device").json()["code"]
+    adminauth.DEVICES.add(code)
+    assert a.post("/api/admin/login", json={"username": "admin", "password": "дұрыс-құпиясөз-123"}).status_code == 204
+    return a
 
 
 def login(monkeypatch, name=""):
@@ -80,17 +91,52 @@ def test_moderation(monkeypatch):
     p = c.post("/api/uni/001/posts", json={"text": "спам"}, headers=h).json()["posts"][0]
     assert p["author"] is None
     c.post("/api/uni/001/posts", json={"text": "жауап", "parent_id": p["id"]}, headers=h)
-    assert c.get("/api/admin/posts").status_code == 403
-    assert c.delete(f"/api/admin/posts/uni/{p['id']}", headers={"X-Admin-Key": "wrong"}).status_code == 403
-    assert len(c.get("/api/admin/posts", headers=KEY).json()["uni"]) == 2
-    assert c.delete(f"/api/admin/posts/uni/{p['id']}", headers=KEY).status_code == 204
-    assert c.get("/api/admin/posts", headers=KEY).json()["uni"] == []
+    assert c.get("/api/admin/posts").status_code == 401
+    assert c.delete(f"/api/admin/posts/uni/{p['id']}", headers={"X-Admin-Key": "wrong"}).status_code == 401
+    a = admin_client()
+    assert len(a.get("/api/admin/posts").json()["uni"]) == 2
+    assert a.delete(f"/api/admin/posts/uni/{p['id']}").status_code == 204
+    assert a.get("/api/admin/posts").json()["uni"] == []
 
 
-def test_admin_key_not_accepted_in_url_and_bruteforce_limited():
-    assert c.get("/api/admin/stats?key=test-key").status_code == 403
-    assert c.get("/api/admin/stats", headers=KEY).status_code == 200
-    assert [c.get("/api/admin/stats").status_code for _ in range(25)][-1] == 429
+def test_admin_login_device_and_password():
+    a = TestClient(main.app, headers=H)
+    d = a.get("/api/admin/device").json()
+    assert d["configured"] and not d["allowed"] and len(d["code"]) == 19
+    good = {"username": "admin", "password": "дұрыс-құпиясөз-123"}
+    assert a.post("/api/admin/login", json=good).status_code == 403          # құрылғы тіркелмеген
+    adminauth.DEVICES.add(d["code"])
+    assert a.post("/api/admin/login", json={**good, "password": "қате"}).status_code == 401
+    assert a.post("/api/admin/login", json={**good, "username": "x"}).status_code == 401
+    assert a.post("/api/admin/login", json=good, headers={"X-BZ-Admin": ""}).status_code == 400
+    assert a.get("/api/admin/stats").status_code == 401
+    assert a.post("/api/admin/login", json=good).status_code == 204
+    assert a.get("/api/admin/stats").status_code == 200
+    assert a.get("/api/admin/stats", headers={"X-BZ-Admin": ""}).status_code == 401   # тақырыпсыз (CSRF)
+    # Сессияны басқа құрылғыға көшірсе де ашылмайды
+    b = TestClient(main.app, headers=H)
+    b.get("/api/admin/device")
+    b.cookies.set(adminauth.SESSION_COOKIE, a.cookies.get(adminauth.SESSION_COOKIE), path=adminauth.COOKIE_PATH)
+    assert b.get("/api/admin/stats").status_code == 401
+    # Құпиясөз ауысса, ескі сессия жарамсыз
+    adminauth.PASSWORD_HASH = adminauth.hash_password("жаңа-құпиясөз-456", iterations=1000)
+    assert a.get("/api/admin/stats").status_code == 401
+    assert a.post("/api/admin/logout").status_code == 204
+
+
+def test_admin_login_bruteforce_limited():
+    a = TestClient(main.app, headers=H)
+    adminauth.DEVICES.add(a.get("/api/admin/device").json()["code"])
+    codes = [a.post("/api/admin/login", json={"username": "admin", "password": f"p{i}"}).status_code for i in range(7)]
+    assert codes[:5] == [401] * 5 and codes[-1] == 429
+    assert [c.get("/api/admin/stats", headers=H).status_code for _ in range(35)][-1] == 429
+
+
+def test_admin_password_hash():
+    h = adminauth.hash_password("abc", iterations=1000)
+    assert h.startswith("pbkdf2_sha256$1000$") and "abc" not in h
+    assert adminauth.verify_password("abc", h) and not adminauth.verify_password("abd", h)
+    assert not adminauth.verify_password("abc", "қоқыс")
 
 
 def test_track_masks_personal_data():
@@ -112,3 +158,29 @@ def test_telegram_answers_in_background(monkeypatch):
     body = {"message": {"chat": {"id": 1}, "text": "B057"}}
     assert c.post("/api/telegram/wrong", json=body).status_code == 404
     assert c.post("/api/telegram/s", json=body).json() == {"ok": True} and "B057" in sent[0]
+
+
+def test_admin_panel_users(monkeypatch):
+    h = login(monkeypatch, name="Әлия")
+    c.post("/api/auth/me", headers=h)
+    c.put("/api/plan", json={"majors": ["B057", "XXXX"], "unis": ["027"]}, headers=h)
+    c.post("/api/uni/027/posts", json={"text": "сұрақ"}, headers=h)
+    assert c.get("/api/admin/users").status_code == 401
+    assert c.get("/api/admin/overview").status_code == 401
+    a = admin_client()
+    ov = a.get("/api/admin/overview").json()
+    assert ov["users"]["total"] >= 1 and ov["plans"] >= 1 and ov["data"]["majors"] > 100
+    assert any(x["code"] == "B057" for x in ov["top_plan_majors"])
+    lst = a.get("/api/admin/users", params={"q": "secret@"}).json()
+    u = next(x for x in lst["items"] if x["id"] == "u1")
+    assert u["email"] == "secret@x.kz" and u["plan_majors"] == 1 and u["plan_unis"] == 1 and u["posts"] >= 1
+    one = a.get("/api/admin/users/u1").json()
+    assert one["plan"]["majors"][0]["code"] == "B057" and one["uni_posts"]
+    csv = a.get("/api/admin/users.csv")
+    assert csv.status_code == 200 and "secret@x.kz" in csv.text and csv.headers["content-type"].startswith("text/csv")
+    assert c.get("/api/admin/users.csv").status_code == 401
+    assert c.delete("/api/admin/users/u1").status_code == 401
+    assert a.delete("/api/admin/users/u1").status_code == 204
+    assert a.get("/api/admin/users/u1").status_code == 404
+    assert not main.db.query("SELECT id FROM uni_posts WHERE user_id = 'u1'")
+    assert not main.db.query("SELECT user_id FROM plans WHERE user_id = 'u1'")
