@@ -1262,3 +1262,25 @@ details.fold>summary::after{content:""!important;font-size:0!important}
 .rs-doc-b:hover{filter:brightness(1.07)}
 @media(max-width:760px){.rs-docs{padding:14px}.rs-doc-b{padding:0 14px}}
 .lc-st.na{opacity:.75}.lc-st.na i{font-style:normal;font-size:12px;color:var(--mut);white-space:nowrap}
+
+/* ===== Телефон нұсқасын жақсарту (2026-12-15) ===== */
+/* Есептегіштегі тізім: ақ жүйелік түстің орнына сайт түсі (компьютерде де) */
+.cxf select,#cxPair{color:var(--ink);background:var(--surf2,var(--surf));border:1px solid var(--line);border-radius:12px;min-height:42px;padding:0 12px}
+@media(max-width:760px){
+ /* Төменгі панель: 5 батырма бүкіл енге тең бөлінеді (бұрын жалпы nav{display:flex!important} ережесі бұзып тұрған) */
+ body nav.mtab{display:grid!important;gap:0;justify-items:stretch;overflow:visible;white-space:normal}
+ /* Есептегіштегі тізім: ақ жүйелік түстің орнына сайт түсі, саусаққа ыңғайлы биіктік */
+ .cxf select,#cxPair{min-height:46px;font-size:16px}
+ .cxs input{min-height:44px;font-size:16px}
+ /* Есептегіш: карточка ішіндегі карточканы алып тастаймыз — экран кеңірек */
+ #analyzer .calc{border:0;margin:0;padding:0 16px 8px;background:none;box-shadow:none;gap:18px}
+ #analyzer .calc>div:first-child{min-height:0;padding:22px 20px}
+ /* Бет басындағы фото-тақырыптар: биіктігі кішірейді, мазмұн экранға тезірек шығады */
+ body.pgb main section:not([hidden])>.wrap>.head:first-child{min-height:132px;padding:18px 18px 16px;margin-bottom:14px}
+ body.pgb main section:not([hidden])>.wrap>.head:first-child h2{font-size:clamp(22px,6.4vw,26px);line-height:1.15}
+ body:not([data-page=home]):not([data-page=search]) section.block,body:not([data-page=home]):not([data-page=search]) section.band{padding-top:0}
+ /* Саусақпен басуға ыңғайлы аймақ: кемінде 40–44px */
+ .hints button,.ur .hb,.xo .ch,.qr button,.chips button{min-height:40px}
+ .hs-bars button{padding:14px 0}
+ input,select,textarea{font-size:16px} /* iPhone енгізгенде бетті үлкейтпесін */
+}
