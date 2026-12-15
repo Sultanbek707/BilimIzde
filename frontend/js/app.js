@@ -505,7 +505,7 @@ const RGI={};const regOf=c=>{if(c in RGI)return RGI[c];const p=CITY[c];if(!p||!(
 const RN=k=>{const r=(window.KZR||[]).find(x=>x.k===k);return r?r.n[{ru:1,en:2}[document.documentElement.lang]||0]:k};
 const MUset=c=>{const m=(window.MU||{})[c];if(!m)return null;const y=Object.keys(m).sort().pop();return{y,s:new Set((m[y]||[]).map(r=>r[0]))}};
 P.map=e=>{
-if(!window.KZR){e.innerHTML=`<p class="km-intro">${KT('Карта жүктеліп жатыр…','Карта загружается…','Loading the map…')}</p>`;if(!P.map._l){P.map._l=1;const s=document.createElement('script');s.src='js/kzmap.js?v=20261210d';s.onload=()=>{if(document.body.dataset.page==='map')P.map(e)};s.onerror=()=>{window.KZR=[];if(document.body.dataset.page==='map')P.map(e)};document.head.append(s)}return}
+if(!window.KZR){e.innerHTML=`<p class="km-intro">${KT('Карта жүктеліп жатыр…','Карта загружается…','Loading the map…')}</p>`;if(!P.map._l){P.map._l=1;const s=document.createElement('script');s.src='js/kzmap.js?v=20261210f';s.onload=()=>{if(document.body.dataset.page==='map')P.map(e)};s.onerror=()=>{window.KZR=[];if(document.body.dataset.page==='map')P.map(e)};document.head.append(s)}return}
 const CK=u=>u.city_kk||u.city,TY=[...new Set(universities.map(u=>u.type))].filter(Boolean),MS=S.mj?MUset(S.mj):null;
 const UL=universities.filter(u=>(!S.mt||u.type===S.mt)&&(!MS||MS.s.has(u.code))),cnt={},by={};UL.forEach(u=>{const c=CK(u);cnt[c]=(cnt[c]||0)+1;(by[c]=by[c]||[]).push(u)});
 const CN={};universities.forEach(u=>{CN[CK(u)]=u.city});const cn=c=>CN[c]||c;
@@ -640,28 +640,24 @@ route();
 /* Басты беттегі фото 10 секунд сайын ауысады; әр беттің басында тақырыбына сай фото (Unsplash License) */
 (()=>{const hg=document.querySelector('.hero .wrap.hg');if(!hg)return;
 /* Басты бет слайдшоуы: әр ауысу әртүрлі эффектпен (шеңбер, қиғаш перде, ортадан ашылу, фокус, сырғу) */
-const S=[['hero-grads','_kd5cxwZOK4','Pang Yuhao','62% 30%'],['hs-library','dsvJgiBJTOs','Will van Wingerden','50% 50%'],['hs-board','NGxk5h3fVYQ','Vitaly Gariev','60% 40%'],['hs-caps','138SbPvRzaQ','Bernd Dittrich','50% 30%'],['hs-blue','o9olH5LziVg','Bunly Hort','50% 40%'],['hs-campus','KYIZbdm2dsU','Owen Yin','50% 60%'],['hs-books','K6yl4glE65I','KANIKA PANT','50% 50%'],['hs-walk','YzXF_ZxH8MM','Meredith Spencer','50% 50%']];
+const S=[['hero-grads','_kd5cxwZOK4','Pang Yuhao','62% 30%'],['hs-lecture','RDBb3JUdOnc','Vitaly Gariev','50% 45%'],['hs-library','dsvJgiBJTOs','Will van Wingerden','50% 50%'],['hs-class','iQPr1XkF5F0','javier trueba','60% 40%'],['hs-board','NGxk5h3fVYQ','Vitaly Gariev','60% 40%'],['hs-caps','138SbPvRzaQ','Bernd Dittrich','50% 30%'],['hs-reading','PjpRF0LhBB8','Johan Mouchet','50% 55%'],['hs-blue','o9olH5LziVg','Bunly Hort','50% 40%'],['hs-campus','KYIZbdm2dsU','Owen Yin','50% 60%'],['hs-study','6RTM8EsD1T8','Kyle Gregory Devaras','60% 45%'],['hs-books','K6yl4glE65I','KANIKA PANT','50% 50%'],['hs-walk','YzXF_ZxH8MM','Meredith Spencer','50% 50%']];
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,mob=matchMedia('(max-width:900px)').matches,src=s=>'/img/photos/'+s[0]+(mob?'-m':'')+'.webp',DUR=8000;
 const box=document.createElement('span');box.className='hs';box.setAttribute('aria-hidden','true');hg.append(box);
 const els=S.map(s=>{const i=document.createElement('i');i.style.backgroundPosition=s[3];box.append(i);return i});
-/* Прогресс: 01 / 08 + жолақтар (бассаң — сол фотоға өтеді) */
-const pad=n=>String(n).padStart(2,'0'),nav=document.createElement('div');nav.className='hs-nav';nav.style.setProperty('--dur',DUR+'ms');
-nav.innerHTML='<span class="hs-n"><b>01</b> <span>/ '+pad(S.length)+'</span></span><div class="hs-bars">'+S.map((_,j)=>'<button type="button" aria-label="'+(j+1)+'"><i></i></button>').join('')+'</div>';
-hg.append(nav);const bars=[...nav.querySelectorAll('button')],num=nav.querySelector('.hs-n b');
+/* Прогресс жолағы (01 / 08) алынды (2026-12-15): фото өзі ауысады; nav тек «тоқтатылды» күйін сақтайды */
+const nav=document.createElement('div');
 let k=-1,t=null,want=-1,pt=null,left=DUR,t0=Date.now();
 const pre=n=>new Promise(r=>{const e=els[n];if(e.dataset.ok)return r();const im=new Image();im.onload=im.onerror=()=>{e.style.backgroundImage='url('+src(S[n])+')';e.dataset.ok=1;r()};im.src=src(S[n])});
 const show=n=>{if(n===k||n===want)return;want=n;pre(n).then(()=>{if(want!==n)return;want=-1;const prev=k>=0?els[k]:null;clearTimeout(pt);
  els.forEach(e=>{e.classList.remove('on','prev','first')});const e=els[n];void e.offsetWidth;
  if(prev){prev.classList.add('prev');e.classList.add('on')}else e.classList.add('on','first');
- bars.forEach((b,j)=>{b.classList.remove('on');b.classList.toggle('done',j<n);b.setAttribute('aria-current',j===n?'true':'false')});void bars[n].offsetWidth;bars[n].classList.add('on');num.textContent=pad(n+1);
  k=n;left=DUR;tick();pt=setTimeout(()=>{if(prev)prev.classList.remove('prev')},1600);pre((n+1)%S.length)})};
 const active=()=>{const p=document.body.dataset.page;return !document.hidden&&(p==='home'||p==='search')};
 function tick(){clearTimeout(t);if(RM)return;t0=Date.now();t=setTimeout(()=>{if(active())show((k+1)%S.length);else{left=DUR;tick()}},left)}
-bars.forEach((b,j)=>b.onclick=()=>show(j));
-/* Тінтуір фотоның үстінде тұрғанда немесе бет жасырын болғанда тоқтайды */
+/* Бет жасырын болғанда тоқтайды */
 const pause=()=>{if(RM||k<0||nav.classList.contains('paused'))return;clearTimeout(t);left=Math.max(400,left-(Date.now()-t0));nav.classList.add('paused')};
 const resume=()=>{if(!nav.classList.contains('paused'))return;nav.classList.remove('paused');tick()};
-nav.onmouseenter=pause;nav.onmouseleave=resume;document.addEventListener('visibilitychange',()=>document.hidden?pause():resume());
+document.addEventListener('visibilitychange',()=>document.hidden?pause():resume());
 show(0)})();
 (()=>{const PH={majors:'shelves',universities:'campus',abroad:'pg-abroad',ai:'pg-ai',test:'pg-test',compare:'pg-compare',map:'pg-map',admit:'pg-admit',grants:'pg-grants',faq:'pg-faq',club:'pg-club',fav:'shelves',plan:'pg-plan',unt:'pg-unt',about:'lecture',results:'pg-results',news:'pg-news'};
 const b=document.body,up=()=>{const f=PH[b.dataset.page];b.classList.toggle('pgb',!!f);if(f)b.style.setProperty('--pg','url(/img/photos/'+f+'.webp)');else b.style.removeProperty('--pg')};

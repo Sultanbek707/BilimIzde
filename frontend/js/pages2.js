@@ -126,7 +126,15 @@
 
 
   /* ===== ЖОО жаңалықтары ===== */
-  const NEWS = { data: null, at: 0, tag: 'all', q: '' };
+  const NEWS = { data: null, at: 0, tag: 'all', q: '', per: 'all' };
+  /* Уақыт бойынша топтар: Бүгін, Кеше, Осы апта (7 күн), Осы ай (30 күн), Ертеректе */
+  const PER = [['all', ['Барлығы', 'Все', 'All']], ['today', ['Бүгін', 'Сегодня', 'Today']], ['yday', ['Кеше', 'Вчера', 'Yesterday']], ['week', ['Осы апта', 'Неделя', 'This week']], ['month', ['Осы ай', 'Месяц', 'This month']], ['older', ['Ертеректе', 'Ранее', 'Earlier']]];
+  const GRP = { today: ['Бүгін', 'Сегодня', 'Today'], yday: ['Кеше', 'Вчера', 'Yesterday'], week: ['Осы аптада', 'На этой неделе', 'This week'], month: ['Осы айда', 'В этом месяце', 'This month'], older: ['Ертеректе', 'Ранее', 'Earlier'] };
+  const day0 = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d.getTime() / 1000; };
+  /* Әр жаңалықтың бір ғана тобы (тізімде тақырыппен бөлу үшін) */
+  const grpOf = ts => { const t0 = day0(); if (!ts) return 'older'; if (ts >= t0) return 'today'; if (ts >= t0 - 86400) return 'yday'; if (ts >= t0 - 6 * 86400) return 'week'; if (ts >= t0 - 29 * 86400) return 'month'; return 'older'; };
+  /* Сүзгі: апта мен ай бүгін мен кешені де қамтиды */
+  const inPer = (ts, p) => { if (p === 'all') return true; const g = grpOf(ts), o = ['today', 'yday', 'week', 'month', 'older']; if (p === 'week') return o.indexOf(g) <= 2; if (p === 'month') return o.indexOf(g) <= 3; return g === p; };
   const ago = ts => {
     if (!ts) return '';
     const m = Math.max(1, Math.round((Date.now() / 1000 - ts) / 60));
@@ -143,6 +151,7 @@
       <p class="nw-lead">${t3('Қазақстандағы ЖОО, ҰБТ және гранттар туралы соңғы жаңалықтар. Тақырыпты бассаң, мақала түпнұсқа сайтта ашылады.', 'Свежие новости о вузах, ЕНТ и грантах Казахстана. Нажмите на заголовок — статья откроется на сайте источника. Заголовки показаны на языке источника.', 'Latest news on Kazakhstan’s universities, UNT and grants. Click a headline to read it on the source site. Headlines are shown in the source’s original language (mostly Russian or Kazakh).')}</p>
       <div class="nw-bar"><div class="nw-ch">${['all', 'grant', 'ent', 'uni'].map(k => `<button type="button" data-t="${k}"${NEWS.tag === k ? ' class="on"' : ''}>${k === 'all' ? t3('Барлығы', 'Все', 'All') : TAGN[k][L()]}</button>`).join('')}</div>
       <input id="nwQ" type="search" placeholder="${t3('Жаңалықтардан іздеу…', 'Поиск по новостям…', 'Search news…')}" value="${esc(NEWS.q)}"></div>
+      <div class="nw-per" role="tablist" aria-label="${t3('Уақыт бойынша', 'По времени', 'By time')}">${PER.map(([k, n]) => `<button type="button" role="tab" data-p="${k}"${NEWS.per === k ? ' class="on" aria-selected="true"' : ' aria-selected="false"'}>${n[L()]}<small></small></button>`).join('')}</div>
       <div id="nwL" class="nw-l"><div class="nw-sk"></div><div class="nw-sk"></div><div class="nw-sk"></div></div>
       <p class="note" id="nwN"></p></div>`;
     const Lst = e.querySelector('#nwL'), N = e.querySelector('#nwN');
@@ -150,9 +159,14 @@
       const d = NEWS.data;
       if (!d) return;
       const q = NEWS.q.trim().toLowerCase();
-      const it = (d.items || []).filter(x => (window.BZ_LANG || 'kk') === 'kk' || x.lang !== 'kk').filter(x => (NEWS.tag === 'all' || (x.tags || []).includes(NEWS.tag)) && (!q || x.title.toLowerCase().includes(q) || (x.source || '').toLowerCase().includes(q)));
-      const now = Date.now() / 1000;
-      Lst.innerHTML = it.length ? it.map(x => `<a class="nw-i" href="${esc(x.link)}" target="_blank" rel="noopener noreferrer nofollow">
+      const base = (d.items || []).filter(x => (window.BZ_LANG || 'kk') === 'kk' || x.lang !== 'kk').filter(x => (NEWS.tag === 'all' || (x.tags || []).includes(NEWS.tag)) && (!q || x.title.toLowerCase().includes(q) || (x.source || '').toLowerCase().includes(q)));
+      const it0 = base;
+      /* Әр кезеңдегі жаңалық саны (тақырып пен іздеу сүзгісінен кейін) */
+      e.querySelectorAll('.nw-per button').forEach(b => { const c = it0.filter(x => inPer(x.ts, b.dataset.p)).length; b.querySelector('small').textContent = c; b.disabled = !c && b.dataset.p !== 'all'; });
+      const it = it0.filter(x => inPer(x.ts, NEWS.per)).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+      const now = Date.now() / 1000; let lastG = '';
+      const hdr = x => { if (NEWS.per !== 'all' && NEWS.per !== 'week' && NEWS.per !== 'month') return ''; const g = grpOf(x.ts); if (g === lastG) return ''; lastG = g; return `<h4 class="nw-g">${GRP[g][L()]}</h4>`; };
+      Lst.innerHTML = it.length ? it.map(x => hdr(x) + `<a class="nw-i" href="${esc(x.link)}" target="_blank" rel="noopener noreferrer nofollow">
         <div class="nw-m">${(x.tags || []).filter(t => TAGN[t]).map(t => `<span class="nw-t ${t}">${TAGN[t] ? TAGN[t][L()] : t}</span>`).join('')}${x.ts && now - x.ts < 86400 ? `<span class="nw-new">${t3('ЖАҢА', 'НОВОЕ', 'NEW')}</span>` : ''}</div>
         <h3>${esc(x.title)}</h3>
         <div class="nw-s"><b>${esc(x.source || '')}</b>${x.ts ? `<span>·</span><time>${ago(x.ts)}</time>` : ''}<i>↗</i></div></a>`).join('')
@@ -161,6 +175,7 @@
     };
     e.querySelector('.nw-ch').onclick = ev => { const b = ev.target.closest('button'); if (!b) return; NEWS.tag = b.dataset.t; e.querySelectorAll('.nw-ch button').forEach(x => x.classList.toggle('on', x === b)); draw(); };
     e.querySelector('#nwQ').oninput = ev => { NEWS.q = ev.target.value; draw(); };
+    e.querySelector('.nw-per').onclick = ev => { const b = ev.target.closest('button'); if (!b || b.disabled) return; NEWS.per = b.dataset.p; e.querySelectorAll('.nw-per button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b); }); draw(); };
     if (NEWS.data && Date.now() - NEWS.at < 10 * 60e3) return draw();
     fetch((window.BZ_API || '').replace(/\/$/, '') + '/api/news').then(r => r.ok ? r.json() : Promise.reject(r.status))
       .then(d => { NEWS.data = d; NEWS.at = Date.now(); draw(); })
