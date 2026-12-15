@@ -505,7 +505,7 @@ const RGI={};const regOf=c=>{if(c in RGI)return RGI[c];const p=CITY[c];if(!p||!(
 const RN=k=>{const r=(window.KZR||[]).find(x=>x.k===k);return r?r.n[{ru:1,en:2}[document.documentElement.lang]||0]:k};
 const MUset=c=>{const m=(window.MU||{})[c];if(!m)return null;const y=Object.keys(m).sort().pop();return{y,s:new Set((m[y]||[]).map(r=>r[0]))}};
 P.map=e=>{
-if(!window.KZR){e.innerHTML=`<p class="km-intro">${KT('Карта жүктеліп жатыр…','Карта загружается…','Loading the map…')}</p>`;if(!P.map._l){P.map._l=1;const s=document.createElement('script');s.src='js/kzmap.js?v=20261209x';s.onload=()=>{if(document.body.dataset.page==='map')P.map(e)};s.onerror=()=>{window.KZR=[];if(document.body.dataset.page==='map')P.map(e)};document.head.append(s)}return}
+if(!window.KZR){e.innerHTML=`<p class="km-intro">${KT('Карта жүктеліп жатыр…','Карта загружается…','Loading the map…')}</p>`;if(!P.map._l){P.map._l=1;const s=document.createElement('script');s.src='js/kzmap.js?v=20261209z';s.onload=()=>{if(document.body.dataset.page==='map')P.map(e)};s.onerror=()=>{window.KZR=[];if(document.body.dataset.page==='map')P.map(e)};document.head.append(s)}return}
 const CK=u=>u.city_kk||u.city,TY=[...new Set(universities.map(u=>u.type))].filter(Boolean),MS=S.mj?MUset(S.mj):null;
 const UL=universities.filter(u=>(!S.mt||u.type===S.mt)&&(!MS||MS.s.has(u.code))),cnt={},by={};UL.forEach(u=>{const c=CK(u);cnt[c]=(cnt[c]||0)+1;(by[c]=by[c]||[]).push(u)});
 const CN={};universities.forEach(u=>{CN[CK(u)]=u.city});const cn=c=>CN[c]||c;
@@ -743,3 +743,15 @@ addEventListener('hashchange',()=>setTimeout(fold,80));setTimeout(fold,500);
 
 /* Грант есептегіш: балл өрісінің «/ 140» белгісі (2026-12-09) */
 (()=>{const s=document.getElementById('score');if(s&&!(s.nextElementSibling&&s.nextElementSibling.classList.contains('sc-max')))s.insertAdjacentHTML('afterend','<span class="sc-max" aria-hidden="true">/ 140</span>')})();
+/* Телефонда: төмен айналдырғанда жоғарғы жолақ жасырылады, жоғары айналдырғанда шығады (қолданбалардағыдай) */
+(()=>{const mq=matchMedia('(max-width:760px)');let y=scrollY,acc=0,raf=0;const b=document.body;
+const on=()=>{raf=0;const n=scrollY,d=n-y;y=n;if(!mq.matches||n<80||document.querySelector('.msh.on,.msh[open]')){b.classList.remove('hdr-off');acc=0;return}
+ acc=(d>0)===(acc>0)?acc+d:d;if(acc>24)b.classList.add('hdr-off');else if(acc<-12)b.classList.remove('hdr-off')};
+addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(on)},{passive:true});
+addEventListener('hashchange',()=>{b.classList.remove('hdr-off');acc=0});
+document.addEventListener('focusin',e=>{if(e.target.closest&&e.target.closest('header'))b.classList.remove('hdr-off')})})();
+/* Телефонда «Іздеу» батырмасын (немесе Enter) басқанда пернетақта жабылып, бет бірінші табылған нәтижеге жылжиды */
+(()=>{const q=document.getElementById('q');if(!q)return;const mq=matchMedia('(max-width:760px)');
+const jump=()=>{if(!mq.matches)return;q.blur();setTimeout(()=>{const s=['majors','universities','abroad'].map(id=>document.getElementById(id)).find(s=>s&&!s.hidden&&[...s.querySelectorAll('.lc,.lcl>*,.uni>*')].some(e=>e.offsetParent&&!e.classList.contains('empty')))||document.getElementById('majors');if(s)s.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})},300)};
+q.addEventListener('keydown',e=>{if(e.key==='Enter')jump()});const b=q.nextElementSibling;if(b)b.addEventListener('click',jump);
+const h=window.hint;if(typeof h==='function')window.hint=v=>{h(v);jump()}})();
