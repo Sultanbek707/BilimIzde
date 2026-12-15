@@ -154,9 +154,9 @@ function openUni(c){
  const bar=m?`<div class="gbar" aria-hidden="true"><i style="left:${m[1]/140*100}%;width:${(m[2]-m[1])/140*100}%"></i></div><div class="gsc"><span>0</span><span>140</span></div>`:'';
  const link=site?`<a class="btn site" href="https://${site}" target="_blank" rel="noopener noreferrer">Ресми сайтқа өту: ${site} ↗</a>`:`<a class="btn site alt" href="https://www.google.com/search?q=${encodeURIComponent(u.name+' ресми сайт')}" target="_blank" rel="noopener noreferrer">Ресми сайтты іздеу ↗</a>`;
  $('dBody').innerHTML=`${lg(u)}<span class="code" style="margin-left:10px">ЖОО коды ${u.code}</span><h3 id="dName">${u.name}</h3><p class="meta">${u.type}, ${u.city}</p>
- <div class="dgrid"><div class="dbox"><span>Грант балдары</span><b>${u.grantScore}</b>${bar}</div><div class="dbox"><span>Оқу ақысы</span><b>${u.tuition}</b></div></div>
+ <div class="dgrid one"><div class="dbox"><span>Оқу ақысы</span><b>${u.tuition}</b></div></div>
  ${uniFacts(c)}${uniRank(c)}${uniPrograms(c)}
- <p class="note">Көрсетілген мәліметтер анықтамалық. Нақты шарттарды ЖОО-ның ресми сайтынан тексеріңіз.</p>${link}<section class="urev" data-uni="${c}"></section>`;
+ <p class="note">Көрсетілген мәліметтер анықтамалық. Нақты шарттарды ЖОО-ның ресми сайтынан тексеріңіз.</p>${link}`;
  $('uniDlg').showModal();
 }
 ['uniDlg','majDlg','forDlg'].forEach(i=>$(i).addEventListener('click',e=>{if(e.target===$(i))$(i).close()}));
@@ -536,7 +536,7 @@ const RGI={};const regOf=c=>{if(c in RGI)return RGI[c];const p=CITY[c];if(!p||!(
 const RN=k=>{const r=(window.KZR||[]).find(x=>x.k===k);return r?r.n[{ru:1,en:2}[document.documentElement.lang]||0]:k};
 const MUset=c=>{const m=(window.MU||{})[c];if(!m)return null;const y=Object.keys(m).sort().pop();return{y,s:new Set((m[y]||[]).map(r=>r[0]))}};
 P.map=e=>{
-if(!window.KZR){e.innerHTML=`<p class="km-intro">${KT('Карта жүктеліп жатыр…','Карта загружается…','Loading the map…')}</p>`;if(!P.map._l){P.map._l=1;const s=document.createElement('script');s.src='js/kzmap.js?v=20261210h';s.onload=()=>{if(document.body.dataset.page==='map')P.map(e)};s.onerror=()=>{window.KZR=[];if(document.body.dataset.page==='map')P.map(e)};document.head.append(s)}return}
+if(!window.KZR){e.innerHTML=`<p class="km-intro">${KT('Карта жүктеліп жатыр…','Карта загружается…','Loading the map…')}</p>`;if(!P.map._l){P.map._l=1;const s=document.createElement('script');s.src='js/kzmap.js?v=20261210j';s.onload=()=>{if(document.body.dataset.page==='map')P.map(e)};s.onerror=()=>{window.KZR=[];if(document.body.dataset.page==='map')P.map(e)};document.head.append(s)}return}
 const CK=u=>u.city_kk||u.city,TY=[...new Set(universities.map(u=>u.type))].filter(Boolean),MS=S.mj?MUset(S.mj):null;
 const UL=universities.filter(u=>(!S.mt||u.type===S.mt)&&(!MS||MS.s.has(u.code))),cnt={},by={};UL.forEach(u=>{const c=CK(u);cnt[c]=(cnt[c]||0)+1;(by[c]=by[c]||[]).push(u)});
 const CN={};universities.forEach(u=>{CN[CK(u)]=u.city});const cn=c=>CN[c]||c;
@@ -795,7 +795,7 @@ const h=window.hint;if(typeof h==='function')window.hint=v=>{h(v);jump()}})();
  addEventListener('scroll',()=>{POS[location.hash||'#/']=scrollY},{passive:true});
  const after=()=>{const p=b.dataset.page,h=location.hash||'#/';
   if(prevPage==='detail'&&p!=='detail'&&POS[h]>0){const y=POS[h];requestAnimationFrame(()=>requestAnimationFrame(()=>scrollTo(0,y)))}
-  prevPage=p;if(p==='detail')setTimeout(detail,60);if(p==='home')rec()};
+  prevPage=p;if(p==='detail')setTimeout(detail,60);if(p==='home'){rec();card()}};
  /* 2) Бөлісу + 3) Соңғы қаралғандар тізіміне жазу */
  const detail=()=>{const d=document.getElementById('detBody');if(!d)return;const h=location.hash,t=((d.querySelector('h3')||{}).textContent||'').trim();
   if(t&&!d.querySelector('.nf')){let r=LSg('bz-recent',[]).filter(x=>x.h!==h.replace(/\/h$/,''));r.unshift({h:h.replace(/\/h$/,''),t:t.slice(0,80)});LSs('bz-recent',r.slice(0,8))}
@@ -803,8 +803,32 @@ const h=window.hint;if(typeof h==='function')window.hint=v=>{h(v);jump()}})();
    s.onclick=()=>navigator.share({title:t+' · BilimIzde',url:location.href}).catch(()=>{});a.append(s)}};
  const m=document.querySelector('.mhome .wrap');let box=null,ins=null;
  const rec=()=>{if(!m)return;const r=LSg('bz-recent',[]);if(!box){box=document.createElement('div');box.className='mrec';const f=m.querySelector('.msc');f?f.after(box):m.prepend(box)}
-  box.hidden=!r.length;box.innerHTML=r.length?`<div class="mrec-h"><h2 class="msv-h">${T('Соңғы қаралғандар','Недавно смотрели','Recently viewed')}</h2><button type="button" class="mrec-x">${T('Тазалау','Очистить','Clear')}</button></div><div class="mrec-r">${r.map(x=>`<a href="${esc(x.h)}">${x.h.includes('/uni/')?'🏛':x.h.includes('/major/')?'📘':'🌍'} ${esc(x.t)}</a>`).join('')}</div>`:'';
+  box.hidden=!r.length;
+  /* Эмодзи орнына сайттағы сызықтық белгішелер; түрі жазумен де көрсетіледі */
+  const IC={uni:'<path d="M3 10l9-6 9 6"/><path d="M5 10v9M19 10v9M9 10v9M15 10v9M3 21h18"/>',major:'<path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/>',abroad:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'};
+  const kind=h=>h.includes('/uni/')?'uni':h.includes('/major/')?'major':'abroad',KN={uni:T('ЖОО','Вуз','University'),major:T('Мамандық','Специальность','Major'),abroad:T('Шетел ЖОО','Зарубежный вуз','Abroad')};
+  box.innerHTML=r.length?`<div class="mrec-h"><h2 class="msv-h">${T('Соңғы қаралғандар','Недавно смотрели','Recently viewed')}</h2><button type="button" class="mrec-x">${T('Тазалау','Очистить','Clear')}</button></div><div class="mrec-r">${r.map(x=>{const k=kind(x.h);return `<a href="${esc(x.h)}" class="k-${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg><span><small>${KN[k]}</small><em>${esc(x.t)}</em></span></a>`}).join('')}</div>`:'';
   const c=box.querySelector('.mrec-x');if(c)c.onclick=()=>{LSs('bz-recent',[]);rec()}};
+ /* 5) Басты бет: балын бұрын енгізген талапкерге жеке қорытынды карточка (2026 өту балдары бойынша) */
+ let me=null;
+ const card=()=>{if(!m)return;const f=m.querySelector('.msc');if(!f)return;const v=LSg('bz-score',null),s=parseInt(v);
+  if(isNaN(s)||s<0||s>140||!window.PS||!window.majors){if(me)me.hidden=true;f.hidden=false;return}
+  const pair=(LSg('bz-calc',{})||{}).pair||'',PS=window.PS,yr='2026';
+  const pool=majors.filter(x=>(!pair||x.combo_kk===pair)&&s>=(parseInt(x.grantScore)||0));
+  let pass=0,rural=0,near=0;pool.forEach(x=>{const d=PS[x.code]||{},g=(d.gen||{})[yr],r=(d.rural||{})[yr];if(!g)return;if(s>=g[1])pass++;else{if(r&&s>=r[1])rural++;if(g[1]-s<=10)near++}});
+  const pn=pair&&((majors.find(x=>x.combo_kk===pair)||{}).combo||'');
+  if(!me){me=document.createElement('div');me.className='mme';f.before(me)}
+  me.hidden=false;f.hidden=true;
+  me.innerHTML=`<div class="mme-t"><span class="mme-s" aria-label="${s} / 140"><b>${s}</b><small>/ 140</small></span><div><p class="mme-k">${T('Сенің ҰБТ балың','Твой балл ЕНТ','Your UNT score')}</p><h3>${pass?T(`${pass} мамандыққа грант мүмкіндігі бар`,`Шанс на грант по ${pass} специальностям`,`Grant chance for ${pass} majors`):T('Жалпы конкурс бойынша әзірге жетпейді','По общему конкурсу пока не хватает','Not enough for the general competition yet')}</h3></div></div>
+   <div class="mme-n"><span><b>${rural}</b>${T('ауыл квотасымен','по сельской квоте','with rural quota')}</span><span><b>${near}</b>${T('10 балға жетпейді','не хватает до 10 б.','up to 10 points short')}</span></div>
+   <div class="mme-a"><button type="button" class="btn mme-go">${T('Толық нәтиже','Подробный результат','Full result')}</button><button type="button" class="mme-e">${T('Балды өзгерту','Изменить балл','Change score')}</button></div>
+   <small class="mme-f">${T('2026 жылғы өту балдары бойынша','По проходным баллам 2026 года','Based on 2026 passing scores')}${pn?' · '+esc(pn):''}</small>`;
+  me.querySelector('.mme-go').onclick=()=>{const i=f.querySelector('input');i.value=s;f.requestSubmit()};
+  me.querySelector('.mme-e').onclick=()=>{me.hidden=true;f.hidden=false;const i=f.querySelector('input');i.value=s;i.focus();i.select()};
+ };
+ window.BZ_HOMECARD=card;
+ /* Телефонда іздеу жолағының жазуы қысқа (толық нұсқасы кесіліп қалатын) */
+ const shortPh=()=>{const q=document.getElementById('q');if(q&&mob())q.placeholder=T('Мамандық, шифр немесе ЖОО','Специальность, шифр или вуз','Major, code or university')};setTimeout(shortPh,400);
  /* 4) Орнату ұсынысы */
  const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;let evt=null;
  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!/crios|fxios|edgios/i.test(navigator.userAgent);

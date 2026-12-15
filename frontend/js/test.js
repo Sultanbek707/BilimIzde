@@ -29,59 +29,54 @@ const FN = {
   health: ['Денсаулық сақтау', 'Здравоохранение', 'Healthcare'], serv: ['Қызмет көрсету, туризм, спорт', 'Услуги, туризм, спорт', 'Services, tourism, sport'],
 };
 
-/* Сұрақтар: [бөлім, [kk,ru,en], [[kk,ru,en,'тег:ұпай,...'], ...]] */
+/* I бөлім — Е.А. Климовтың «Дифференциалды-диагностикалық сауалнамасы» (ДДО, 1984): 20 жұп іс-әрекет, біреуін таңдайды.
+   Кілт (ресми әдістемелік құжат бойынша): П — 1а 3б 6а 10а 11а 13б 16а 20а; Т — 1б 4а 7б 9а 11б 14а 17б 19а;
+   Ч — 2а 4б 6б 8а 12а 14б 16б 18а; З — 2б 5а 9б 10б 12б 15а 19б 20б; Х — 3а 5б 7а 8б 13а 15б 17а 18б.
+   Мәтін қазақ тіліне аударылған, ескірген мысалдар (жазу машинкасы, грампластинка) қазіргіге ауыстырылған. */
+const DT = {
+  P: { n: ['Адам — табиғат', 'Человек — природа', 'Human — nature'], f: 'agr:2,vet:2,nat:1',
+    d: ['Өсімдіктер мен жануарлар, олардың өсу жағдайы. Терпеңділік, бақылағыштық, табиғи өзгерістерді болжай білу керек.', 'Растения и животные, условия их жизни. Нужны терпение, наблюдательность, умение предвидеть природные изменения.', 'Plants and animals and their living conditions. Needs patience, observation and foresight about natural factors.'],
+    j: ['агроном, ветеринар, эколог, биолог, зоотехник', 'агроном, ветеринар, эколог, биолог, зоотехник', 'agronomist, vet, ecologist, biologist, livestock specialist'] },
+  T: { n: ['Адам — техника', 'Человек — техника', 'Human — technology'], f: 'eng:3,ict:1',
+    d: ['Машиналар, механизмдер, материалдар, энергия. Техникалық ойлау, қозғалыс үйлесімі, зейінді шоғырландыру керек.', 'Машины, механизмы, материалы, энергия. Нужны техническое мышление, координация, концентрация внимания.', 'Machines, mechanisms, materials and energy. Needs technical thinking, coordination and focus.'],
+    j: ['инженер, құрылысшы, механик, энергетик, технолог', 'инженер, строитель, механик, энергетик, технолог', 'engineer, builder, mechanic, energy specialist, technologist'] },
+  H: { n: ['Адам — адам', 'Человек — человек', 'Human — human'], f: 'ped:2,health:2,serv:1,soc:1,bus:1',
+    d: ['Адамдармен жұмыс: оқыту, емдеу, қызмет көрсету, қорғау. Қарым-қатынасқа бейімділік, сабыр, сендіре білу керек.', 'Работа с людьми: обучение, лечение, обслуживание, защита. Нужны общительность, выдержка, умение убеждать.', 'Working with people: teaching, healing, service, protection. Needs sociability, composure and persuasion.'],
+    j: ['мұғалім, дәрігер, психолог, заңгер, менеджер', 'учитель, врач, психолог, юрист, менеджер', 'teacher, doctor, psychologist, lawyer, manager'] },
+  Z: { n: ['Адам — белгі жүйесі', 'Человек — знаковая система', 'Human — sign system'], f: 'ict:2,bus:2,hum:1,nat:1',
+    d: ['Сандар, формулалар, мәтіндер, сызбалар, кестелер. Логикалық ойлау, ұзақ зейін, дәлдік пен ұқыптылық керек.', 'Числа, формулы, тексты, чертежи, таблицы. Нужны логика, долгая концентрация, точность и усидчивость.', 'Numbers, formulas, texts, drawings and tables. Needs logic, long concentration and accuracy.'],
+    j: ['программист, экономист, бухгалтер, аудармашы, геодезист', 'программист, экономист, бухгалтер, переводчик, геодезист', 'programmer, economist, accountant, translator, surveyor'] },
+  A: { n: ['Адам — көркем бейне', 'Человек — художественный образ', 'Human — artistic image'], f: 'art:3,soc:1,hum:1',
+    d: ['Көркем шығарма жасау және орындау. Шығармашылық қиял, бейнелі ойлау, көркемдік қабілет керек.', 'Создание и исполнение художественных произведений. Нужны творческое воображение, образное мышление, художественные способности.', 'Creating and performing artistic works. Needs creative imagination, visual thinking and artistic ability.'],
+    j: ['дизайнер, сәулетші, журналист, актер, музыкант', 'дизайнер, архитектор, журналист, актёр, музыкант', 'designer, architect, journalist, actor, musician'] },
+};
+/* [а, б]: [kk, ru, en, тип, қосымша тег] */
+const DDO = [
+ [['Жануарларды күтіп-баптау', 'Ухаживать за животными', 'Caring for animals', 'P', 'vet:1'], ['Машиналар мен құрылғыларға қызмет көрсету (бақылау, реттеу)', 'Обслуживать машины, приборы (следить, регулировать)', 'Servicing machines and devices (monitoring, adjusting)', 'T', '']],
+ [['Науқастарға көмектесу', 'Помогать больным', 'Helping sick people', 'H', 'health:2'], ['Кесте, схема, компьютер бағдарламасын құру', 'Составлять таблицы, схемы, программы для компьютера', 'Making tables, diagrams, computer programs', 'Z', 'ict:1']],
+ [['Кітап суреттерінің, плакаттардың, открыткалардың сапасын бақылау', 'Следить за качеством книжных иллюстраций, плакатов, открыток', 'Checking the quality of book illustrations, posters, cards', 'A', ''], ['Өсімдіктердің күйі мен өсуін бақылау', 'Следить за состоянием и развитием растений', 'Monitoring the condition and growth of plants', 'P', 'agr:1']],
+ [['Материалдарды өңдеу (ағаш, мата, металл, пластмасса)', 'Обрабатывать материалы (дерево, ткань, металл, пластмассу)', 'Working materials (wood, fabric, metal, plastic)', 'T', ''], ['Тауарды тұтынушыға жеткізу, жарнамалау, сату', 'Доводить товары до потребителя, рекламировать, продавать', 'Bringing goods to customers, advertising, selling', 'H', 'bus:2']],
+ [['Ғылыми-көпшілік кітаптар мен мақалаларды талқылау', 'Обсуждать научно-популярные книги, статьи', 'Discussing popular-science books and articles', 'Z', 'nat:1'], ['Көркем кітаптарды, спектакльдерді, концерттерді талқылау', 'Обсуждать художественные книги, пьесы, концерты', 'Discussing novels, plays, concerts', 'A', 'hum:1']],
+ [['Жануарлардың төлін өсіру', 'Выращивать молодняк животных', 'Raising young animals', 'P', 'agr:1'], ['Жолдастарын немесе кішілерді бір іске (оқу, еңбек, спорт) жаттықтыру', 'Тренировать товарищей или младших (в учёбе, труде, спорте)', 'Coaching friends or younger kids (study, work, sport)', 'H', 'ped:2,serv:1']],
+ [['Суреттерді көшіріп салу немесе музыкалық аспапты баптау', 'Копировать рисунки или настраивать музыкальные инструменты', 'Copying drawings or tuning musical instruments', 'A', ''], ['Жүк көтергіш немесе көлік техникасын басқару (кран, трактор, тепловоз)', 'Управлять подъёмной или транспортной техникой (кран, трактор, тепловоз)', 'Operating lifting or transport machinery (crane, tractor, locomotive)', 'T', '']],
+ [['Адамдарға қажет мәліметті хабарлау, түсіндіру (анықтама орны, экскурсия)', 'Сообщать, разъяснять людям нужные сведения (справочная, экскурсия)', 'Giving people information they need (help desk, tours)', 'H', 'serv:1'], ['Көрме, витрина безендіру немесе спектакль, концерт дайындауға қатысу', 'Оформлять выставки, витрины или готовить спектакли, концерты', 'Designing exhibitions and shop windows or staging shows', 'A', '']],
+ [['Заттарды, техниканы, киімді, үйді жөндеу', 'Ремонтировать вещи, технику, одежду, жилище', 'Repairing things, equipment, clothes, homes', 'T', ''], ['Мәтіндердегі, кестелердегі, суреттердегі қателерді табу және түзету', 'Искать и исправлять ошибки в текстах, таблицах, рисунках', 'Finding and fixing errors in texts, tables, drawings', 'Z', 'hum:1']],
+ [['Жануарларды емдеу', 'Лечить животных', 'Treating animals', 'P', 'vet:3'], ['Есептеулер, есеп-қисап жүргізу', 'Выполнять вычисления, расчёты', 'Doing calculations', 'Z', 'bus:1']],
+ [['Өсімдіктің жаңа сұрыптарын шығару', 'Выводить новые сорта растений', 'Breeding new plant varieties', 'P', 'agr:1,nat:1'], ['Жаңа бұйымдарды құрастыру, жобалау (машина, киім, үй, азық)', 'Конструировать, проектировать новые изделия (машины, одежду, дома, продукты)', 'Designing new products (machines, clothes, houses, food)', 'T', '']],
+ [['Адамдар арасындағы дауды шешу, сендіру, түсіндіру, мадақтау', 'Разбирать споры между людьми, убеждать, разъяснять, поощрять', 'Settling disputes, persuading, explaining, encouraging', 'H', 'bus:1,soc:1'], ['Сызбаларды, схемаларды, кестелерді тексеру, ретке келтіру', 'Разбираться в чертежах, схемах, таблицах, приводить их в порядок', 'Checking and organising drawings, diagrams, tables', 'Z', 'eng:1']],
+ [['Көркемөнерпаздар үйірмелерінің жұмысын бақылау, зерттеу', 'Наблюдать, изучать работу кружков художественной самодеятельности', 'Observing the work of amateur art clubs', 'A', ''], ['Микробтардың тіршілігін бақылау, зерттеу', 'Наблюдать, изучать жизнь микробов', 'Observing and studying microbes', 'P', 'nat:2,health:1']],
+ [['Медициналық құрал-жабдықтарды баптау, жөндеу', 'Обслуживать, налаживать медицинские приборы', 'Servicing medical equipment', 'T', 'health:1'], ['Жарақат, соққы, күйік кезінде медициналық көмек көрсету', 'Оказывать медпомощь при ранениях, ушибах, ожогах', 'Giving first aid for injuries and burns', 'H', 'health:2']],
+ [['Бақыланған құбылыстар мен өлшеулер туралы нақты есеп жазу', 'Составлять точные описания-отчёты о наблюдаемых явлениях и измерениях', 'Writing precise reports on observations and measurements', 'Z', 'nat:1'], ['Оқиғаларды көркем суреттеп жазу, бейнелеу', 'Художественно описывать, изображать события', 'Describing or depicting events artistically', 'A', 'soc:1']],
+ [['Ауруханада зертханалық талдау жасау', 'Делать лабораторные анализы в больнице', 'Doing lab tests in a hospital', 'P', 'health:2'], ['Науқастарды қабылдап, тексеріп, ем тағайындау', 'Принимать, осматривать больных, назначать лечение', 'Seeing patients, examining them, prescribing treatment', 'H', 'health:3']],
+ [['Қабырғаларды, бұйымдарды бояу немесе өрнектеу', 'Красить или расписывать стены, поверхности изделий', 'Painting or decorating walls and objects', 'A', ''], ['Машиналарды, құралдарды монтаждау, құрастыру', 'Осуществлять монтаж или сборку машин, приборов', 'Assembling machines and devices', 'T', '']],
+ [['Құрдастарына театрға, музейге, саяхатқа бару ұйымдастыру', 'Организовывать походы сверстников в театр, музей, экскурсии', 'Organising trips to theatres, museums, hikes', 'H', 'ped:1,serv:1'], ['Сахнада ойнау, концерттерге қатысу', 'Играть на сцене, участвовать в концертах', 'Acting on stage, performing in concerts', 'A', '']],
+ [['Сызба бойынша бөлшек, бұйым жасау, ғимарат салу', 'Изготовлять по чертежам детали, изделия, строить здания', 'Making parts or products from drawings, constructing buildings', 'T', ''], ['Сызу, сызбалар мен карталарды көшіру', 'Заниматься черчением, копировать чертежи, карты', 'Technical drawing, copying plans and maps', 'Z', 'eng:1']],
+ [['Өсімдік аурулары мен бақ, орман зиянкестеріне қарсы күресу', 'Бороться с болезнями растений, вредителями леса, сада', 'Fighting plant diseases and garden or forest pests', 'P', 'agr:1'], ['Компьютерде мәтін мен деректерді теру, өңдеу', 'Набирать и обрабатывать тексты, данные на компьютере', 'Typing and processing texts and data on a computer', 'Z', 'ict:1']],
+];
+const QI = ['Екеуінің қайсысын таңдар едің?', 'Что бы ты предпочёл(ла)?', 'Which would you prefer?'];
+/* Сұрақтар: [бөлім, [kk,ru,en], [[kk,ru,en,'тег:ұпай,...', тип?], ...]] */
 const Q = [
- // I. Қызығушылық
- [1, ['Бос уақытта не істегенді ұнатасың?', 'Чем любишь заниматься в свободное время?', 'What do you enjoy doing in your free time?'], [
-   ['Есеп, жұмбақ, логикалық ойын шешу', 'Решать задачи, головоломки, логические игры', 'Solving problems, puzzles, logic games', 'M:2,eng:1,ict:1'],
-   ['Бағдарлама, сайт немесе ойын жасау', 'Создавать программы, сайты или игры', 'Building programs, websites or games', 'ict:3,I:2'],
-   ['Сурет салу, музыка, бейне түсіру', 'Рисовать, заниматься музыкой, снимать видео', 'Drawing, music, making videos', 'art:3'],
-   ['Кітап оқу, жазу, пікірталас', 'Читать, писать, спорить и обсуждать', 'Reading, writing, debating', 'hum:2,soc:1,K:1']]],
- [1, ['Мектепте қай тақырып саған ерекше қызық?', 'Какая тема в школе тебе особенно интересна?', 'Which school topic interests you most?'], [
-   ['Адам ағзасы, ауру мен емдеу', 'Организм человека, болезни и лечение', 'The human body, illness and treatment', 'health:3,B:2,C:1'],
-   ['Заттардың құрамы, реакциялар', 'Состав веществ, реакции', 'What substances are made of, reactions', 'C:2,nat:2,eng:1'],
-   ['Елдер, табиғат, климат', 'Страны, природа, климат', 'Countries, nature, climate', 'G:2,nat:1,serv:1'],
-   ['Тарих, саясат, халықаралық қатынастар', 'История, политика, международные отношения', 'History, politics, international relations', 'H:2,soc:2,hum:1']]],
- [1, ['Қай жоба саған көбірек ұнар еді?', 'Какой проект тебе понравился бы больше?', 'Which project would you enjoy more?'], [
-   ['Робот немесе құрылғы құрастыру', 'Собрать робота или устройство', 'Building a robot or device', 'eng:3,P:2'],
-   ['Мобильді қосымша жасау', 'Сделать мобильное приложение', 'Making a mobile app', 'ict:3,I:2,M:1'],
-   ['Шағын бизнес ашып, ақша есептеу', 'Открыть небольшой бизнес и считать деньги', 'Starting a small business and managing money', 'bus:3,M:1'],
-   ['Балаларға сабақ беру немесе үйірме өткізу', 'Вести уроки или кружок для детей', 'Teaching children or running a club', 'ped:3']]],
- [1, ['Қай мәселені шешкің келеді?', 'Какую проблему тебе хотелось бы решать?', 'Which problem would you like to solve?'], [
-   ['Науқастарды емдеу, денсаулықты сақтау', 'Лечить больных, беречь здоровье', 'Treating patients, protecting health', 'health:3,B:1'],
-   ['Таза су, экология, қоршаған орта', 'Чистая вода, экология, окружающая среда', 'Clean water, ecology, the environment', 'nat:2,eng:1,G:1,B:1'],
-   ['Азық-түлік, егін, мал', 'Продовольствие, урожай, скот', 'Food, crops, livestock', 'agr:3,B:1'],
-   ['Әділеттілік, адам құқығы', 'Справедливость, права человека', 'Justice, human rights', 'bus:2,L:2,soc:1,H:1']]],
- [1, ['Қай кәсіп иесімен бір күн өткізгің келеді?', 'С кем из профессионалов ты хотел(а) бы провести день?', 'Which professional would you like to shadow for a day?'], [
-   ['Хирург немесе фармацевт', 'Хирург или фармацевт', 'A surgeon or pharmacist', 'health:3,C:1,B:1'],
-   ['Сәулетші немесе құрылыс инженері', 'Архитектор или инженер-строитель', 'An architect or civil engineer', 'eng:2,art:1,M:1'],
-   ['Журналист немесе аудармашы', 'Журналист или переводчик', 'A journalist or translator', 'soc:2,hum:2,F:1'],
-   ['Банкир немесе экономист', 'Банкир или экономист', 'A banker or economist', 'bus:3,M:1']]],
- [1, ['Жануарларға қалай қарайсың?', 'Как ты относишься к животным?', 'How do you feel about animals?'], [
-   ['Оларды емдеп, күткім келеді', 'Хочу их лечить и ухаживать', 'I want to treat and care for them', 'vet:3,B:2'],
-   ['Ферма, мал шаруашылығы қызық', 'Интересна ферма, животноводство', 'Farming and livestock interest me', 'agr:3,B:1'],
-   ['Ұнайды, бірақ мамандық ретінде емес', 'Нравятся, но не как профессия', 'I like them, but not as a career', ''],
-   ['Табиғатты, жабайы әлемді зерттеу қызық', 'Интересно изучать природу и дикую жизнь', 'Studying nature and wildlife interests me', 'nat:2,B:1,G:1']]],
- [1, ['Қай іс-шара саған жақын?', 'Какое мероприятие тебе ближе?', 'Which event appeals to you?'], [
-   ['Хакатон немесе IT-олимпиада', 'Хакатон или IT-олимпиада', 'A hackathon or IT olympiad', 'ict:3,I:1,M:1'],
-   ['Спорт жарысы', 'Спортивные соревнования', 'A sports competition', 'serv:3,B:1'],
-   ['Концерт, көрме, театр', 'Концерт, выставка, театр', 'A concert, exhibition, theatre', 'art:3'],
-   ['Дебат, модель ООН', 'Дебаты, модель ООН', 'A debate, Model UN', 'soc:2,hum:1,H:1,F:1']]],
- [1, ['Саяхаттағанда не қызықтырады?', 'Что тебе интересно в путешествиях?', 'What interests you when travelling?'], [
-   ['Жаңа тіл, мәдениет, адамдар', 'Новые языки, культура, люди', 'New languages, cultures, people', 'F:2,hum:1,serv:1'],
-   ['Қонақүй, мейрамхана, сервис қалай жұмыс істейді', 'Как устроены отели, рестораны, сервис', 'How hotels, restaurants and service work', 'serv:3,bus:1'],
-   ['Табиғат, тау, жер бедері', 'Природа, горы, рельеф', 'Nature, mountains, landscapes', 'G:2,nat:1'],
-   ['Тарихи ескерткіштер, мұражайлар', 'Исторические памятники, музеи', 'Historic monuments, museums', 'hum:2,H:2']]],
- [1, ['Үйде бір нәрсе бұзылса не істейсің?', 'Если дома что-то сломалось, что ты делаешь?', 'When something breaks at home, what do you do?'], [
-   ['Өзім ашып, жөндеуге тырысамын', 'Пытаюсь сам(а) разобрать и починить', 'I open it up and try to fix it', 'eng:3,P:1'],
-   ['Интернеттен себебін іздеймін', 'Ищу причину в интернете', 'I look up the cause online', 'ict:1,I:1,eng:1'],
-   ['Шебер шақырамын, өзгеге сенемін', 'Вызываю мастера', 'I call a repair person', 'bus:1'],
-   ['Отбасындағыларға көмектесіп, ұйымдастырамын', 'Помогаю семье и организую процесс', 'I help my family and organise things', 'soc:1,ped:1']]],
- [1, ['Электр, машина, механизм туралы білгің келе ме?', 'Хочешь разбираться в электричестве, машинах, механизмах?', 'Do you want to understand electricity, machines and mechanisms?'], [
-   ['Иә, өте қызық', 'Да, очень интересно', 'Yes, very much', 'eng:3,P:2'],
-   ['Аздап', 'Немного', 'A little', 'eng:1'],
-   ['Жоқ, адамдармен жұмыс қызығырақ', 'Нет, работать с людьми интереснее', 'No, working with people is more interesting', 'soc:1,ped:1,serv:1'],
-   ['Жоқ, мәтін мен идеялар қызығырақ', 'Нет, тексты и идеи интереснее', 'No, texts and ideas are more interesting', 'hum:2,K:1']]],
+ ...DDO.map(([a, b]) => [1, QI, [a, b].map(o => [o[0], o[1], o[2], [DT[o[3]].f, o[4]].filter(Boolean).join(','), o[3]])]),
  // II. Пәндер
  [2, ['Қай пән саған оңай әрі ұнайды?', 'Какой предмет даётся тебе легко и нравится?', 'Which subject is easy and enjoyable for you?'], [
    ['Математика', 'Математика', 'Mathematics', 'M:3'], ['Физика', 'Физика', 'Physics', 'P:3'],
@@ -112,49 +107,8 @@ const Q = [
    ['Иә, музыка, ән, би немесе театр', 'Да, музыка, вокал, танцы или театр', 'Yes, music, singing, dance or theatre', 'art:3'],
    ['Иә, спорт', 'Да, спорт', 'Yes, sport', 'serv:3'],
    ['Жоқ', 'Нет', 'No', '']]],
- // III. Жұмыс стилі
- [3, ['Қай ортада жұмыс істегің келеді?', 'В какой обстановке хочешь работать?', 'Where would you like to work?'], [
-   ['Кеңсе, компьютер алдында', 'Офис, за компьютером', 'An office, at a computer', 'ict:1,bus:2'],
-   ['Зертхана немесе аурухана', 'Лаборатория или больница', 'A lab or hospital', 'health:2,nat:2'],
-   ['Ашық ауада, далада, объектіде', 'На открытом воздухе, на объекте', 'Outdoors, on site', 'eng:2,agr:2,G:1'],
-   ['Мектеп, сахна немесе адамдар арасында', 'Школа, сцена или среди людей', 'A school, stage or among people', 'ped:2,art:1,serv:1']]],
- [3, ['Көбіне кіммен немесе немен жұмыс істегің келеді?', 'С кем или с чем хочешь работать чаще всего?', 'Who or what do you want to work with most?'], [
-   ['Адамдармен', 'С людьми', 'With people', 'ped:1,health:1,soc:1,serv:1'],
-   ['Деректер мен сандармен', 'С данными и числами', 'With data and numbers', 'M:1,ict:1,bus:1'],
-   ['Техника мен құралдармен', 'С техникой и инструментами', 'With machines and tools', 'eng:2,P:1'],
-   ['Табиғатпен, өсімдік пен жануармен', 'С природой, растениями и животными', 'With nature, plants and animals', 'agr:1,vet:1,nat:1,B:1']]],
- [3, ['Сен үшін ең маңыздысы не?', 'Что для тебя важнее всего?', 'What matters most to you?'], [
-   ['Жоғары жалақы', 'Высокая зарплата', 'A high salary', 'bus:1,ict:1,eng:1'],
-   ['Адамдарға көмектесу', 'Помогать людям', 'Helping people', 'health:2,ped:1,soc:1'],
-   ['Шығармашылық еркіндік', 'Творческая свобода', 'Creative freedom', 'art:2,ict:1'],
-   ['Тұрақтылық, мемлекеттік қызмет', 'Стабильность, госслужба', 'Stability, public service', 'bus:1,L:1,ped:1']]],
- [3, ['Қай рөл саған сай?', 'Какая роль тебе подходит?', 'Which role suits you?'], [
-   ['Жетекші, ұйымдастырушы', 'Лидер, организатор', 'A leader or organiser', 'bus:2,soc:1'],
-   ['Зерттеуші, сарапшы', 'Исследователь, аналитик', 'A researcher or analyst', 'nat:2,M:1,ict:1'],
-   ['Жасаушы, құрастырушы', 'Создатель, конструктор', 'A maker or builder', 'eng:2,ict:1,art:1'],
-   ['Көмекші, кеңесші', 'Помощник, консультант', 'A helper or adviser', 'health:1,ped:1,soc:1,serv:1']]],
- [3, ['Ұзақ оқуға дайынсың ба (мысалы, медицина 6–7 жыл)?', 'Готов(а) ли ты долго учиться (например, медицина 6–7 лет)?', 'Are you ready for long training (e.g. medicine, 6–7 years)?'], [
-   ['Иә, мақсатым болса', 'Да, если есть цель', 'Yes, if I have a goal', 'health:2'],
-   ['4 жыл жеткілікті', '4 года достаточно', '4 years is enough', ''],
-   ['Тезірек жұмысқа шыққым келеді', 'Хочу быстрее начать работать', 'I want to start working sooner', 'serv:1,bus:1'],
-   ['Білмеймін', 'Не знаю', 'Not sure', '']]],
- [3, ['Қай жерде тұрып жұмыс істегің келеді?', 'Где хочешь жить и работать?', 'Where would you like to live and work?'], [
-   ['Ірі қалада, офисте', 'В большом городе, в офисе', 'In a big city, in an office', 'bus:1,ict:1'],
-   ['Өндіріс орнында, кен орнында', 'На производстве, месторождении', 'At a plant or oil/mining field', 'eng:2'],
-   ['Ауылда, өз шаруашылығымда', 'В селе, в своём хозяйстве', 'In a village, on my own farm', 'agr:2,vet:1'],
-   ['Шетелде немесе саяхаттап', 'За границей или в разъездах', 'Abroad or travelling', 'F:1,serv:1,soc:1']]],
- [3, ['Жұмыста не жасағың келеді?', 'Что хочешь делать на работе?', 'What do you want to do at work?'], [
-   ['Бір нәрсені жобалау, сызу', 'Проектировать, чертить', 'Design and draft things', 'eng:2,art:1,M:1'],
-   ['Бағдарлама жазу, деректерді талдау', 'Писать программы, анализировать данные', 'Write code, analyse data', 'ict:2,I:1,M:1'],
-   ['Сөйлеу, жазу, түсіндіру', 'Говорить, писать, объяснять', 'Speak, write, explain', 'soc:1,ped:1,hum:1,K:1'],
-   ['Сату, келіссөз жүргізу', 'Продавать, вести переговоры', 'Sell and negotiate', 'bus:2,serv:1']]],
- [3, ['Стресске қалай қарайсың?', 'Как ты относишься к стрессу?', 'How do you handle stress?'], [
-   ['Жедел шешім қабылдай аламын', 'Могу быстро принимать решения', 'I can make quick decisions', 'health:1,bus:1'],
-   ['Тыныш, біркелкі жұмыс ұнайды', 'Нравится спокойная, размеренная работа', 'I prefer calm, steady work', 'nat:1,hum:1'],
-   ['Командада жақсы жұмыс істеймін', 'Хорошо работаю в команде', 'I work well in a team', 'soc:1,eng:1,ict:1'],
-   ['Жалғыз жұмыс істегенді ұнатамын', 'Предпочитаю работать один(одна)', 'I prefer working alone', 'art:1,ict:1']]],
 ];
-const PART = { 1: ['Қызығушылық', 'Интересы', 'Interests'], 2: ['Пәндер', 'Предметы', 'Subjects'], 3: ['Жұмыс стилі', 'Стиль работы', 'Work style'] };
+const PART = { 1: ['Кәсіп түріне бейімділік (ДДО)', 'Склонность к типу профессий (ДДО)', 'Career type (DDO)'], 2: ['Ұнайтын пәндер', 'Любимые предметы', 'Favourite subjects'] };
 
 function score(ans) {
   const w = {};
@@ -177,32 +131,55 @@ function score(ans) {
   return { fs, ss, res };
 }
 
+const SRC = 'https://sh37-smolensk-r66.gosweb.gosuslugi.ru/netcat_files/30/50/kl_0.pdf';
+const KEYS = ['P', 'T', 'H', 'Z', 'A'];
+const ddoOf = ans => { const c = { P: 0, T: 0, H: 0, Z: 0, A: 0 }; ans.forEach((a, i) => { if (a == null || !Q[i] || Q[i][0] !== 1) return; const t = Q[i][2][a][4]; if (t) c[t]++; }); return c; };
+const AK = 'bz-test-ddo';
 window.BZ_TEST = el => {
-  let i = 0; const ans = LS.g('bz-test-ans', []).slice(0, Q.length);
+  let i = -1; const ans = LS.g(AK, []).slice(0, Q.length);
   if (ans.length === Q.length && ans.every(a => a != null)) i = Q.length;
+  else if (ans.some(a => a != null)) i = Math.max(0, ans.findIndex(a => a == null));
   const pct = x => Math.round(x * 100);
+  const n1 = Q.filter(q => q[0] === 1).length, n2 = Q.length - n1;
+  const typeGrid = () => `<div class="tq-types">${KEYS.map(k => `<div class="tq-ty t-${k}"><b>${esc(DT[k].n[li()])}</b><small>${esc(DT[k].j[li()])}</small></div>`).join('')}</div>`;
+  const srcNote = () => `<p class="tq-src">${t3('Әдістеме: Е.А. Климовтың дифференциалды-диагностикалық сауалнамасы (ДДО) — мектептегі кәсіптік бағдар беруде қолданылатын классикалық әдістеме. ', 'Методика: дифференциально-диагностический опросник (ДДО) Е.А. Климова — классическая методика школьной профориентации. ', 'Method: E.A. Klimov\'s Differential-Diagnostic Questionnaire (DDO), a classic school career-guidance method. ')}<a href="${SRC}" target="_blank" rel="noopener noreferrer">${t3('Кілті мен түсіндірмесі', 'Ключ и интерпретация', 'Key and interpretation')} ↗</a></p>`;
+  const side = () => `<aside class="tq-side"><h4 class="tq-h">${t3('Е.А. Климов бойынша кәсіптердің 5 түрі', '5 типов профессий по Е.А. Климову', 'Klimov\'s 5 career types')}</h4>${typeGrid()}</aside>`;
+  const intro = () => {
+    el.innerHTML = `<div class="tq-w"><div class="tq tq-in"><p class="tq-k">${t3('Кәсіптік бағдар тесті', 'Профориентационный тест', 'Career guidance test')}</p>
+    <h3>${t3('Саған қай кәсіп түрі жақын екенін анықта', 'Узнай, какой тип профессий тебе ближе', 'Find out which type of work suits you')}</h3>
+    <p>${t3('Алдымен 20 жұп іс-әрекеттің әрқайсысынан біреуін таңдайсың. Ресми нұсқаулық: «Тиісті оқудан кейін кез келген жұмысты атқара аласың делік. Бірақ екі мүмкіндіктің біреуін ғана таңдау керек болса, қайсысын таңдар едің?» Ұзақ ойланба — алғашқы ойың дұрыс. Соңынан ұнайтын пәндеріңді сұраймыз: олар бойынша ҰБТ пәндері мен мамандықтарды ұсынамыз.', 'Сначала в каждой из 20 пар занятий выбираешь одно. Официальная инструкция: «Предположим, после обучения ты сможешь выполнять любую работу. Но если бы пришлось выбирать только из двух возможностей, что бы ты предпочёл?» Долго не думай — первое решение обычно верное. Затем спросим о любимых предметах, чтобы подобрать предметы ЕНТ и специальности.', 'First, pick one activity in each of 20 pairs. Official instruction: “Imagine that after training you could do any job. If you had to choose between only two options, which would you prefer?” Don\'t overthink — your first choice is usually right. Then we ask about your favourite subjects to suggest UNT subjects and majors.')}</p>
+    <div class="tq-f"><span><b>${n1 + n2}</b>${t3('сұрақ', 'вопросов', 'questions')}</span><span><b>~5</b>${t3('минут', 'минут', 'minutes')}</span><span><b>5</b>${t3('кәсіп түрі', 'типов профессий', 'career types')}</span></div>
+    <button class="btn tq-go" type="button">${t3('Тестті бастау', 'Начать тест', 'Start the test')} →</button></div>
+    ${side()}</div>${srcNote()}`;
+    el.querySelector('.tq-go').onclick = () => { i = 0; draw(); };
+  };
   const draw = () => {
+    if (i < 0) return intro();
     if (i >= Q.length) return result();
-    const [part, q, o] = Q[i];
-    el.innerHTML = `<p class="xm">${t3('Бөлім', 'Часть', 'Part')} ${part}/3 · ${PART[part][li()]} · ${i + 1} / ${Q.length}</p>
-    <div class="gbar"><i style="left:0;width:${i / Q.length * 100}%"></i></div><h3>${esc(q[li()])}</h3>
-    <div class="xo">${o.map((a, j) => `<button class="ch${ans[i] === j ? ' on' : ''}" data-j="${j}">${esc(a[li()])}</button>`).join('')}</div>
-    <p>${i ? `<button class="btn alt" id="tBk">← ${t3('Артқа', 'Назад', 'Back')}</button>` : ''}</p>`;
-    if (i) el.querySelector('#tBk').onclick = () => { i--; draw(); };
-    el.querySelector('.xo').onclick = ev => { const b = ev.target.closest('button'); if (!b) return; ans[i] = +b.dataset.j; LS.s('bz-test-ans', ans); i++; draw(); };
+    const [part, q, o] = Q[i], pair = part === 1, k = pair ? i + 1 : i - n1 + 1, n = pair ? n1 : n2;
+    el.innerHTML = `<div class="tq-w"><div class="tq"><div class="tq-top"><span>${t3('Бөлім', 'Часть', 'Part')} ${part}/2 · ${esc(PART[part][li()])}</span><b>${k} / ${n}</b></div>
+    <div class="tq-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${Q.length}" aria-valuenow="${i}"><i style="width:${i / Q.length * 100}%"></i></div>
+    <h3>${esc(q[li()])}</h3>
+    <div class="tq-o${pair ? ' pair' : ''}">${o.map((a, j) => `<button type="button" class="${ans[i] === j ? 'on' : ''}" data-j="${j}">${pair ? `<i>${j ? t3('Б', 'Б', 'B') : t3('А', 'А', 'A')}</i>` : ''}<span>${esc(a[li()])}</span></button>`).join('')}</div>
+    <div class="tq-nav">${i ? `<button class="tq-bk" type="button">← ${t3('Артқа', 'Назад', 'Back')}</button>` : '<span></span>'}<small>${pair ? t3('Ұзақ ойланба — алғашқы таңдауың', 'Не думай долго — первый выбор', 'Go with your first choice') : ''}</small></div></div>${side()}</div>${pair ? srcNote() : ''}`;
+    const bk = el.querySelector('.tq-bk'); if (bk) bk.onclick = () => { i--; draw(); };
+    el.querySelector('.tq-o').onclick = ev => { const b = ev.target.closest('button'); if (!b) return; ans[i] = +b.dataset.j; LS.s(AK, ans); b.classList.add('on'); setTimeout(() => { i++; draw(); const t = el.querySelector('.tq'); if (t && t.getBoundingClientRect().top < 60) t.scrollIntoView({ block: 'start' }); }, 140); };
   };
   const result = () => {
     const { fs, ss, res } = score(ans);
+    const D = ddoOf(ans), dTop = KEYS.slice().sort((a, b) => D[b] - D[a]), mx = D[dTop[0]], leads = dTop.filter(k => D[k] === mx);
     const sc = parseInt((document.getElementById('score') || {}).value) || LS.g('bz-score', null);
-    const fTop = Object.entries(fs).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 4);
     const sTop = Object.entries(ss).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 4);
     const top = res.slice(0, 12), best = top[0] ? top[0].v : 1;
     const plan = window.BZ_PLAN_GET ? BZ_PLAN_GET() : { majors: [] };
     const bar = (l, v) => `<div class="drow"><span>${esc(l)}</span><b>${pct(v)}%</b></div><div class="gbar"><i style="left:0;width:${pct(v)}%"></i></div>`;
     const g26 = c => (window.G26 || {})[c];
-    el.innerHTML = `<p class="xm">${t3('Нәтиже', 'Результат', 'Result')}${sc != null ? ` · ${t3('ҰБТ балың', 'твой балл ЕНТ', 'your UNT score')}: ${sc}` : ''}</p>
-    <div class="xg"><div class="xc"><h3>${t3('Саған жақын салалар', 'Подходящие сферы', 'Fields that suit you')}</h3>${fTop.map(([k, v]) => bar(FN[k][li()], v)).join('')}</div>
-    <div class="xc"><h3>${t3('Саған жақын ҰБТ пәндері', 'Подходящие предметы ЕНТ', 'UNT subjects that suit you')}</h3>${sTop.map(([k, v]) => bar(SUBJ[k][li()], v)).join('') || `<p class="xm">—</p>`}</div></div>
+    el.innerHTML = `<div class="tq tq-res"><p class="tq-k">${t3('Нәтиже', 'Результат', 'Result')}${sc != null ? ` · ${t3('ҰБТ балың', 'твой балл ЕНТ', 'your UNT score')}: ${sc}` : ''}</p>
+    <h3>${t3('Саған ең жақын кәсіп түрі', 'Тебе ближе всего тип профессий', 'Your leading career type')}: ${leads.map(k => `«${esc(DT[k].n[li()])}»`).join(t3(' және ', ' и ', ' and '))}</h3>
+    ${leads.map(k => `<p class="tq-d">${esc(DT[k].d[li()])} <span>${t3('Мысалы', 'Например', 'For example')}: ${esc(DT[k].j[li()])}.</span></p>`).join('')}
+    <div class="tq-prof">${dTop.map(k => `<div class="tq-pr${leads.includes(k) ? ' on' : ''}"><span>${esc(DT[k].n[li()])}</span><i><u style="width:${D[k] / 8 * 100}%"></u></i><b>${D[k]}<small>/8</small></b></div>`).join('')}</div>
+    <p class="tq-note">${t3('Әдістеме бойынша ең көп ұпай жинаған кәсіп түрін таңдау ұсынылады (әр түрге 8 ұпайға дейін).', 'По методике рекомендуется тип профессий с наибольшим числом баллов (до 8 по каждому типу).', 'The method recommends the career type with the highest score (up to 8 per type).')}</p></div>
+    ${sTop.length ? `<div class="xc tq-subj"><h3>${t3('Саған жақын ҰБТ пәндері', 'Подходящие предметы ЕНТ', 'UNT subjects that suit you')}</h3>${sTop.map(([k, v]) => bar(SUBJ[k][li()], v)).join('')}</div>` : ''}
     <h3>${t3('Саған сай мамандықтар', 'Подходящие специальности', 'Majors that suit you')}</h3>
     <div class="tres">${top.map(({ m, v, why }) => {
       const t = parseInt(m.grantScore), g = g26(m.code), inP = (plan.majors || []).includes(m.code);
@@ -213,8 +190,9 @@ window.BZ_TEST = el => {
        <div class="tact"><button class="ch" data-open="${m.code}">${t3('Толығырақ', 'Подробнее', 'Details')}</button><button class="ch" data-plan="${m.code}" ${inP ? 'disabled' : ''}>${inP ? t3('✓ Жоспарда', '✓ В плане', '✓ In plan') : t3('＋ Жоспарға', '＋ В план', '＋ To plan')}</button></div></div>`;
     }).join('')}</div>
     <p class="note">${t3('Тест — бағдар ғана. Сәйкестік сенің жауаптарыңнан есептеледі, ал шектік балл мен грант саны — 2026 жылғы ресми деректер. Шешім қабылдамас бұрын мамандық бетін және ЖОО талаптарын қара.', 'Тест — лишь ориентир. Совпадение считается по твоим ответам, а пороговый балл и число грантов — официальные данные 2026 года. Перед решением изучи страницу специальности и требования вузов.', 'The quiz is only a guide. The match is based on your answers; thresholds and grant numbers are official 2026 data. Check the major page and university requirements before deciding.')}</p>
+    ${srcNote()}
     <p><button class="btn" id="tRe">${t3('Қайта өту', 'Пройти заново', 'Retake')}</button></p>`;
-    el.querySelector('#tRe').onclick = () => { ans.length = 0; LS.s('bz-test-ans', []); i = 0; draw(); };
+    el.querySelector('#tRe').onclick = () => { ans.length = 0; LS.s(AK, []); i = -1; draw(); };
     el.querySelector('.tres').onclick = ev => {
       const b = ev.target.closest('button'); if (!b) return;
       if (b.dataset.open) openMajor(b.dataset.open);
