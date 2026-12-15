@@ -505,7 +505,7 @@ const RGI={};const regOf=c=>{if(c in RGI)return RGI[c];const p=CITY[c];if(!p||!(
 const RN=k=>{const r=(window.KZR||[]).find(x=>x.k===k);return r?r.n[{ru:1,en:2}[document.documentElement.lang]||0]:k};
 const MUset=c=>{const m=(window.MU||{})[c];if(!m)return null;const y=Object.keys(m).sort().pop();return{y,s:new Set((m[y]||[]).map(r=>r[0]))}};
 P.map=e=>{
-if(!window.KZR){e.innerHTML=`<p class="km-intro">${KT('Карта жүктеліп жатыр…','Карта загружается…','Loading the map…')}</p>`;if(!P.map._l){P.map._l=1;const s=document.createElement('script');s.src='js/kzmap.js?v=20261210c';s.onload=()=>{if(document.body.dataset.page==='map')P.map(e)};s.onerror=()=>{window.KZR=[];if(document.body.dataset.page==='map')P.map(e)};document.head.append(s)}return}
+if(!window.KZR){e.innerHTML=`<p class="km-intro">${KT('Карта жүктеліп жатыр…','Карта загружается…','Loading the map…')}</p>`;if(!P.map._l){P.map._l=1;const s=document.createElement('script');s.src='js/kzmap.js?v=20261210d';s.onload=()=>{if(document.body.dataset.page==='map')P.map(e)};s.onerror=()=>{window.KZR=[];if(document.body.dataset.page==='map')P.map(e)};document.head.append(s)}return}
 const CK=u=>u.city_kk||u.city,TY=[...new Set(universities.map(u=>u.type))].filter(Boolean),MS=S.mj?MUset(S.mj):null;
 const UL=universities.filter(u=>(!S.mt||u.type===S.mt)&&(!MS||MS.s.has(u.code))),cnt={},by={};UL.forEach(u=>{const c=CK(u);cnt[c]=(cnt[c]||0)+1;(by[c]=by[c]||[]).push(u)});
 const CN={};universities.forEach(u=>{CN[CK(u)]=u.city});const cn=c=>CN[c]||c;
@@ -756,3 +756,39 @@ document.addEventListener('focusin',e=>{if(e.target.closest&&e.target.closest('h
 const jump=()=>{if(!mq.matches)return;q.blur();setTimeout(()=>{const s=['majors','universities','abroad'].map(id=>document.getElementById(id)).find(s=>s&&!s.hidden&&[...s.querySelectorAll('.lc,.lcl>*,.uni>*')].some(e=>e.offsetParent&&!e.classList.contains('empty')))||document.getElementById('majors');if(s)s.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})},300)};
 q.addEventListener('keydown',e=>{if(e.key==='Enter')jump()});const b=q.nextElementSibling;if(b)b.addEventListener('click',jump);
 const h=window.hint;if(typeof h==='function')window.hint=v=>{h(v);jump()}})();
+/* ===== Телефон: қолданба тәжірибесі (2026-12-15) =====
+   1) Тізімге артқа қайтқанда бұрынғы орынға оралу  2) Толық беттерде «Бөлісу»
+   3) Басты бетте «Соңғы қаралғандар»  4) «Қолданбаны орнату» ұсынысы (Android — бір басу, iPhone — нұсқаулық) */
+(()=>{const L=document.documentElement.lang||'kk',T=(k,r,e)=>({kk:k,ru:r,en:e})[L]||k,b=document.body,
+ LSg=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(_){return d}},LSs=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}},
+ mob=()=>matchMedia('(max-width:760px)').matches,esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+ /* 1) Айналдыру орнын есте сақтау */
+ try{history.scrollRestoration='manual'}catch(_){}
+ const POS={};let prevPage=b.dataset.page;
+ addEventListener('scroll',()=>{POS[location.hash||'#/']=scrollY},{passive:true});
+ const after=()=>{const p=b.dataset.page,h=location.hash||'#/';
+  if(prevPage==='detail'&&p!=='detail'&&POS[h]>0){const y=POS[h];requestAnimationFrame(()=>requestAnimationFrame(()=>scrollTo(0,y)))}
+  prevPage=p;if(p==='detail')setTimeout(detail,60);if(p==='home')rec()};
+ /* 2) Бөлісу + 3) Соңғы қаралғандар тізіміне жазу */
+ const detail=()=>{const d=document.getElementById('detBody');if(!d)return;const h=location.hash,t=((d.querySelector('h3')||{}).textContent||'').trim();
+  if(t&&!d.querySelector('.nf')){let r=LSg('bz-recent',[]).filter(x=>x.h!==h.replace(/\/h$/,''));r.unshift({h:h.replace(/\/h$/,''),t:t.slice(0,80)});LSs('bz-recent',r.slice(0,8))}
+  const a=d.querySelector('.det-acts');if(a&&navigator.share&&!a.querySelector('.shareb')){const s=document.createElement('button');s.type='button';s.className='btn shareb';s.textContent='↗ '+T('Бөлісу','Поделиться','Share');
+   s.onclick=()=>navigator.share({title:t+' · BilimIzde',url:location.href}).catch(()=>{});a.append(s)}};
+ const m=document.querySelector('.mhome .wrap');let box=null,ins=null;
+ const rec=()=>{if(!m)return;const r=LSg('bz-recent',[]);if(!box){box=document.createElement('div');box.className='mrec';const f=m.querySelector('.msc');f?f.after(box):m.prepend(box)}
+  box.hidden=!r.length;box.innerHTML=r.length?`<div class="mrec-h"><h2 class="msv-h">${T('Соңғы қаралғандар','Недавно смотрели','Recently viewed')}</h2><button type="button" class="mrec-x">${T('Тазалау','Очистить','Clear')}</button></div><div class="mrec-r">${r.map(x=>`<a href="${esc(x.h)}">${x.h.includes('/uni/')?'🏛':x.h.includes('/major/')?'📘':'🌍'} ${esc(x.t)}</a>`).join('')}</div>`:'';
+  const c=box.querySelector('.mrec-x');if(c)c.onclick=()=>{LSs('bz-recent',[]);rec()}};
+ /* 4) Орнату ұсынысы */
+ const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;let evt=null;
+ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!/crios|fxios|edgios/i.test(navigator.userAgent);
+ const showIns=()=>{if(!m||standalone||ins||Date.now()<(LSg('bz-inst-x',0)||0))return;if(!evt&&!ios)return;
+  ins=document.createElement('div');ins.className='minst';ins.setAttribute('role','region');ins.setAttribute('aria-label',T('Қолданбаны орнату','Установить приложение','Install app'));
+  ins.innerHTML=`<img src="/icon.svg" alt="" width="40" height="40"><div><b>${T('BilimIzde-ні телефонға орнат','Установи BilimIzde на телефон','Install BilimIzde')}</b><small>${evt?T('Басты экраннан бір басумен ашылады','Открывается с главного экрана в одно касание','Opens from your home screen in one tap'):T('Safari-де «Бөлісу» ⬆ → «Басты экранға қосу»','В Safari: «Поделиться» ⬆ → «На экран Домой»','In Safari: Share ⬆ → “Add to Home Screen”')}</small></div>${evt?`<button type="button" class="btn minst-go">${T('Орнату','Установить','Install')}</button>`:''}<button type="button" class="minst-x" aria-label="${T('Жабу','Закрыть','Close')}">✕</button>`;
+  (m.querySelector('.mrec')||m.querySelector('.msc')||m.firstChild).after(ins);
+  ins.querySelector('.minst-x').onclick=()=>{LSs('bz-inst-x',Date.now()+30*864e5);ins.remove()};
+  const g=ins.querySelector('.minst-go');if(g)g.onclick=async()=>{evt.prompt();try{await evt.userChoice}catch(_){}evt=null;ins.remove()}};
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();evt=e;showIns()});
+ addEventListener('appinstalled',()=>{ins&&ins.remove()});
+ addEventListener('hashchange',after);addEventListener('popstate',()=>setTimeout(after,0));
+ const _go=window.go;if(typeof _go==='function')window.go=p=>{_go(p);after()};
+ after();if(ios)showIns()})();
