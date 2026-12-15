@@ -1049,19 +1049,30 @@ body{background-image:radial-gradient(70rem 36rem at 88% -12%,rgba(233,179,107,.
 @media (prefers-reduced-motion:reduce){.rtip,.rnav>a,.rail .rlogo{transition:none}.rnav>a:hover,.rail .rlogo:hover{transform:none}}
 
 /* ===== Басты фото: креативті ауысулар және прогресс жолақтары (2026-12-09) ===== */
-.hs i{transition:none;z-index:0}
-.hs i.prev{opacity:1;z-index:1}
-.hs i.on{opacity:1;z-index:2}
-.hs i.fx-iris{animation:hs-iris 1.5s cubic-bezier(.65,0,.25,1) both,bz-kb2 12s ease-out forwards}
-.hs i.fx-wipe{animation:hs-wipe 1.4s cubic-bezier(.7,0,.2,1) both,bz-kb2 12s ease-out forwards}
-.hs i.fx-split{animation:hs-split 1.4s cubic-bezier(.7,0,.2,1) both,bz-kb2 12s ease-out forwards}
-.hs i.fx-zoom{animation:hs-zoom 1.7s cubic-bezier(.2,.7,.2,1) both,bz-kb2 12s ease-out forwards}
-.hs i.fx-slide{animation:hs-slide 1.5s cubic-bezier(.7,0,.2,1) both,bz-kb2 12s ease-out forwards}
-@keyframes hs-iris{from{clip-path:circle(0% at var(--cx,60%) var(--cy,45%))}to{clip-path:circle(150% at var(--cx,60%) var(--cy,45%))}}
-@keyframes hs-wipe{from{clip-path:polygon(0 0,0 0,-25% 100%,0 100%)}to{clip-path:polygon(0 0,125% 0,100% 100%,0 100%)}}
-@keyframes hs-split{from{clip-path:inset(50% 0 50% 0)}to{clip-path:inset(0 0 0 0)}}
-@keyframes hs-zoom{from{opacity:0;filter:blur(18px) brightness(1.35);scale:1.18}to{opacity:1;filter:none;scale:1}}
-@keyframes hs-slide{from{clip-path:inset(0 0 0 100%);translate:14% 0}to{clip-path:inset(0 0 0 0);translate:0 0}}
+/* 2026-12-15: бір ғана сабырлы ауысу — «перде» маска ашылуы + қарама-қарсы қозғалыс (ескі фото жоғары кетіп күңгірттенеді, жаңасы астынан шығып орнығады) */
+.hs i{transition:none;z-index:0;will-change:transform,clip-path}
+.hs i.prev{opacity:1;z-index:1;animation:hs-out 1.5s cubic-bezier(.77,0,.18,1) both}
+.hs i.on{opacity:1;z-index:2;animation:hs-in 1.5s cubic-bezier(.77,0,.18,1) both,hs-kb 9s 1.5s linear both}
+.hs i.first{animation:hs-fade 1.2s ease both,hs-kb 9s 1.2s linear both}
+@keyframes hs-in{from{clip-path:inset(100% 0 0 0);transform:translateY(12%) scale(1.16)}to{clip-path:inset(0 0 0 0);transform:translateY(0) scale(1.04)}}
+@keyframes hs-out{from{transform:translateY(0) scale(1.04);filter:brightness(1)}to{transform:translateY(-10%) scale(1.08);filter:brightness(.45)}}
+@keyframes hs-kb{from{transform:scale(1.04)}to{transform:scale(1.1) translate(-1%,.6%)}}
+@keyframes hs-fade{from{opacity:0;transform:scale(1.1)}to{opacity:1;transform:scale(1.04)}}
+/* Прогресс: 01 / 08 және жолақтар, басуға болады */
+.hs-nav{position:absolute;right:clamp(24px,4vw,56px);bottom:22px;z-index:3;display:flex;align-items:center;gap:14px;color:#F1F0EC;font:600 12px/1 Inter,system-ui,sans-serif;letter-spacing:.08em}
+.hs-nav .hs-n{font-variant-numeric:tabular-nums;opacity:.9}.hs-nav .hs-n b{font-weight:700}.hs-nav .hs-n span{opacity:.55}
+.hs-bars{display:flex;gap:6px}
+.hs-bars button{appearance:none;border:0;padding:8px 0;margin:0;background:none;cursor:pointer;width:28px}
+.hs-bars button i{display:block;height:2px;border-radius:2px;background:rgba(255,255,255,.28);overflow:hidden;position:relative}
+.hs-bars button i::after{content:"";position:absolute;inset:0;background:#E9B36B;transform:scaleX(0);transform-origin:left}
+.hs-bars button.done i::after{transform:scaleX(1);background:rgba(255,255,255,.75)}
+.hs-bars button.on i::after{animation:hs-prog var(--dur,8s) linear forwards}
+.hs-nav.paused .hs-bars button.on i::after{animation-play-state:paused}
+.hs-bars button:hover i{background:rgba(255,255,255,.5)}
+.hs-bars button:focus-visible{outline:2px solid #E9B36B;outline-offset:2px;border-radius:2px}
+@keyframes hs-prog{to{transform:scaleX(1)}}
+@media(max-width:900px){.hero .wrap.hg{padding-bottom:52px}.hs-nav{left:20px;right:auto;bottom:14px;gap:10px}.hs-bars button{width:18px}}
+@media(prefers-reduced-motion:reduce){.hs i.on,.hs i.prev,.hs i.first{animation:none}.hs i.prev{opacity:0}.hs-bars button.on i::after{animation:none;transform:scaleX(1)}}
 
 
 
