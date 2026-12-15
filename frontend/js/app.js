@@ -505,7 +505,7 @@ const RGI={};const regOf=c=>{if(c in RGI)return RGI[c];const p=CITY[c];if(!p||!(
 const RN=k=>{const r=(window.KZR||[]).find(x=>x.k===k);return r?r.n[{ru:1,en:2}[document.documentElement.lang]||0]:k};
 const MUset=c=>{const m=(window.MU||{})[c];if(!m)return null;const y=Object.keys(m).sort().pop();return{y,s:new Set((m[y]||[]).map(r=>r[0]))}};
 P.map=e=>{
-if(!window.KZR){e.innerHTML=`<p class="km-intro">${KT('Карта жүктеліп жатыр…','Карта загружается…','Loading the map…')}</p>`;if(!P.map._l){P.map._l=1;const s=document.createElement('script');s.src='js/kzmap.js?v=20261209z';s.onload=()=>{if(document.body.dataset.page==='map')P.map(e)};s.onerror=()=>{window.KZR=[];if(document.body.dataset.page==='map')P.map(e)};document.head.append(s)}return}
+if(!window.KZR){e.innerHTML=`<p class="km-intro">${KT('Карта жүктеліп жатыр…','Карта загружается…','Loading the map…')}</p>`;if(!P.map._l){P.map._l=1;const s=document.createElement('script');s.src='js/kzmap.js?v=20261210c';s.onload=()=>{if(document.body.dataset.page==='map')P.map(e)};s.onerror=()=>{window.KZR=[];if(document.body.dataset.page==='map')P.map(e)};document.head.append(s)}return}
 const CK=u=>u.city_kk||u.city,TY=[...new Set(universities.map(u=>u.type))].filter(Boolean),MS=S.mj?MUset(S.mj):null;
 const UL=universities.filter(u=>(!S.mt||u.type===S.mt)&&(!MS||MS.s.has(u.code))),cnt={},by={};UL.forEach(u=>{const c=CK(u);cnt[c]=(cnt[c]||0)+1;(by[c]=by[c]||[]).push(u)});
 const CN={};universities.forEach(u=>{CN[CK(u)]=u.city});const cn=c=>CN[c]||c;
@@ -690,7 +690,8 @@ const ORD=['calc','majors','universities','abroad','results','news','ai','test',
 const HUE={calc:0,majors:0,universities:0,abroad:0,results:1,news:1,ai:1,test:1,unt:2,grants:2,plan:2,compare:2,map:3,admit:3,faq:3,club:3};
 const NEW=new Set(['results','news']);
 const ico=k=>{const s=document.querySelector(`.rnav a[href="#/${k}"] svg`);return s?`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${s.innerHTML}</svg>`:''};
-const grid=()=>`<div class="msv">${ORD.map(k=>`<a href="#/${k}" class="h${HUE[k]}"><span class="msv-i">${ico(k)}${NEW.has(k)?`<em>${W.new}</em>`:''}</span><b>${N[k]}</b></a>`).join('')}</div>`;
+/* «Тағы» мәзірінде алғашқы қатар (Есептегіш, Мамандықтар, ЖОО-лар, Шетел) көрсетілмейді; басты беттегі «Қызметтер»-де бәрі бар */
+const grid=(skip=[])=>`<div class="msv">${ORD.filter(k=>!skip.includes(k)).map(k=>`<a href="#/${k}" class="h${HUE[k]}"><span class="msv-i">${ico(k)}${NEW.has(k)?`<em>${W.new}</em>`:''}</span><b>${N[k]}</b></a>`).join('')}</div>`;
 const I={home:'<path d="M3.5 10.5 12 4l8.5 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-4v-6h-6v6H5A1.5 1.5 0 0 1 3.5 19z"/>',more:'<circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/>'};
 const sv=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 /* төменгі панель */
@@ -699,7 +700,7 @@ tb.innerHTML=`<a href="#/" data-k="home">${sv(I.home)}<span>${W.home}</span></a>
 document.body.append(tb);
 /* «Тағы» парағы */
 const sh=document.createElement('div');sh.className='msh';sh.hidden=true;
-sh.innerHTML=`<div class="msh-bg" data-x></div><div class="msh-p" role="dialog" aria-modal="true" aria-label="${W.all}"><i class="msh-hd" aria-hidden="true"></i><div class="msh-t"><h2>${W.all}</h2><button type="button" class="msh-x" data-x aria-label="${W.close}">${sv('<path d="M6 6l12 12M18 6 6 18"/>')}</button></div>${grid()}</div>`;
+sh.innerHTML=`<div class="msh-bg" data-x></div><div class="msh-p" role="dialog" aria-modal="true" aria-label="${W.all}"><i class="msh-hd" aria-hidden="true"></i><div class="msh-t"><h2>${W.all}</h2><button type="button" class="msh-x" data-x aria-label="${W.close}">${sv('<path d="M6 6l12 12M18 6 6 18"/>')}</button></div>${grid(['calc','majors','universities','abroad'])}</div>`;
 document.body.append(sh);
 const mb=tb.querySelector('[data-k=more]');
 const open=()=>{sh.hidden=false;requestAnimationFrame(()=>sh.classList.add('on'));mb.setAttribute('aria-expanded','true');document.documentElement.classList.add('msh-lock');const f=sh.querySelector('.msv a');f&&f.focus({preventScroll:true})};

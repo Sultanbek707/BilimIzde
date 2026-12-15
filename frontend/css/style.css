@@ -1331,3 +1331,39 @@ details.fold>summary::after{content:""!important;font-size:0!important}
  /* Іздеу нәтижесіне өткенде бөлім тақырыбы экранның жоғарғы жағына дұрыс тоқтайды */
  #majors,#universities,#abroad{scroll-margin-top:12px}
 }
+/* Телефон: тізім карточкалары ықшам — бір жол: шифр | атауы + пәндер | шекті балл (2026-12-15) */
+@media(max-width:760px){
+ .lcl{gap:8px}
+ .lc{grid-template-columns:44px minmax(0,1fr) auto;gap:4px 12px;padding:10px 12px;border-radius:16px;align-items:center}
+ .lc-b,.lc-b.logo .lg{width:44px;height:44px;border-radius:12px;font-size:11px}
+ .lc-b{grid-row:auto;align-self:center}
+ .lc-b.logo em{font-size:9px;padding:1px 5px;bottom:-7px}
+ .lc-m h3{font-size:14.5px;line-height:1.28;font-weight:650}
+ .lc-tg{margin-top:5px;gap:4px}
+ .lc-tg span{font-size:11.5px;padding:2px 8px}
+ .lc-s{grid-column:auto;flex-direction:column;gap:4px}
+ .lc-st{min-width:50px;flex:none;padding:4px 8px;border-radius:10px}
+ .lc-st small{font-size:8.5px;letter-spacing:.04em}
+ .lc-st b{font-size:16px;line-height:1.15}
+ .lc-st i{font-size:9.5px}
+ /* ЖОО бетіндегі мамандықтар тізімі: жалпы тақырып өлшемі бұл карточкаларға әсер етпесін */
+ #detail .lc-m h3{font-size:14.5px!important;line-height:1.28!important}
+ .lc-st.na{max-width:84px}.lc-st.na i{white-space:normal;line-height:1.2}
+}
+
+/* ЖОО бетіндегі мамандық карточкалары: бет тақырыбының (.detail h3) үлкен стилі оларға тимесін */
+#detail .lc-m h3{font-size:16.5px!important;font-weight:650!important;text-transform:none!important;line-height:1.32!important;letter-spacing:0!important;margin:0!important}
+@media(max-width:760px){#detail .lc-m h3{font-size:14.5px!important;line-height:1.28!important}}
+/* Телефон: ЖОО карточкалары ықшам (логотип | атауы + қала/түрі | коды) және кіргеннен кейін жоғарғы жолақ бір қатарда (2026-12-15) */
+@media(max-width:760px){
+ .lc.lc-u{grid-template-columns:44px minmax(0,1fr) auto;gap:4px 10px}
+ .lc.lc-u .lc-b{grid-row:auto;grid-column:1}
+ .lc.lc-u .lc-m{grid-column:2;grid-row:1}
+ .lc.lc-u .lc-cd{grid-column:3;grid-row:1;align-self:center;height:22px;padding:0 7px;border-radius:8px;font-size:11px}
+ header .wrap{flex-wrap:nowrap!important}
+ header .tools{gap:8px;flex:none}
+ header .logo{min-width:0}
+ /* Аккаунт батырмасы: телефонда тек белгіше (аты title-да және экран оқу құралдарына қолжетімді) */
+ header .authb{width:40px;min-width:40px;height:40px;min-height:40px;padding:0;overflow:hidden;white-space:nowrap;display:grid;place-items:center;border-radius:12px;font-size:0}
+ header .authb::before{content:"👤";font-size:18px;line-height:1}
+}

@@ -126,7 +126,7 @@
     try { localStorage.removeItem('bz-guest'); } catch (e) {}
     if (dlg.open) dlg.close();
     const name = user.displayName || user.phoneNumber || user.email || T('Профиль');
-    btn.innerHTML = `👤 ${esc(name.split(' ')[0])}`;
+    btn.innerHTML = `👤 ${esc(name.split(' ')[0])}`; btn.title = name;
     btn.title = T('Шығу');
     btn.onclick = () => { if (confirm(T('Аккаунттан шығасың ба?'))) fa.signOut(); };
     try {
