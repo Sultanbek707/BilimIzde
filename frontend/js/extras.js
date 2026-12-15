@@ -47,8 +47,8 @@ addEventListener('hashchange',()=>{const f=document.querySelector('[data-n="fav"
 
 /* ---------- Тіл ауыстыру: интерфейс мәтіндері ---------- */
 const I={
- '.hero h1':['Университетіңді ізде. Мамандығыңды тап.','Найди свой университет. Выбери специальность.','Find your university. Choose your major.'],
- '.hero p':['Қазақстанның барлық ЖОО-лары мен мамандықтары және тексерілген шетелдік университеттер – бір жерде.','Все вузы и специальности Казахстана и проверенные зарубежные университеты – в одном месте.','All Kazakhstan universities and majors, plus verified universities abroad – in one place.'],
+ '.hero h1':['Грантқа дейінгі жол осында басталады.','Путь к гранту начинается здесь.','Your path to a grant starts here.'],
+ '.hero p':['Балыңды тексер, мамандығыңды тап, ЖОО-ларды салыстыр.','Проверь свой балл, найди специальность, сравни вузы.','Check your score, find your major, compare universities.'],
  '.hero .search .btn':['Іздеу','Найти','Search'],
  '#analyzer h2':['ҰБТ балыңызға қарай мүмкіндікті бағалаңыз','Оцените шансы по баллу ЕНТ','Check your chances by UNT score'],
  '#analyzer .calc>div:first-child p':['Балыңды енгіз, пәндер жұбын таңда – грантқа түсуге болатын мамандықтар мен ЖОО-ларды көрсетеміз.','Введи балл и пару предметов – покажем специальности и вузы, куда можно пройти на грант.','Enter your score and subject pair – we show majors and universities where you can get a grant.'],
