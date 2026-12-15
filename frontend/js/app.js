@@ -139,7 +139,7 @@ VT.splice(0,3,'Нақтылау қажет','Ішінара тексерілге
 
 function renderForeign(d){setTimeout(loadPhotos,0);
  $('fCount').textContent=d.length+' университет · толық ақпарат үшін басыңыз';
- $('foreignList').innerHTML=d.length?d.map(f=>`<div class="ur fo" data-id="${f.id}" role="button" tabindex="0" aria-label="${f.name}: толық ақпарат" onclick="openForeign('${f.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openForeign('${f.id}')}"><span class="fh"><span class="ctag">${f.country}</span>${flg(f)}</span><span class="n">${f.name}<i class="vt v${f.ver}" title="${VT[f.ver]}"></i><small>${f.kz}</small></span><span>${f.city}</span><button class="hb" onclick="event.stopPropagation();openForeign('${f.id}',1)">Тарихы →</button></div>`).join(''):'<div class="empty">Ештеңе табылмады.</div>';
+ $('foreignList').innerHTML=d.length?d.map(f=>`<div class="ur fo" data-id="${f.id}" role="button" tabindex="0" aria-label="${f.name}: толық ақпарат" onclick="openForeign('${f.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openForeign('${f.id}')}"><span class="fh"><span class="ctag">${f.country}</span>${typeof f.usd==='number'?`<span class="ctag fee">${f.usd===0?(window.BZ_FEE0||'Оқу ақысы жоқ'):'$'+f.usd.toLocaleString('en-US')+(window.BZ_FEEY||' / жыл')}</span>`:''}${flg(f)}</span><span class="n">${f.name}<i class="vt v${f.ver}" title="${VT[f.ver]}"></i><small>${f.kz}</small></span><span>${f.city}</span><button class="hb" onclick="event.stopPropagation();openForeign('${f.id}',1)">Тарихы →</button></div>`).join(''):'<div class="empty">Ештеңе табылмады.</div>';
 }
 function openForeign(id,hs){
  const f=FOREIGN.find(x=>x.id===id);if(!f)return;S.lf=f;S.last='f';
@@ -158,7 +158,10 @@ function filterData(){
  const srch=document.body.dataset.page==='search',g=$('q').value.trim().toLowerCase(),lv=id=>($(id)&&$(id).value||'').trim().toLowerCase();
  const qm=srch?g:lv('mQ'),qu=srch?g:lv('uQ'),qf=srch?g:lv('fQ'),ut=srch?'':($('uT')&&$('uT').value||'');
  renderMajors(majors.filter(m=>(srch||!S.mf||fieldOf(m.code)===S.mf)&&(m.name.toLowerCase().includes(qm)||m.code.toLowerCase().includes(qm)||(m.combo||'').toLowerCase().includes(qm))));
- renderForeign(FOREIGN.filter(f=>(srch||!S.fc||f.country===S.fc)&&[f.name,f.kz,f.country,f.city].join(' ').toLowerCase().includes(qf)));
+ {let fl=FOREIGN.filter(f=>(srch||!S.fc||f.country===S.fc)&&[f.name,f.kz,f.country,f.city].join(' ').toLowerCase().includes(qf));
+ /* Шетел ЖОО сүзгісі: жылдық оқу ақысы (USD), шетелдіктерге need-blind көмек, арзаннан реттеу */
+ if(!srch){if(S.fb)fl=fl.filter(f=>typeof f.usd==='number'&&f.usd<=S.fb);if(S.fn)fl=fl.filter(f=>/need-blind/i.test(f.aid||''));if(S.fs==='cheap')fl=[...fl].sort((a,b)=>(typeof a.usd==='number'?a.usd:1e9)-(typeof b.usd==='number'?b.usd:1e9))}
+ renderForeign(fl)}
  renderUnis(universities.filter(u=>(srch||!S.uc||u.city===S.uc)&&(!ut||u.type===ut)&&(u.name.toLowerCase().includes(qu)||u.code.includes(qu)||u.city.toLowerCase().includes(qu))));
 }
 function hint(v){$('q').value=v;filterData();go('#/search')}
@@ -505,7 +508,7 @@ const RGI={};const regOf=c=>{if(c in RGI)return RGI[c];const p=CITY[c];if(!p||!(
 const RN=k=>{const r=(window.KZR||[]).find(x=>x.k===k);return r?r.n[{ru:1,en:2}[document.documentElement.lang]||0]:k};
 const MUset=c=>{const m=(window.MU||{})[c];if(!m)return null;const y=Object.keys(m).sort().pop();return{y,s:new Set((m[y]||[]).map(r=>r[0]))}};
 P.map=e=>{
-if(!window.KZR){e.innerHTML=`<p class="km-intro">${KT('Карта жүктеліп жатыр…','Карта загружается…','Loading the map…')}</p>`;if(!P.map._l){P.map._l=1;const s=document.createElement('script');s.src='js/kzmap.js?v=20261210f';s.onload=()=>{if(document.body.dataset.page==='map')P.map(e)};s.onerror=()=>{window.KZR=[];if(document.body.dataset.page==='map')P.map(e)};document.head.append(s)}return}
+if(!window.KZR){e.innerHTML=`<p class="km-intro">${KT('Карта жүктеліп жатыр…','Карта загружается…','Loading the map…')}</p>`;if(!P.map._l){P.map._l=1;const s=document.createElement('script');s.src='js/kzmap.js?v=20261210g';s.onload=()=>{if(document.body.dataset.page==='map')P.map(e)};s.onerror=()=>{window.KZR=[];if(document.body.dataset.page==='map')P.map(e)};document.head.append(s)}return}
 const CK=u=>u.city_kk||u.city,TY=[...new Set(universities.map(u=>u.type))].filter(Boolean),MS=S.mj?MUset(S.mj):null;
 const UL=universities.filter(u=>(!S.mt||u.type===S.mt)&&(!MS||MS.s.has(u.code))),cnt={},by={};UL.forEach(u=>{const c=CK(u);cnt[c]=(cnt[c]||0)+1;(by[c]=by[c]||[]).push(u)});
 const CN={};universities.forEach(u=>{CN[CK(u)]=u.city});const cn=c=>CN[c]||c;
