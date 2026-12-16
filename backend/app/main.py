@@ -267,12 +267,26 @@ app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["GET", "P
 app.add_middleware(GZipMiddleware, minimum_size=1000, compresslevel=6)
 
 
+SECURITY_HEADERS = {
+    # Сайтты басқа сайттың ішіне (iframe) салуға болмайды — clickjacking-тен қорғау
+    "Content-Security-Policy": "frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'",
+    "X-Frame-Options": "DENY",
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+}
+
+
 @app.middleware("http")
 async def no_stale_frontend(request, call_next):
-    """Браузер ескі JS/CSS көрсетпесін: әр жолы сервермен тексереді (ETag)."""
+    """Браузер ескі JS/CSS көрсетпесін: әр жолы сервермен тексереді (ETag). Қауіпсіздік тақырыптарын қосады."""
     resp = await call_next(request)
     if not request.url.path.startswith("/api/"):
         resp.headers["Cache-Control"] = "no-cache"
+    for k, v in SECURITY_HEADERS.items():
+        resp.headers.setdefault(k, v)
+    if _is_https(request):
+        resp.headers.setdefault("Strict-Transport-Security", "max-age=31536000")
     return resp
 
 
@@ -444,8 +458,8 @@ def ask(body: AskBody, request: Request):
     check_rate(client_ip(request), limit=20, window=600, bucket="ai")
     try:
         answer = ask_llm(body.question, body.context)
-    except (urllib.error.URLError, TimeoutError, ValueError) as e:
-        raise HTTPException(502, f"AI сервисі жауап бермеді: {e}")
+    except (urllib.error.URLError, TimeoutError, ValueError):
+        raise HTTPException(502, "AI сервисі жауап бермеді. Кейінірек қайталаңыз.")
     return {"answer": answer}
 
 

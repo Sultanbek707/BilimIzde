@@ -184,3 +184,12 @@ def test_admin_panel_users(monkeypatch):
     assert a.get("/api/admin/users/u1").status_code == 404
     assert not main.db.query("SELECT id FROM uni_posts WHERE user_id = 'u1'")
     assert not main.db.query("SELECT user_id FROM plans WHERE user_id = 'u1'")
+
+
+def test_security_headers():
+    for path in ("/", "/admin.html", "/api/health"):
+        r = c.get(path)
+        assert r.headers["x-frame-options"] == "DENY"
+        assert r.headers["x-content-type-options"] == "nosniff"
+        assert "frame-ancestors 'none'" in r.headers["content-security-policy"]
+    assert "strict-transport-security" in c.get("/api/health", headers={"x-forwarded-proto": "https"}).headers
