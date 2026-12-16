@@ -1684,3 +1684,58 @@ details.fold>summary::after{content:""!important;font-size:0!important}
  .tq-side .tq-ty::before{grid-row:span 2;width:4px;height:100%;margin:0}
 }
 @media(max-width:1099px){.tq-side{display:none}.tq-w .tq-in+.tq-side{display:block}}
+/* ===== Кәсіби бағдар диагностикасы: Климов + Холланд (2026-12-16) ===== */
+.r-R{--c:#8FB6FF}.r-I{--c:#6FCF97}.r-A{--c:#C3A6FF}.r-S{--c:#F2A0A0}.r-E{--c:#E9B36B}.r-C{--c:#7FD4D4}
+.tq-mods{display:grid;gap:10px;margin:0 0 20px}
+.tq-mod{position:relative;overflow:hidden;display:grid;grid-template-columns:40px minmax(0,1fr);align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--ink) 3%,transparent);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.tq-mod:hover{border-color:color-mix(in srgb,var(--tg) 55%,var(--line))}
+.tq-mod i{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;font-style:normal;font-weight:750;background:color-mix(in srgb,var(--tg) 16%,transparent);color:var(--tg)}
+.tq-mod.done i{background:color-mix(in srgb,#6FCF97 18%,transparent);color:#6FCF97}[data-theme=light] .tq-mod.done i{color:#16733F}
+.tq-mod b{display:block;font-size:15px}.tq-mod small{font-size:12.5px;color:var(--mut)}
+.tq-mod u{position:absolute;left:0;bottom:0;height:3px;background:var(--tg)}
+.tq-acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px}.tq-acts small{font-size:13px;color:var(--mut)}
+.tq-hint{margin:-8px 0 12px;font-size:13px;line-height:1.5;color:var(--mut)}
+.tq-ask{margin:-4px 0 12px;font-size:13.5px;color:var(--mut)}
+.tq-lk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.tq-lk button{display:grid;justify-items:center;gap:6px;padding:14px 6px;border:1.5px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--ink) 3%,transparent);color:var(--ink);font:600 13px/1.25 Inter,'Noto Sans',system-ui,sans-serif;text-align:center;cursor:pointer;transition:border-color .15s,background .15s}
+.tq-lk button i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;font-style:normal;font-size:15px;font-weight:750;background:color-mix(in srgb,var(--tg) calc(8% + var(--k,0) * 1%),transparent);color:var(--tg)}
+.tq-lk button:nth-child(1) i{--k:0}.tq-lk button:nth-child(2) i{--k:6}.tq-lk button:nth-child(3) i{--k:12}.tq-lk button:nth-child(4) i{--k:20}.tq-lk button:nth-child(5) i{--k:30}
+.tq-lk button:hover{border-color:color-mix(in srgb,var(--tg) 60%,var(--line))}
+.tq-lk button.on{border-color:var(--tg);background:color-mix(in srgb,var(--tg) 12%,transparent)}
+.tq-rh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px}
+.tq-ra,.tq-end{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tq-b{min-height:40px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--ink);font:600 13.5px inherit;cursor:pointer}
+.tq-b:hover{border-color:var(--tg)}
+.tq-badges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0 14px}
+.tq-badges>div{display:grid;gap:2px;padding:14px 16px;border-radius:16px;background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.tq-badges small{font-size:11.5px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:var(--mut)}
+.tq-badges b{font-size:22px;font-weight:750;line-height:1.2;color:var(--tg)}.tq-badges span{font-size:12.5px;color:var(--mut)}
+.tq-agree{margin:0 0 18px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);font-size:14px;line-height:1.5}
+.tq-agree.ok{border-color:color-mix(in srgb,#6FCF97 45%,var(--line));background:color-mix(in srgb,#6FCF97 8%,transparent)}
+.tq-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.tq-two section{min-width:0}
+.tq-two h4,.tq-mh{margin:0 0 10px;font:700 16px Inter,'Noto Sans',system-ui,sans-serif;text-transform:none;letter-spacing:normal;color:var(--ink)}
+.tq-mh{margin:24px 0 8px}
+.tq-two section>h4:not(:first-child){margin-top:20px}
+.tq-hex{display:block;width:min(240px,70%);margin:0 auto 8px;overflow:visible}
+.tq-hex .g{fill:none;stroke:var(--line);stroke-width:1}
+.tq-hex .v{fill:color-mix(in srgb,var(--tg) 28%,transparent);stroke:var(--tg);stroke-width:2;stroke-linejoin:round}
+.tq-hex text{fill:var(--ink);font:700 13px Inter,sans-serif;text-anchor:middle}
+.tq-res .tq-pr{grid-template-columns:minmax(120px,190px) minmax(0,1fr) 52px}
+.tq-end{margin-top:16px}
+@media(max-width:900px){.tq-two{grid-template-columns:1fr}}
+@media(max-width:760px){
+ .tq-lk{grid-template-columns:1fr;gap:8px}
+ .tq-lk button{grid-template-columns:34px minmax(0,1fr);justify-items:start;align-items:center;text-align:left;padding:10px 14px;font-size:14.5px}
+ .tq-badges{grid-template-columns:1fr}
+ .tq-badges>div{grid-template-columns:auto 1fr;align-items:baseline;column-gap:10px}.tq-badges small{grid-column:1/-1}
+ .tq-res .tq-pr{grid-template-columns:minmax(0,1fr) 48px}
+}
+@media print{
+ body *{visibility:hidden}
+ #tqRep,#tqRep *{visibility:visible}
+ #tqRep{position:absolute;left:0;top:0;width:100%;border:0;background:#fff!important;color:#111!important;--ink:#111;--mut:#555;--line:#ccc;--tg:#9A5B00;padding:0}
+ #tqRep .tq-ra,#tqRep .tact{display:none}
+ #tqRep .trow{break-inside:avoid}
+}
+.tq-res~.tres .twhy,.tq-res .twhy{color:#6FCF97}[data-theme=light] .tq-res .twhy{color:#16733F}

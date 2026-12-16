@@ -110,77 +110,143 @@ const Q = [
 ];
 const PART = { 1: ['Кәсіп түріне бейімділік (ДДО)', 'Склонность к типу профессий (ДДО)', 'Career type (DDO)'], 2: ['Ұнайтын пәндер', 'Любимые предметы', 'Favourite subjects'] };
 
-function score(ans) {
-  const w = {};
-  ans.forEach((a, i) => { if (a == null) return; const tags = Q[i][2][a][3]; tags && tags.split(',').forEach(t => { const [k, v] = t.split(':'); w[k] = (w[k] || 0) + (+v || 1); }); });
-  const F = Object.keys(FN), S = Object.keys(SUBJ);
-  const fmax = Math.max(1, ...F.map(k => w[k] || 0)), smax = Math.max(1, ...S.map(k => w[k] || 0));
-  const fs = Object.fromEntries(F.map(k => [k, (w[k] || 0) / fmax])), ss = Object.fromEntries(S.map(k => [k, (w[k] || 0) / smax]));
+/* II бөлім — Холланд типологиясы (RIASEC). Қоғамдық игілік (public domain) «RIASEC Markers»:
+   Liao, Armstrong & Rounds (2008), J. Vocational Behavior, doi:10.1016/j.jvb.2007.12.002. 48 іс-әрекет, 1–5 шкала
+   (1 — ұнамайды … 5 — ұнайды). Әр шкала 8 сұрақ → 8–40 ұпай. Мәтін қазақ/орыс тіліне аударылды. */
+const RT = {
+  R: { n: ['Реалистік', 'Реалистический', 'Realistic'], f: 'eng:3,agr:1', d: ['Қолмен, құралмен, техникамен нақты нәтиже беретін жұмыс.', 'Практическая работа руками, инструментами, техникой.', 'Hands-on work with tools, machines and materials.'], j: ['инженер, құрылысшы, механик, агроном', 'инженер, строитель, механик, агроном', 'engineer, builder, mechanic, agronomist'] },
+  I: { n: ['Зерттеушілік', 'Исследовательский', 'Investigative'], f: 'nat:3,health:2,ict:1', d: ['Зерттеу, талдау, себебін табу, ғылыми ойлау.', 'Исследование, анализ, поиск причин, научное мышление.', 'Research, analysis and scientific thinking.'], j: ['ғалым, дәрігер, биолог, бағдарламашы', 'учёный, врач, биолог, программист', 'scientist, doctor, biologist, programmer'] },
+  A: { n: ['Артистік', 'Артистический', 'Artistic'], f: 'art:3,hum:1,soc:1', d: ['Шығармашылық, өзін еркін көрсету, жаңа идея жасау.', 'Творчество, самовыражение, создание нового.', 'Creativity, self-expression and original ideas.'], j: ['дизайнер, музыкант, жазушы, сәулетші', 'дизайнер, музыкант, писатель, архитектор', 'designer, musician, writer, architect'] },
+  S: { n: ['Әлеуметтік', 'Социальный', 'Social'], f: 'ped:3,health:1,soc:1,serv:1', d: ['Адамдарға көмектесу, оқыту, кеңес беру, қамқорлық.', 'Помощь людям, обучение, консультирование, забота.', 'Helping, teaching, advising and caring for people.'], j: ['мұғалім, психолог, медбике, әлеуметтік қызметкер', 'учитель, психолог, медсестра, социальный работник', 'teacher, psychologist, nurse, social worker'] },
+  E: { n: ['Кәсіпкерлік', 'Предприимчивый', 'Enterprising'], f: 'bus:3,serv:1', d: ['Басқару, сату, сендіру, жоба жүргізу, көшбасшылық.', 'Управление, продажи, убеждение, лидерство.', 'Leading, selling, persuading and managing projects.'], j: ['менеджер, кәсіпкер, маркетолог, заңгер', 'менеджер, предприниматель, маркетолог, юрист', 'manager, entrepreneur, marketer, lawyer'] },
+  C: { n: ['Жүйелеуші', 'Конвенциональный', 'Conventional'], f: 'bus:2,ict:1', d: ['Құжат, сандар, кесте, тәртіп пен дәлдік.', 'Документы, числа, таблицы, порядок и точность.', 'Records, numbers, data, order and accuracy.'], j: ['бухгалтер, аудитор, логист, банк маманы', 'бухгалтер, аудитор, логист, банковский специалист', 'accountant, auditor, logistician, bank clerk'] },
+};
+const RK = ['R', 'I', 'A', 'S', 'E', 'C'];
+const RI = {
+ R: [['Жөнелтер алдында бөлшектердің сапасын тексеру', 'Проверять качество деталей перед отправкой', 'Test the quality of parts before shipment'], ['Кірпіш немесе плитка қалау', 'Класть кирпич или плитку', 'Lay brick or tile'], ['Теңіздегі мұнай бұрғылау қондырғысында жұмыс істеу', 'Работать на морской буровой установке', 'Work on an offshore oil-drilling rig'], ['Электрондық бөлшектерді құрастыру', 'Собирать электронные детали', 'Assemble electronic parts'], ['Зауытта ажарлау станогында жұмыс істеу', 'Работать на шлифовальном станке на заводе', 'Operate a grinding machine in a factory'], ['Бұзылған су шүмегін жөндеу', 'Чинить сломанный кран', 'Fix a broken faucet'], ['Зауытта бұйымдарды құрастыру', 'Собирать изделия на заводе', 'Assemble products in a factory'], ['Үйлерге еден төсеу', 'Укладывать полы в домах', 'Install flooring in houses']],
+ I: [['Адам денесінің құрылысын зерттеу', 'Изучать строение тела человека', 'Study the structure of the human body'], ['Жануарлардың мінез-құлқын зерттеу', 'Изучать поведение животных', 'Study animal behavior'], ['Өсімдіктер немесе жануарлар туралы зерттеу жүргізу', 'Проводить исследования растений или животных', 'Do research on plants or animals'], ['Жаңа емдеу әдісін әзірлеу', 'Разрабатывать новый метод лечения', 'Develop a new medical treatment or procedure'], ['Биологиялық зерттеу жүргізу', 'Проводить биологические исследования', 'Conduct biological research'], ['Киттер мен теңіз тіршілігін зерттеу', 'Изучать китов и морскую жизнь', 'Study whales and other types of marine life'], ['Биология зертханасында жұмыс істеу', 'Работать в биологической лаборатории', 'Work in a biology lab'], ['Мұхит түбінің картасын жасау', 'Составлять карту дна океана', 'Make a map of the bottom of an ocean']],
+ A: [['Хорға дирижерлық ету', 'Дирижировать хором', 'Conduct a musical choir'], ['Спектакль қою', 'Ставить спектакль', 'Direct a play'], ['Журналдарға көркем безендіру жасау', 'Создавать оформление для журналов', 'Design artwork for magazines'], ['Ән шығару', 'Сочинять песни', 'Write a song'], ['Кітап немесе пьеса жазу', 'Писать книги или пьесы', 'Write books or plays'], ['Музыкалық аспапта ойнау', 'Играть на музыкальном инструменте', 'Play a musical instrument'], ['Кино немесе телешоуда трюк орындау', 'Выполнять трюки для кино или телешоу', 'Perform stunts for a movie or television show'], ['Спектакльге декорация жасау', 'Создавать декорации для спектаклей', 'Design sets for plays']],
+ S: [['Адамдарға мансап таңдауда кеңес беру', 'Консультировать людей по выбору профессии', 'Give career guidance to people'], ['Қайырымдылық ұйымында ерікті болу', 'Быть волонтёром в некоммерческой организации', 'Do volunteer work at a non-profit organization'], ['Есірткіге немесе алкогольге тәуелді адамдарға көмектесу', 'Помогать людям с зависимостью от наркотиков или алкоголя', 'Help people who have problems with drugs or alcohol'], ['Адамға жаттығулар кешенін үйрету', 'Обучать человека комплексу упражнений', 'Teach an individual an exercise routine'], ['Отбасылық мәселесі бар адамдарға көмектесу', 'Помогать людям с семейными проблемами', 'Help people with family-related problems'], ['Балалар лагерінде балаларды қадағалау', 'Руководить занятиями детей в лагере', 'Supervise the activities of children at a camp'], ['Балаларды оқуға үйрету', 'Учить детей читать', 'Teach children how to read'], ['Қарт адамдарға күнделікті істерінде көмектесу', 'Помогать пожилым в повседневных делах', 'Help elderly people with their daily activities']],
+ E: [['Мейрамхана франшизасын сату', 'Продавать франшизы ресторанов', 'Sell restaurant franchises to individuals'], ['Сауда орталығында тауар сату', 'Продавать товары в универмаге', 'Sell merchandise at a department store'], ['Қонақүй жұмысын басқару', 'Управлять работой гостиницы', 'Manage the operations of a hotel'], ['Сұлулық салонын немесе шаштаразды басқару', 'Руководить салоном красоты или парикмахерской', 'Operate a beauty salon or barber shop'], ['Ірі компанияда бөлім басқару', 'Руководить отделом в крупной компании', 'Manage a department within a large company'], ['Киім дүкенін басқару', 'Управлять магазином одежды', 'Manage a clothing store'], ['Үй сату (риелтор болу)', 'Продавать дома (быть риелтором)', 'Sell houses'], ['Ойыншық дүкенін жүргізу', 'Вести магазин игрушек', 'Run a toy store']],
+ C: [['Кеңсе қызметкерлеріне айлық жалақы есептеу', 'Начислять ежемесячную зарплату в офисе', 'Generate the monthly payroll checks for an office'], ['Қол компьютерімен қойма қорын түгендеу', 'Проводить инвентаризацию с помощью ручного компьютера', 'Inventory supplies using a hand-held computer'], ['Бағдарлама арқылы клиенттерге шот жасау', 'Выставлять счета клиентам в компьютерной программе', 'Use a computer program to generate customer bills'], ['Қызметкерлердің құжаттарын жүргізу', 'Вести личные дела сотрудников', 'Maintain employee records'], ['Статистикалық және сандық деректерді есептеп, тіркеу', 'Считать и записывать статистические и числовые данные', 'Compute and record statistical and other numerical data'], ['Калькулятормен есептеу', 'Работать с калькулятором', 'Operate a calculator'], ['Клиенттердің банк операцияларын жүргізу', 'Проводить банковские операции клиентов', 'Handle customers\' bank transactions'], ['Жүк жөнелту мен қабылдау құжаттарын жүргізу', 'Вести учёт отправки и приёма грузов', 'Keep shipping and receiving records']],
+};
+/* Сұрақтар аралас ретпен: R1, I1, A1, S1, E1, C1, R2 … */
+const RQ = []; for (let k = 0; k < 8; k++) RK.forEach(t => RQ.push([t, RI[t][k]]));
+const LIK = [['Ұнамайды', 'Не нравится', 'Dislike'], ['Аздап ұнамайды', 'Скорее не нравится', 'Slightly dislike'], ['Бейтарап', 'Нейтрально', 'Neutral'], ['Аздап ұнайды', 'Скорее нравится', 'Slightly enjoy'], ['Ұнайды', 'Нравится', 'Enjoy']];
+const SRC = 'https://sh37-smolensk-r66.gosweb.gosuslugi.ru/netcat_files/30/50/kl_0.pdf';
+const SRC_R = 'https://doi.org/10.1016/j.jvb.2007.12.002';
+const KEYS = ['P', 'T', 'H', 'Z', 'A'];
+const QD = Q.filter(q => q[0] === 1), QS = Q.filter(q => q[0] === 2);
+/* Модульдер: ДДО (20 жұп), Холланд (48), Пәндер (7) */
+const MODS = [
+  { k: 'ddo', n: ['Кәсіп түрі (Климов)', 'Тип профессий (Климов)', 'Career type (Klimov)'], c: () => QD.length, min: 4 },
+  { k: 'ria', n: ['Қызығушылық типі (Холланд)', 'Тип интересов (Холланд)', 'Interest type (Holland)'], c: () => RQ.length, min: 6 },
+  { k: 'sub', n: ['Ұнайтын пәндер', 'Любимые предметы', 'Favourite subjects'], c: () => QS.length, min: 2 },
+];
+const AK = 'bz-test3';
+const load = () => { let st = LS.g(AK, null); if (!st || typeof st !== 'object' || Array.isArray(st)) { st = { ddo: [], ria: [], sub: [] }; const o = LS.g('bz-test-ddo', []); if (Array.isArray(o) && o.length) { st.ddo = o.slice(0, 20); st.sub = o.slice(20, 27); } } MODS.forEach(m => { if (!Array.isArray(st[m.k])) st[m.k] = []; }); return st; };
+const doneM = (st, m) => st[m.k].length >= m.c() && st[m.k].slice(0, m.c()).every(a => a != null);
+const ddoOf = a => { const c = { P: 0, T: 0, H: 0, Z: 0, A: 0 }; QD.forEach((q, i) => { if (a[i] != null) c[q[2][a[i]][4]]++; }); return c; };
+const riaOf = a => { const c = { R: 0, I: 0, A: 0, S: 0, E: 0, C: 0 }; RQ.forEach((q, i) => { if (a[i] != null) c[q[0]] += a[i] + 1; }); return c; };
+const addTags = (w, tags, k) => (tags || '').split(',').filter(Boolean).forEach(t => { const [a, v] = t.split(':'); w[a] = (w[a] || 0) + (+v || 1) * k; });
+const norm = w => { const F = Object.keys(FN), mx = Math.max(1e-9, ...F.map(k => w[k] || 0)); return Object.fromEntries(F.map(k => [k, (w[k] || 0) / mx])); };
+const tagKeys = f => f.split(',').map(x => x.split(':')[0]);
+function score(st) {
+  const D = ddoOf(st.ddo), R = riaOf(st.ria);
+  const wd = {}; QD.forEach((q, i) => { if (st.ddo[i] != null) addTags(wd, q[2][st.ddo[i]][3], 1); });
+  const wr = {}; RK.forEach(t => addTags(wr, RT[t].f, Math.max(0, R[t] - 8) / 32));
+  const ws = {}; QS.forEach((q, i) => { if (st.sub[i] != null) addTags(ws, q[2][st.sub[i]][3], 1); });
+  const fd = norm(wd), fr = norm(wr), fsub = norm(ws);
+  const F = Object.keys(FN), fs = Object.fromEntries(F.map(k => [k, fd[k] * 0.45 + fr[k] * 0.45 + fsub[k] * 0.10]));
+  const fm = Math.max(1e-9, ...Object.values(fs)); F.forEach(k => { fs[k] /= fm; });
+  const S = Object.keys(SUBJ), smax = Math.max(1, ...S.map(k => ws[k] || 0)), ss = Object.fromEntries(S.map(k => [k, (ws[k] || 0) / smax]));
+  const dTop = KEYS.slice().sort((a, b) => D[b] - D[a]), rTop = RK.slice().sort((a, b) => R[b] - R[a] || RK.indexOf(a) - RK.indexOf(b));
   const res = (window.majors || []).map(m => {
-    const f = fieldOf(m.code), sj = subjOf(m), cre = isCre(m);
-    const fv = f ? fs[f] || 0 : 0;
+    const f = fieldOf(m.code), sj = subjOf(m), cre = isCre(m), fv = f ? fs[f] || 0 : 0;
     const sv = sj.length ? sj.reduce((a, k) => a + (ss[k] || 0), 0) / sj.length : (cre ? fs.art || 0 : fv * 0.6);
-    let v = fv * 0.55 + sv * 0.45;
-    if (cre && (fs.art || 0) < 0.5) v *= 0.4;
+    let v = fv * 0.7 + sv * 0.3; if (cre && (fs.art || 0) < 0.5) v *= 0.4;
     const why = [];
-    if (f && fv >= 0.6) why.push(t3('қызығушылығың «', 'твои интересы в сфере «', 'your interest in "') + (FN[f] || [])[li()] + t3('» саласына сай', '»', '"'));
-    sj.filter(k => (ss[k] || 0) >= 0.6).forEach(k => why.push(t3('ұнайтын пәнің: ', 'любимый предмет: ', 'a favourite subject: ') + SUBJ[k][li()]));
-    if (cre && (fs.art || 0) >= 0.6) why.push(t3('шығармашылық қабілетің бар', 'есть творческие способности', 'you have creative skills'));
+    const dl = dTop.filter(k => D[k] === D[dTop[0]]).find(k => tagKeys(DT[k].f).includes(f)); if (f && dl) why.push(t3('Климов: «', 'Климов: «', 'Klimov: "') + DT[dl].n[li()] + t3('»', '»', '"'));
+    const hr = rTop.slice(0, 2).find(t => tagKeys(RT[t].f).includes(f)); if (f && hr) why.push(t3('Холланд: ', 'Холланд: ', 'Holland: ') + hr + ' — ' + RT[hr].n[li()]);
+    sj.filter(k => (ss[k] || 0) >= 0.6).forEach(k => why.push(t3('ұнайтын пән: ', 'любимый предмет: ', 'favourite subject: ') + SUBJ[k][li()]));
     return { m, v, why };
   }).filter(x => x.v > 0.15).sort((a, b) => b.v - a.v);
-  return { fs, ss, res };
+  return { D, R, dTop, rTop, fs, ss, res };
 }
-
-const SRC = 'https://sh37-smolensk-r66.gosweb.gosuslugi.ru/netcat_files/30/50/kl_0.pdf';
-const KEYS = ['P', 'T', 'H', 'Z', 'A'];
-const ddoOf = ans => { const c = { P: 0, T: 0, H: 0, Z: 0, A: 0 }; ans.forEach((a, i) => { if (a == null || !Q[i] || Q[i][0] !== 1) return; const t = Q[i][2][a][4]; if (t) c[t]++; }); return c; };
-const AK = 'bz-test-ddo';
+/* Холланд алтыбұрышы (SVG) */
+const hexSvg = R => {
+  const c = 110, r = 80, pt = (i, k) => { const a = -Math.PI / 2 + i * Math.PI / 3; return [c + Math.cos(a) * r * k, c + Math.sin(a) * r * k]; };
+  const ring = k => RK.map((_, i) => pt(i, k).map(v => v.toFixed(1)).join(',')).join(' ');
+  const poly = RK.map((t, i) => pt(i, Math.max(.04, (R[t] - 8) / 32)).map(v => v.toFixed(1)).join(',')).join(' ');
+  return `<svg class="tq-hex" viewBox="0 0 220 220" role="img" aria-label="RIASEC">${[1, .66, .33].map(k => `<polygon points="${ring(k)}" class="g"/>`).join('')}${RK.map((_, i) => { const [x, y] = pt(i, 1); return `<line x1="${c}" y1="${c}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" class="g"/>`; }).join('')}<polygon points="${poly}" class="v"/>${RK.map((t, i) => { const [x, y] = pt(i, 1.2); return `<text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}">${t}</text>`; }).join('')}</svg>`;
+};
 window.BZ_TEST = el => {
-  let i = -1; const ans = LS.g(AK, []).slice(0, Q.length);
-  if (ans.length === Q.length && ans.every(a => a != null)) i = Q.length;
-  else if (ans.some(a => a != null)) i = Math.max(0, ans.findIndex(a => a == null));
+  const st = load(); const save = () => LS.s(AK, st);
+  let cur = null, pos = 0;
+  const allDone = () => MODS.every(m => doneM(st, m));
+  let view = allDone() ? 'res' : 'home';
   const pct = x => Math.round(x * 100);
-  const n1 = Q.filter(q => q[0] === 1).length, n2 = Q.length - n1;
+  const srcNote = () => `<p class="tq-src">${t3('Әдістемелер', 'Методики', 'Methods')}: <a href="${SRC}" target="_blank" rel="noopener noreferrer">${t3('Е.А. Климов, ДДО (кілті мен түсіндірмесі)', 'Е.А. Климов, ДДО (ключ и интерпретация)', 'E.A. Klimov, DDO (key and interpretation)')} ↗</a> · <a href="${SRC_R}" target="_blank" rel="noopener noreferrer">${t3('Холланд RIASEC: Liao, Armstrong, Rounds (2008), қоғамдық игілік', 'Холланд RIASEC: Liao, Armstrong, Rounds (2008), общественное достояние', 'Holland RIASEC: Liao, Armstrong, Rounds (2008), public domain')} ↗</a>. ${t3('Тест — кәсіптік бағдар құралы, психологиялық диагноз емес.', 'Тест — инструмент профориентации, а не психологический диагноз.', 'This is a career-guidance tool, not a psychological diagnosis.')}</p>`;
   const typeGrid = () => `<div class="tq-types">${KEYS.map(k => `<div class="tq-ty t-${k}"><b>${esc(DT[k].n[li()])}</b><small>${esc(DT[k].j[li()])}</small></div>`).join('')}</div>`;
-  const srcNote = () => `<p class="tq-src">${t3('Әдістеме: Е.А. Климовтың дифференциалды-диагностикалық сауалнамасы (ДДО) — мектептегі кәсіптік бағдар беруде қолданылатын классикалық әдістеме. ', 'Методика: дифференциально-диагностический опросник (ДДО) Е.А. Климова — классическая методика школьной профориентации. ', 'Method: E.A. Klimov\'s Differential-Diagnostic Questionnaire (DDO), a classic school career-guidance method. ')}<a href="${SRC}" target="_blank" rel="noopener noreferrer">${t3('Кілті мен түсіндірмесі', 'Ключ и интерпретация', 'Key and interpretation')} ↗</a></p>`;
   const side = () => `<aside class="tq-side"><h4 class="tq-h">${t3('Е.А. Климов бойынша кәсіптердің 5 түрі', '5 типов профессий по Е.А. Климову', 'Klimov\'s 5 career types')}</h4>${typeGrid()}</aside>`;
-  const intro = () => {
-    el.innerHTML = `<div class="tq-w"><div class="tq tq-in"><p class="tq-k">${t3('Кәсіптік бағдар тесті', 'Профориентационный тест', 'Career guidance test')}</p>
-    <h3>${t3('Саған қай кәсіп түрі жақын екенін анықта', 'Узнай, какой тип профессий тебе ближе', 'Find out which type of work suits you')}</h3>
-    <p>${t3('Алдымен 20 жұп іс-әрекеттің әрқайсысынан біреуін таңдайсың. Ресми нұсқаулық: «Тиісті оқудан кейін кез келген жұмысты атқара аласың делік. Бірақ екі мүмкіндіктің біреуін ғана таңдау керек болса, қайсысын таңдар едің?» Ұзақ ойланба — алғашқы ойың дұрыс. Соңынан ұнайтын пәндеріңді сұраймыз: олар бойынша ҰБТ пәндері мен мамандықтарды ұсынамыз.', 'Сначала в каждой из 20 пар занятий выбираешь одно. Официальная инструкция: «Предположим, после обучения ты сможешь выполнять любую работу. Но если бы пришлось выбирать только из двух возможностей, что бы ты предпочёл?» Долго не думай — первое решение обычно верное. Затем спросим о любимых предметах, чтобы подобрать предметы ЕНТ и специальности.', 'First, pick one activity in each of 20 pairs. Official instruction: “Imagine that after training you could do any job. If you had to choose between only two options, which would you prefer?” Don\'t overthink — your first choice is usually right. Then we ask about your favourite subjects to suggest UNT subjects and majors.')}</p>
-    <div class="tq-f"><span><b>${n1 + n2}</b>${t3('сұрақ', 'вопросов', 'questions')}</span><span><b>~5</b>${t3('минут', 'минут', 'minutes')}</span><span><b>5</b>${t3('кәсіп түрі', 'типов профессий', 'career types')}</span></div>
-    <button class="btn tq-go" type="button">${t3('Тестті бастау', 'Начать тест', 'Start the test')} →</button></div>
-    ${side()}</div>${srcNote()}`;
-    el.querySelector('.tq-go').onclick = () => { i = 0; draw(); };
+  const sideR = () => `<aside class="tq-side"><h4 class="tq-h">${t3('Холландтың 6 типі (RIASEC)', '6 типов Холланда (RIASEC)', 'Holland\'s 6 types (RIASEC)')}</h4><div class="tq-types">${RK.map(t => `<div class="tq-ty r-${t}"><b>${t} · ${esc(RT[t].n[li()])}</b><small>${esc(RT[t].j[li()])}</small></div>`).join('')}</div></aside>`;
+  const firstGap = m => { const n = m.c(), a = st[m.k]; for (let i = 0; i < n; i++) if (a[i] == null) return i; return n; };
+  const nextMod = () => MODS.find(m => !doneM(st, m));
+  const go = m => { cur = m.k; pos = Math.min(firstGap(m), m.c() - 1); view = 'q'; draw(); };
+  const home = () => {
+    const nx = nextMod(), total = MODS.reduce((a, m) => a + m.c(), 0), ans = MODS.reduce((a, m) => a + st[m.k].filter(x => x != null).length, 0);
+    el.innerHTML = `<div class="tq-w"><div class="tq tq-in"><p class="tq-k">${t3('Кәсіби бағдар диагностикасы', 'Профориентационная диагностика', 'Career guidance assessment')}</p>
+    <h3>${t3('Саған сай кәсіп пен мамандықты екі ғылыми әдістемемен анықта', 'Определи подходящую профессию двумя научными методиками', 'Find the right career with two research-based methods')}</h3>
+    <p>${t3('Диагностика үш бөлімнен тұрады. Әр бөлім бөлек сақталады — үзіліс жасап, кейін жалғастыра аласың. Барлығы біткен соң Климов пен Холланд профилің, ҰБТ пәндері және саған сай мамандықтар бір есепте шығады.', 'Диагностика состоит из трёх частей. Каждая сохраняется отдельно — можно прерваться и продолжить позже. В конце — единый отчёт: профиль по Климову и Холланду, предметы ЕНТ и подходящие специальности.', 'Three parts, each saved separately so you can pause and resume. At the end you get one report: your Klimov and Holland profiles, UNT subjects and matching majors.')}</p>
+    <div class="tq-mods">${MODS.map((m, k) => { const n = m.c(), a = st[m.k].filter(x => x != null).length, d = doneM(st, m); return `<button type="button" class="tq-mod${d ? ' done' : ''}" data-m="${m.k}"><i>${d ? '✓' : k + 1}</i><span><b>${esc(m.n[li()])}</b><small>${n} ${t3('сұрақ', 'вопр.', 'questions')} · ~${m.min} ${t3('мин', 'мин', 'min')}${a && !d ? ` · ${a}/${n}` : ''}</small></span><u style="width:${a / n * 100}%"></u></button>`; }).join('')}</div>
+    <div class="tq-acts"><button class="btn tq-go" type="button">${nx ? (ans ? t3('Жалғастыру', 'Продолжить', 'Continue') : t3('Диагностиканы бастау', 'Начать диагностику', 'Start the assessment')) : t3('Есепті көру', 'Смотреть отчёт', 'View report')} →</button><small>${ans}/${total} ${t3('жауап', 'ответов', 'answers')} · ~12 ${t3('минут', 'минут', 'minutes')}</small></div></div>${side()}</div>${srcNote()}`;
+    el.querySelector('.tq-go').onclick = () => { const m = nextMod(); if (m) go(m); else { view = 'res'; draw(); } };
+    el.querySelector('.tq-mods').onclick = e => { const b = e.target.closest('.tq-mod'); if (!b) return; const m = MODS.find(x => x.k === b.dataset.m); if (doneM(st, m)) { cur = m.k; pos = 0; view = 'q'; draw(); } else go(m); };
   };
-  const draw = () => {
-    if (i < 0) return intro();
-    if (i >= Q.length) return result();
-    const [part, q, o] = Q[i], pair = part === 1, k = pair ? i + 1 : i - n1 + 1, n = pair ? n1 : n2;
-    el.innerHTML = `<div class="tq-w"><div class="tq"><div class="tq-top"><span>${t3('Бөлім', 'Часть', 'Part')} ${part}/2 · ${esc(PART[part][li()])}</span><b>${k} / ${n}</b></div>
-    <div class="tq-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${Q.length}" aria-valuenow="${i}"><i style="width:${i / Q.length * 100}%"></i></div>
-    <h3>${esc(q[li()])}</h3>
-    <div class="tq-o${pair ? ' pair' : ''}">${o.map((a, j) => `<button type="button" class="${ans[i] === j ? 'on' : ''}" data-j="${j}">${pair ? `<i>${j ? t3('Б', 'Б', 'B') : t3('А', 'А', 'A')}</i>` : ''}<span>${esc(a[li()])}</span></button>`).join('')}</div>
-    <div class="tq-nav">${i ? `<button class="tq-bk" type="button">← ${t3('Артқа', 'Назад', 'Back')}</button>` : '<span></span>'}<small>${pair ? t3('Ұзақ ойланба — алғашқы таңдауың', 'Не думай долго — первый выбор', 'Go with your first choice') : ''}</small></div></div>${side()}</div>${pair ? srcNote() : ''}`;
-    const bk = el.querySelector('.tq-bk'); if (bk) bk.onclick = () => { i--; draw(); };
-    el.querySelector('.tq-o').onclick = ev => { const b = ev.target.closest('button'); if (!b) return; ans[i] = +b.dataset.j; LS.s(AK, ans); b.classList.add('on'); setTimeout(() => { i++; draw(); const t = el.querySelector('.tq'); if (t && t.getBoundingClientRect().top < 60) t.scrollIntoView({ block: 'start' }); }, 140); };
+  const question = () => {
+    const m = MODS.find(x => x.k === cur), n = m.c(), mi = MODS.indexOf(m), a = st[cur];
+    let h = '', opts = '';
+    if (cur === 'ddo') { const [, q, o] = QD[pos]; h = q[li()]; opts = `<div class="tq-o pair">${o.map((x, j) => `<button type="button" class="${a[pos] === j ? 'on' : ''}" data-j="${j}"><i>${j ? t3('Б', 'Б', 'B') : t3('А', 'А', 'A')}</i><span>${esc(x[li()])}</span></button>`).join('')}</div>`; }
+    else if (cur === 'ria') { h = RQ[pos][1][li()]; opts = `<p class="tq-ask">${t3('Бұл іс-әрекетті орындау саған қаншалықты ұнар еді?', 'Насколько тебе понравилось бы этим заниматься?', 'How much would you enjoy doing this?')}</p><div class="tq-lk">${LIK.map((x, j) => `<button type="button" class="${a[pos] === j ? 'on' : ''}" data-j="${j}"><i>${j + 1}</i><span>${esc(x[li()])}</span></button>`).join('')}</div>`; }
+    else { const [, q, o] = QS[pos]; h = q[li()]; opts = `<div class="tq-o">${o.map((x, j) => `<button type="button" class="${a[pos] === j ? 'on' : ''}" data-j="${j}"><span>${esc(x[li()])}</span></button>`).join('')}</div>`; }
+    const hint = cur === 'ddo' ? t3('Тиісті оқудан кейін кез келген жұмысты істей аласың делік. Екеуінің біреуін ғана таңда.', 'Предположим, после обучения ты сможешь выполнять любую работу. Выбери только одно из двух.', 'Imagine you could do any job after training. Pick only one of the two.') : cur === 'ria' ? t3('Білімің мен тәжірибеңді ойлама — тек ұнай ма, соны бағала.', 'Не думай о знаниях и опыте — оцени только интерес.', 'Ignore your skills or experience; rate only how much you would enjoy it.') : '';
+    el.innerHTML = `<div class="tq-w"><div class="tq"><div class="tq-top"><span>${t3('Бөлім', 'Часть', 'Part')} ${mi + 1}/3 · ${esc(m.n[li()])}</span><b>${pos + 1} / ${n}</b></div>
+    <div class="tq-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${pos}"><i style="width:${pos / n * 100}%"></i></div>
+    ${hint ? `<p class="tq-hint">${hint}</p>` : ''}<h3>${esc(h)}</h3>${opts}
+    <div class="tq-nav"><button class="tq-bk" type="button">← ${pos ? t3('Артқа', 'Назад', 'Back') : t3('Бөлімдер', 'Разделы', 'Sections')}</button><small>${t3('Жауаптар автоматты сақталады', 'Ответы сохраняются автоматически', 'Answers are saved automatically')}</small></div></div>${cur === 'ria' ? sideR() : side()}</div>${srcNote()}`;
+    el.querySelector('.tq-bk').onclick = () => { if (pos) { pos--; draw(); } else { view = 'home'; draw(); } };
+    el.querySelector('.tq-o,.tq-lk').onclick = ev => { const b = ev.target.closest('button'); if (!b) return; a[pos] = +b.dataset.j; save(); b.classList.add('on');
+      setTimeout(() => { if (pos < n - 1) pos++; else { const nx = nextMod(); if (nx) { cur = nx.k; pos = firstGap(nx); } else view = 'res'; } draw(); const t = el.querySelector('.tq'); if (t && t.getBoundingClientRect().top < 60) t.scrollIntoView({ block: 'start' }); }, 140); };
   };
   const result = () => {
-    const { fs, ss, res } = score(ans);
-    const D = ddoOf(ans), dTop = KEYS.slice().sort((a, b) => D[b] - D[a]), mx = D[dTop[0]], leads = dTop.filter(k => D[k] === mx);
+    const { D, R, dTop, rTop, ss, res } = score(st);
+    const mx = D[dTop[0]], leads = dTop.filter(k => D[k] === mx), code = rTop.slice(0, 3).join('');
     const sc = parseInt((document.getElementById('score') || {}).value) || LS.g('bz-score', null);
     const sTop = Object.entries(ss).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 4);
     const top = res.slice(0, 12), best = top[0] ? top[0].v : 1;
     const plan = window.BZ_PLAN_GET ? BZ_PLAN_GET() : { majors: [] };
-    const bar = (l, v) => `<div class="drow"><span>${esc(l)}</span><b>${pct(v)}%</b></div><div class="gbar"><i style="left:0;width:${pct(v)}%"></i></div>`;
     const g26 = c => (window.G26 || {})[c];
-    el.innerHTML = `<div class="tq tq-res"><p class="tq-k">${t3('Нәтиже', 'Результат', 'Result')}${sc != null ? ` · ${t3('ҰБТ балың', 'твой балл ЕНТ', 'your UNT score')}: ${sc}` : ''}</p>
-    <h3>${t3('Саған ең жақын кәсіп түрі', 'Тебе ближе всего тип профессий', 'Your leading career type')}: ${leads.map(k => `«${esc(DT[k].n[li()])}»`).join(t3(' және ', ' и ', ' and '))}</h3>
-    ${leads.map(k => `<p class="tq-d">${esc(DT[k].d[li()])} <span>${t3('Мысалы', 'Например', 'For example')}: ${esc(DT[k].j[li()])}.</span></p>`).join('')}
-    <div class="tq-prof">${dTop.map(k => `<div class="tq-pr${leads.includes(k) ? ' on' : ''}"><span>${esc(DT[k].n[li()])}</span><i><u style="width:${D[k] / 8 * 100}%"></u></i><b>${D[k]}<small>/8</small></b></div>`).join('')}</div>
-    <p class="tq-note">${t3('Әдістеме бойынша ең көп ұпай жинаған кәсіп түрін таңдау ұсынылады (әр түрге 8 ұпайға дейін).', 'По методике рекомендуется тип профессий с наибольшим числом баллов (до 8 по каждому типу).', 'The method recommends the career type with the highest score (up to 8 per type).')}</p></div>
-    ${sTop.length ? `<div class="xc tq-subj"><h3>${t3('Саған жақын ҰБТ пәндері', 'Подходящие предметы ЕНТ', 'UNT subjects that suit you')}</h3>${sTop.map(([k, v]) => bar(SUBJ[k][li()], v)).join('')}</div>` : ''}
-    <h3>${t3('Саған сай мамандықтар', 'Подходящие специальности', 'Majors that suit you')}</h3>
+    /* Климов ↔ Холланд сәйкестігі (типтердің мазмұны бойынша) */
+    const MAP = { P: ['R', 'I'], T: ['R'], H: ['S', 'E'], Z: ['C', 'I'], A: ['A'] };
+    const agree = leads.some(k => MAP[k].some(t => rTop.slice(0, 2).includes(t)));
+    const flat = R[rTop[0]] - R[rTop[2]] <= 2;
+    const fTop = top[0] && FN[fieldOf(top[0].m.code)] ? FN[fieldOf(top[0].m.code)][li()] : '—';
+    el.innerHTML = `<div class="tq tq-res" id="tqRep"><div class="tq-rh"><div><p class="tq-k">${t3('Кәсіби бағдар есебі', 'Профориентационный отчёт', 'Career guidance report')}${sc != null ? ` · ${t3('ҰБТ балың', 'твой балл ЕНТ', 'your UNT score')}: ${sc}` : ''}</p>
+     <h3>${t3('Сенің кәсіби профилің', 'Твой профессиональный профиль', 'Your career profile')}</h3></div>
+     <div class="tq-ra"><button type="button" class="tq-b" data-a="print">${t3('PDF / басып шығару', 'PDF / печать', 'PDF / print')}</button><button type="button" class="tq-b" data-a="share">${t3('Бөлісу', 'Поделиться', 'Share')}</button></div></div>
+     <div class="tq-badges"><div><small>${t3('Холланд коды', 'Код Холланда', 'Holland code')}</small><b>${code}</b><span>${rTop.slice(0, 3).map(t => esc(RT[t].n[li()])).join(' · ')}</span></div>
+      <div><small>${t3('Климов бойынша кәсіп түрі', 'Тип профессий по Климову', 'Klimov career type')}</small><b>${leads.map(k => esc(DT[k].n[li()])).join(' / ')}</b><span>${mx}/8 ${t3('ұпай', 'баллов', 'points')}</span></div>
+      <div><small>${t3('Ең жақын сала', 'Ближайшая сфера', 'Closest field')}</small><b>${esc(fTop)}</b><span>${top.length} ${t3('мамандық ұсынылды', 'специальностей подобрано', 'majors matched')}</span></div></div>
+     <p class="tq-agree${agree ? ' ok' : ''}">${agree ? t3('Екі әдістеменің нәтижесі бір-бірін растайды — бұл бағыт саған шынымен жақын.', 'Результаты двух методик согласуются — это направление тебе действительно близко.', 'Both methods agree, which makes this direction a strong fit.') : t3('Екі әдістеме сенің әртүрлі қырыңды көрсетті: мамандық таңдағанда екеуін де ескер.', 'Две методики показали разные стороны твоих интересов — учитывай обе при выборе.', 'The two methods show different sides of your interests; consider both.')}${flat ? ' ' + t3('Холланд бойынша алғашқы үш тип ұпайы жақын — қызығушылығың әлі кең, бірнеше бағытты қарастыр.', 'По Холланду три ведущих типа близки по баллам — интересы пока широкие, рассмотри несколько направлений.', 'Your top three Holland types are close, so your interests are broad: explore several directions.') : ''}</p>
+     <div class="tq-two"><section><h4>${t3('Холланд профилі (RIASEC)', 'Профиль Холланда (RIASEC)', 'Holland profile (RIASEC)')}</h4>${hexSvg(R)}
+      <div class="tq-prof">${rTop.map((t, i) => `<div class="tq-pr${i < 3 ? ' on' : ''}"><span>${t} · ${esc(RT[t].n[li()])}</span><i><u style="width:${(R[t] - 8) / 32 * 100}%"></u></i><b>${R[t]}<small>/40</small></b></div>`).join('')}</div>
+      ${rTop.slice(0, 3).map(t => `<p class="tq-d"><b>${t} · ${esc(RT[t].n[li()])}.</b> ${esc(RT[t].d[li()])} <span>${t3('Мысалы', 'Например', 'E.g.')}: ${esc(RT[t].j[li()])}.</span></p>`).join('')}</section>
+     <section><h4>${t3('Климов профилі (ДДО)', 'Профиль по Климову (ДДО)', 'Klimov profile (DDO)')}</h4>
+      <div class="tq-prof">${dTop.map(k => `<div class="tq-pr${leads.includes(k) ? ' on' : ''}"><span>${esc(DT[k].n[li()])}</span><i><u style="width:${D[k] / 8 * 100}%"></u></i><b>${D[k]}<small>/8</small></b></div>`).join('')}</div>
+      ${leads.map(k => `<p class="tq-d"><b>${esc(DT[k].n[li()])}.</b> ${esc(DT[k].d[li()])} <span>${t3('Мысалы', 'Например', 'E.g.')}: ${esc(DT[k].j[li()])}.</span></p>`).join('')}
+      <p class="tq-note">${t3('Әдістеме бойынша ең көп ұпай жинаған кәсіп түрін таңдау ұсынылады.', 'По методике рекомендуется тип с наибольшим числом баллов.', 'The method recommends the type with the highest score.')}</p>
+      ${sTop.length ? `<h4>${t3('Саған жақын ҰБТ пәндері', 'Подходящие предметы ЕНТ', 'UNT subjects that suit you')}</h4><div class="tq-prof">${sTop.map(([k, v]) => `<div class="tq-pr on"><span>${esc(SUBJ[k][li()])}</span><i><u style="width:${pct(v)}%"></u></i><b>${pct(v)}<small>%</small></b></div>`).join('')}</div>` : ''}</section></div>
+    <h4 class="tq-mh">${t3('Саған сай мамандықтар', 'Подходящие специальности', 'Majors that suit you')}</h4>
     <div class="tres">${top.map(({ m, v, why }) => {
       const t = parseInt(m.grantScore), g = g26(m.code), inP = (plan.majors || []).includes(m.code);
       const ch = sc == null ? '' : sc >= t ? `<span class="chance hi">${t3('Шекке жетесің', 'Порог пройден', 'Above threshold')}</span>` : `<span class="chance low">${t3('Шекке', 'До порога', 'Short by')} ${t - sc} ${t3('балл жетпейді', 'балл.', 'pts')}</span>`;
@@ -189,18 +255,23 @@ window.BZ_TEST = el => {
        ${why.length ? `<div class="twhy">${t3('Неге', 'Почему', 'Why')}: ${esc(why.slice(0, 3).join('; '))}</div>` : ''}</div>
        <div class="tact"><button class="ch" data-open="${m.code}">${t3('Толығырақ', 'Подробнее', 'Details')}</button><button class="ch" data-plan="${m.code}" ${inP ? 'disabled' : ''}>${inP ? t3('✓ Жоспарда', '✓ В плане', '✓ In plan') : t3('＋ Жоспарға', '＋ В план', '＋ To plan')}</button></div></div>`;
     }).join('')}</div>
-    <p class="note">${t3('Тест — бағдар ғана. Сәйкестік сенің жауаптарыңнан есептеледі, ал шектік балл мен грант саны — 2026 жылғы ресми деректер. Шешім қабылдамас бұрын мамандық бетін және ЖОО талаптарын қара.', 'Тест — лишь ориентир. Совпадение считается по твоим ответам, а пороговый балл и число грантов — официальные данные 2026 года. Перед решением изучи страницу специальности и требования вузов.', 'The quiz is only a guide. The match is based on your answers; thresholds and grant numbers are official 2026 data. Check the major page and university requirements before deciding.')}</p>
+    <p class="note">${t3('Сәйкестік екі әдістеме (45% + 45%) мен ұнайтын пәндер (10%) бойынша есептеледі. Шектік балл мен грант саны — 2026 жылғы ресми деректер. Нәтиже — бағдар; шешім қабылдамас бұрын мектеп психологымен немесе кәсіптік кеңесшімен ақылдас.', 'Совпадение считается по двум методикам (45% + 45%) и любимым предметам (10%). Порог и число грантов — официальные данные 2026. Результат — ориентир; перед решением посоветуйся со школьным психологом или профконсультантом.', 'The match uses both methods (45% + 45%) and favourite subjects (10%). Thresholds and grant numbers are official 2026 data. Treat this as guidance and talk to a school psychologist or career counsellor before deciding.')}</p></div>
     ${srcNote()}
-    <p><button class="btn" id="tRe">${t3('Қайта өту', 'Пройти заново', 'Retake')}</button></p>`;
-    el.querySelector('#tRe').onclick = () => { ans.length = 0; LS.s(AK, []); i = -1; draw(); };
-    el.querySelector('.tres').onclick = ev => {
-      const b = ev.target.closest('button'); if (!b) return;
+    <p class="tq-end"><button class="btn" type="button" data-a="home">${t3('Бөлімдерді қайта өту', 'Пройти разделы заново', 'Redo sections')}</button><button class="tq-b" type="button" data-a="reset">${t3('Барлығын тазалау', 'Сбросить всё', 'Reset all')}</button></p>`;
+    el.onclick = ev => {
+      const b = ev.target.closest('button'); if (!b || !el.contains(b)) return;
       if (b.dataset.open) openMajor(b.dataset.open);
       if (b.dataset.plan && window.BZ_PLAN_GET) { const p = BZ_PLAN_GET(); if (!p.majors.includes(b.dataset.plan)) { p.majors.push(b.dataset.plan); BZ_PLAN_SET(p); } b.disabled = true; b.textContent = t3('✓ Жоспарда', '✓ В плане', '✓ In plan'); }
+      const a = b.dataset.a;
+      if (a === 'print') window.print();
+      if (a === 'share') { const txt = `BilimIzde · ${t3('Холланд коды', 'Код Холланда', 'Holland code')}: ${code} · ${t3('Климов', 'Климов', 'Klimov')}: ${leads.map(k => DT[k].n[li()]).join(' / ')}${top[0] ? ' · ' + top.slice(0, 3).map(x => x.m.name).join(', ') : ''}`; if (navigator.share) navigator.share({ title: 'BilimIzde', text: txt, url: location.origin + '/#/test' }).catch(() => {}); else if (navigator.clipboard) navigator.clipboard.writeText(txt).then(() => { b.textContent = t3('Көшірілді ✓', 'Скопировано ✓', 'Copied ✓'); }); }
+      if (a === 'home') { el.onclick = null; view = 'home'; draw(); }
+      if (a === 'reset') { el.onclick = null; MODS.forEach(m => { st[m.k] = []; }); save(); view = 'home'; draw(); }
     };
     try { window.BZ_TRACK && BZ_TRACK('page', 'test-done'); } catch (e) {}
   };
+  const draw = () => { if (view !== 'res') el.onclick = null; if (view === 'res' && allDone()) return result(); if (view === 'q' && cur) return question(); view = 'home'; home(); };
   draw();
 };
-window.BZ_TEST_Q = Q.length;
+window.BZ_TEST_Q = Q.length + RQ.length;
 })();
