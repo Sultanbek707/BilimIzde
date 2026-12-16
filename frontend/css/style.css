@@ -1739,3 +1739,7 @@ details.fold>summary::after{content:""!important;font-size:0!important}
  #tqRep .trow{break-inside:avoid}
 }
 .tq-res~.tres .twhy,.tq-res .twhy{color:#6FCF97}[data-theme=light] .tq-res .twhy{color:#16733F}
+.dgrid.ustat{grid-template-columns:1fr 1fr}.dgrid.ustat .dbox.full{grid-column:1/-1}.dgrid.ustat .dbox b{font-size:15px;line-height:1.35}
+.usrc{font-size:12px;color:var(--mut);margin:8px 2px 0;line-height:1.45}.usrc a{color:inherit;text-decoration:underline}
+@media(max-width:520px){.dgrid.ustat{grid-template-columns:1fr}}
+.fact .fvia{flex-basis:100%;font-size:12px;color:var(--mut);text-decoration:underline;margin-left:30px;line-height:1.35}

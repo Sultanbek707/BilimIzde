@@ -31,7 +31,15 @@
     "B049",
     "B085"
    ],
-   "programs_src": "https://univision.kz/univ/1-x/edu-program"
+   "programs_src": "https://univision.kz/univ/1-x/edu-program",
+   "programs_official": [
+    "B001",
+    "B002",
+    "B003",
+    "B016",
+    "B018",
+    "B046"
+   ]
   },
   "133": {
    "programs": [
@@ -87,7 +95,28 @@
    ],
    "programs_src": "https://univision.kz/univ/43-x/edu-program",
    "military": true,
-   "military_src": "https://egov.kz/cms/ru/articles/military_service/senior_devision"
+   "military_src": "https://egov.kz/cms/ru/articles/military_service/senior_devision",
+   "programs_official": [
+    "B001",
+    "B002",
+    "B003",
+    "B005",
+    "B012",
+    "B014",
+    "B015",
+    "B016",
+    "B017",
+    "B018",
+    "B034",
+    "B037",
+    "B041",
+    "B044",
+    "B045",
+    "B046",
+    "B050",
+    "B057",
+    "B062"
+   ]
   },
   "143": {
    "programs": [
@@ -119,7 +148,32 @@
    ],
    "programs_src": "https://univision.kz/univ/101-x/edu-program",
    "dorm": true,
-   "dorm_src": null
+   "dorm_src": null,
+   "programs_official": [
+    "B001",
+    "B002",
+    "B003",
+    "B005",
+    "B006",
+    "B007",
+    "B009",
+    "B010",
+    "B011",
+    "B012",
+    "B013",
+    "B014",
+    "B015",
+    "B016",
+    "B017",
+    "B018",
+    "B031",
+    "B043",
+    "B044",
+    "B045",
+    "B046",
+    "B050",
+    "B057"
+   ]
   },
   "157": {
    "programs": [
@@ -129,7 +183,12 @@
    ],
    "programs_src": "https://univision.kz/univ/3-x/edu-program",
    "military": true,
-   "military_src": "https://egov.kz/cms/ru/articles/military_service/senior_devision"
+   "military_src": "https://egov.kz/cms/ru/articles/military_service/senior_devision",
+   "programs_official": [
+    "B067",
+    "B095",
+    "B167"
+   ]
   },
   "158": {
    "programs": [
@@ -160,7 +219,34 @@
    ],
    "programs_src": "https://univision.kz/univ/74-x/edu-program",
    "military": true,
-   "military_src": "https://egov.kz/cms/ru/articles/military_service/senior_devision"
+   "military_src": "https://kuam.edu.kz/page/new/military-department/",
+   "programs_official": [
+    "B001",
+    "B002",
+    "B003",
+    "B004",
+    "B005",
+    "B007",
+    "B011",
+    "B015",
+    "B018",
+    "B019",
+    "B031",
+    "B036",
+    "B044",
+    "B045",
+    "B046",
+    "B051",
+    "B057",
+    "B090",
+    "B091",
+    "B092",
+    "B094",
+    "B095",
+    "B140"
+   ],
+   "dorm": true,
+   "dorm_src": "https://kuam.edu.kz/page/new/students-dormitory/"
   },
   "173": {
    "programs": [
@@ -176,7 +262,21 @@
     "B090",
     "B091"
    ],
-   "programs_src": "https://univision.kz/univ/54-x/edu-program"
+   "programs_src": "https://univision.kz/univ/54-x/edu-program",
+   "programs_official": [
+    "B009",
+    "B011",
+    "B044",
+    "B045",
+    "B046",
+    "B047",
+    "B055",
+    "B057",
+    "B090",
+    "B091"
+   ],
+   "military_via": "182",
+   "military_src": "https://www.kaztbu.edu.kz/storage/media/pdf/19.02.2026/_%D0%90%D0%93%D0%98%D0%A2%D0%90%D0%A6%D0%98%D0%AF%20%D0%92%D0%9A-2026%20%D0%9A%D0%B0%D0%B7%D0%A3%D0%A2%D0%91.pdf"
   },
   "174": {
    "programs": [
@@ -194,7 +294,19 @@
    ],
    "programs_src": "https://univision.kz/univ/44-x/edu-program",
    "military": true,
-   "military_src": "https://egov.kz/cms/ru/articles/military_service/senior_devision"
+   "military_src": "https://egov.kz/cms/ru/articles/military_service/senior_devision",
+   "programs_official": [
+    "B036",
+    "B041",
+    "B042",
+    "B044",
+    "B045",
+    "B046",
+    "B047",
+    "B049",
+    "B091",
+    "B140"
+   ]
   },
   "184": {
    "programs": [
@@ -212,7 +324,23 @@
     "B091",
     "B093"
    ],
-   "programs_src": "https://univision.kz/univ/103-x/edu-program"
+   "programs_src": "https://univision.kz/univ/103-x/edu-program",
+   "programs_official": [
+    "B023",
+    "B031",
+    "B036",
+    "B037",
+    "B041",
+    "B044",
+    "B045",
+    "B046",
+    "B047",
+    "B057",
+    "B091",
+    "B093"
+   ],
+   "military_via": "182",
+   "military_src": "https://www.kaztbu.edu.kz/storage/media/pdf/19.02.2026/_%D0%90%D0%93%D0%98%D0%A2%D0%90%D0%A6%D0%98%D0%AF%20%D0%92%D0%9A-2026%20%D0%9A%D0%B0%D0%B7%D0%A3%D0%A2%D0%91.pdf"
   },
   "185": {
    "programs": [
@@ -232,6 +360,7 @@
     "B016",
     "B017",
     "B018",
+    "B031",
     "B034",
     "B036",
     "B041",
@@ -246,7 +375,37 @@
     "B091",
     "B140"
    ],
-   "programs_src": "https://univision.kz/univ/120-x/edu-program"
+   "programs_src": "https://univision.kz/univ/120-x/edu-program",
+   "programs_official": [
+    "B001",
+    "B002",
+    "B003",
+    "B006",
+    "B007",
+    "B009",
+    "B010",
+    "B011",
+    "B012",
+    "B013",
+    "B014",
+    "B015",
+    "B016",
+    "B017",
+    "B018",
+    "B031",
+    "B034",
+    "B036",
+    "B041",
+    "B044",
+    "B046",
+    "B047",
+    "B050",
+    "B051",
+    "B052",
+    "B057",
+    "B091",
+    "B140"
+   ]
   },
   "190": {
    "programs": [
@@ -260,7 +419,16 @@
    ],
    "programs_src": "https://univision.kz/univ/85-x/edu-program",
    "military": true,
-   "military_src": "https://egov.kz/cms/ru/articles/military_service/senior_devision"
+   "military_src": "https://iitu.edu.kz/ru/students/military-department/",
+   "programs_official": [
+    "B042",
+    "B044",
+    "B046",
+    "B057",
+    "B058",
+    "B059",
+    "B157"
+   ]
   },
   "196": {
    "programs": [
@@ -291,7 +459,35 @@
    ],
    "programs_src": "https://univision.kz/univ/113-x/edu-program",
    "military": true,
-   "military_src": "https://egov.kz/cms/ru/articles/military_service/senior_devision"
+   "military_src": "https://egov.kz/cms/ru/articles/military_service/senior_devision",
+   "programs_official": [
+    "B001",
+    "B002",
+    "B003",
+    "B004",
+    "B005",
+    "B006",
+    "B007",
+    "B008",
+    "B009",
+    "B010",
+    "B011",
+    "B012",
+    "B013",
+    "B014",
+    "B015",
+    "B016",
+    "B017",
+    "B018",
+    "B019",
+    "B020",
+    "B031",
+    "B036",
+    "B037",
+    "B050"
+   ],
+   "dorm": true,
+   "dorm_src": "https://zhanibekov.edu.kz/content/students/for-students/available-spots-in-the-dormitory/available-spots-in-the-dormitory/"
   },
   "202": {
    "programs": [
@@ -342,6 +538,7 @@
     "B010",
     "B011",
     "B012",
+    "B013",
     "B015",
     "B016",
     "B017",
@@ -362,7 +559,36 @@
     "B140",
     "B157"
    ],
-   "programs_src": "https://univision.kz/univ/104-x/edu-program"
+   "programs_src": "https://univision.kz/univ/104-x/edu-program",
+   "programs_official": [
+    "B001",
+    "B003",
+    "B009",
+    "B010",
+    "B011",
+    "B012",
+    "B013",
+    "B015",
+    "B016",
+    "B017",
+    "B018",
+    "B019",
+    "B036",
+    "B037",
+    "B041",
+    "B042",
+    "B044",
+    "B045",
+    "B046",
+    "B047",
+    "B049",
+    "B055",
+    "B057",
+    "B140",
+    "B157"
+   ],
+   "dorm": true,
+   "dorm_src": "https://sdu.edu.kz/%D1%81%D1%82%D1%83%D0%B4%D0%B5%D0%BD%D1%82%D1%82%D0%B5%D1%80-%D2%AF%D0%B9%D1%96/"
   },
   "305": {
    "programs": [
@@ -398,7 +624,35 @@
     "B095",
     "B271"
    ],
-   "programs_src": "https://univision.kz/univ/97-x/edu-program"
+   "programs_src": "https://univision.kz/univ/97-x/edu-program",
+   "programs_official": [
+    "B001",
+    "B002",
+    "B003",
+    "B004",
+    "B005",
+    "B006",
+    "B009",
+    "B011",
+    "B013",
+    "B014",
+    "B015",
+    "B016",
+    "B017",
+    "B018",
+    "B020",
+    "B031",
+    "B042",
+    "B043",
+    "B044",
+    "B045",
+    "B046",
+    "B051",
+    "B057",
+    "B062",
+    "B074",
+    "B095"
+   ]
   },
   "414": {
    "programs": [
@@ -436,6 +690,7 @@
     "B016",
     "B017",
     "B018",
+    "B031",
     "B044",
     "B045",
     "B046",
@@ -447,7 +702,24 @@
     "B095",
     "B271"
    ],
-   "programs_src": "https://univision.kz/univ/6-x/edu-program"
+   "programs_src": "https://univision.kz/univ/6-x/edu-program",
+   "programs_official": [
+    "B001",
+    "B002",
+    "B003",
+    "B005",
+    "B016",
+    "B017",
+    "B018",
+    "B031",
+    "B044",
+    "B045",
+    "B046",
+    "B057",
+    "B063",
+    "B071",
+    "B074"
+   ]
   },
   "421": {
    "programs": [
@@ -462,7 +734,23 @@
     "B066",
     "B071"
    ],
-   "programs_src": "https://univision.kz/univ/63-x/edu-program"
+   "programs_src": "https://univision.kz/univ/63-x/edu-program",
+   "programs_official": [
+    "B044",
+    "B045",
+    "B046",
+    "B047",
+    "B057",
+    "B060",
+    "B061",
+    "B063",
+    "B066",
+    "B071"
+   ],
+   "dorm": true,
+   "dorm_src": "https://kbtu.edu.kz/kz/studentterge/zhatakhkhana",
+   "military": true,
+   "military_src": "https://kbtu.edu.kz/kz/studentterge/skeri-kafedra"
   },
   "501": {
    "programs": [
@@ -482,6 +770,7 @@
     "B065",
     "B068",
     "B071",
+    "B073",
     "B074",
     "B075",
     "B076",
@@ -489,6 +778,7 @@
     "B078",
     "B079",
     "B080",
+    "B083",
     "B094",
     "B095",
     "B173",
@@ -497,14 +787,53 @@
    ],
    "programs_src": "https://univision.kz/univ/29-x/edu-program",
    "military": true,
-   "military_src": "https://egov.kz/cms/ru/articles/military_service/senior_devision"
+   "military_src": "https://wkatu.edu.kz/wp-content/uploads/2025/04/askeri-kafedra-okugha-kabyldajdy.docx",
+   "programs_official": [
+    "B004",
+    "B005",
+    "B007",
+    "B044",
+    "B045",
+    "B046",
+    "B051",
+    "B052",
+    "B057",
+    "B060",
+    "B062",
+    "B063",
+    "B064",
+    "B065",
+    "B068",
+    "B071",
+    "B073",
+    "B074",
+    "B075",
+    "B076",
+    "B077",
+    "B078",
+    "B079",
+    "B080",
+    "B083",
+    "B094",
+    "B095",
+    "B173",
+    "B183"
+   ],
+   "dorm": true,
+   "dorm_src": "https://wkatu.edu.kz/wp-content/uploads/2024/08/tablicza_po_obshhezhitii.pdf"
   },
   "503": {
    "programs": [
     "B033",
     "B036"
    ],
-   "programs_src": "https://univision.kz/univ/25-x/edu-program"
+   "programs_src": "https://univision.kz/univ/25-x/edu-program",
+   "programs_official": [
+    "B033",
+    "B036"
+   ],
+   "dorm": true,
+   "dorm_src": "https://www.nmu.edu.kz/a_6/talapker-2/?lang=KK#"
   },
   "522": {
    "programs": [
@@ -518,7 +847,16 @@
    ],
    "programs_src": "https://univision.kz/univ/119-x/edu-program",
    "military": true,
-   "military_src": "https://egov.kz/cms/ru/articles/military_service/senior_devision"
+   "military_src": "https://egov.kz/cms/ru/articles/military_service/senior_devision",
+   "programs_official": [
+    "B042",
+    "B044",
+    "B057",
+    "B058",
+    "B059",
+    "B062",
+    "B063"
+   ]
   },
   "523": {
    "programs": [
@@ -528,7 +866,9 @@
    ],
    "programs_src": "https://univision.kz/univ/121-x/edu-program",
    "dorm": true,
-   "dorm_src": null
+   "dorm_src": "https://iuth.edu.kz/zhata-hana/",
+   "military": true,
+   "military_src": "https://iuth.edu.kz/askeri-kafedra/"
   },
   "526": {
    "programs": [
@@ -559,7 +899,9 @@
     "B057",
     "B091"
    ],
-   "programs_src": "https://univision.kz/univ/115-x/edu-program"
+   "programs_src": "https://univision.kz/univ/115-x/edu-program",
+   "dorm": true,
+   "dorm_src": "https://caiu.edu.kz/obshhezhitie/"
   },
   "979": {
    "programs": [
@@ -582,13 +924,23 @@
    "programs": [
     "B084",
     "B085",
-    "BM086",
     "B087",
+    "BM086",
+    "BM088",
     "BM089"
    ],
    "programs_src": "https://univision.kz/univ/81-x/edu-program",
    "military": true,
-   "military_src": "https://egov.kz/cms/ru/articles/military_service/senior_devision"
+   "military_src": "https://amu.edu.kz/ru/studentam/Military-Chair/",
+   "programs_official": [
+    "B084",
+    "B085",
+    "BM086",
+    "BM088",
+    "BM089"
+   ],
+   "dorm": true,
+   "dorm_src": "https://amu.edu.kz/studentam/studencheskoe-obshchezhitie/"
   },
   "002": {
    "programs": [
@@ -605,6 +957,7 @@
     "B064",
     "B065",
     "B068",
+    "B073",
     "B074",
     "B075",
     "B076",
@@ -612,13 +965,43 @@
     "B078",
     "B079",
     "B080",
+    "B083",
     "B095",
     "B162",
     "B183"
    ],
    "programs_src": "https://univision.kz/univ/41-x/edu-program",
    "military": true,
-   "military_src": "https://egov.kz/cms/ru/articles/military_service/senior_devision"
+   "military_src": "https://egov.kz/cms/ru/articles/military_service/senior_devision",
+   "programs_official": [
+    "B044",
+    "B045",
+    "B046",
+    "B047",
+    "B050",
+    "B051",
+    "B057",
+    "B059",
+    "B062",
+    "B063",
+    "B064",
+    "B065",
+    "B068",
+    "B073",
+    "B074",
+    "B075",
+    "B076",
+    "B077",
+    "B078",
+    "B079",
+    "B080",
+    "B083",
+    "B095",
+    "B162",
+    "B183"
+   ],
+   "dorm": true,
+   "dorm_src": "https://kazatu.edu.kz/kz/page/informacia-po-kontrolu-za-social-nym-sostoaniem-studenceskih-obsezitij"
   },
   "003": {
    "programs": [
@@ -651,6 +1034,7 @@
     "B063",
     "B064",
     "B065",
+    "B066",
     "B071",
     "B074",
     "B075",
@@ -663,7 +1047,46 @@
    ],
    "programs_src": "https://univision.kz/univ/71-x/edu-program",
    "military": true,
-   "military_src": "https://egov.kz/cms/ru/articles/military_service/senior_devision"
+   "military_src": "https://askeri.yu.edu.kz/",
+   "programs_official": [
+    "B001",
+    "B003",
+    "B005",
+    "B009",
+    "B010",
+    "B011",
+    "B012",
+    "B013",
+    "B014",
+    "B015",
+    "B016",
+    "B017",
+    "B018",
+    "B020",
+    "B021",
+    "B037",
+    "B044",
+    "B045",
+    "B046",
+    "B047",
+    "B051",
+    "B057",
+    "B060",
+    "B062",
+    "B063",
+    "B064",
+    "B065",
+    "B066",
+    "B071",
+    "B074",
+    "B075",
+    "B076",
+    "B091",
+    "B093",
+    "B094",
+    "B095",
+    "B140"
+   ]
   },
   "005": {
    "programs": [
@@ -717,7 +1140,52 @@
    ],
    "programs_src": "https://univision.kz/univ/5-x/edu-program",
    "dorm": true,
-   "dorm_src": "https://www.gov.kz/memleket/entities/aktobe/press/news/details/829813?lang=ru"
+   "dorm_src": "https://www.gov.kz/memleket/entities/aktobe/press/news/details/829813?lang=ru",
+   "programs_official": [
+    "B001",
+    "B002",
+    "B003",
+    "B005",
+    "B006",
+    "B007",
+    "B009",
+    "B010",
+    "B011",
+    "B012",
+    "B013",
+    "B014",
+    "B015",
+    "B016",
+    "B017",
+    "B018",
+    "B020",
+    "B028",
+    "B031",
+    "B034",
+    "B036",
+    "B037",
+    "B041",
+    "B044",
+    "B045",
+    "B046",
+    "B050",
+    "B051",
+    "B052",
+    "B053",
+    "B054",
+    "B055",
+    "B057",
+    "B062",
+    "B063",
+    "B065",
+    "B068",
+    "B070",
+    "B071",
+    "B074",
+    "B091",
+    "B092",
+    "B171"
+   ]
   },
   "004": {
    "programs": [
@@ -730,7 +1198,16 @@
    ],
    "programs_src": "https://univision.kz/univ/30-x/edu-program",
    "military": true,
-   "military_src": "https://egov.kz/cms/ru/articles/military_service/senior_devision"
+   "military_src": "https://ospanov.university/faculty/military/military_1.html",
+   "programs_official": [
+    "B084",
+    "B085",
+    "BM086",
+    "BM088",
+    "BM089"
+   ],
+   "dorm": true,
+   "dorm_src": "https://ospanov.university/students/dormitory/index_kz.html"
   },
   "006": {
    "programs": [
@@ -743,7 +1220,9 @@
     "B100",
     "B101"
    ],
-   "programs_src": "https://univision.kz/univ/39-x/edu-program"
+   "programs_src": "https://univision.kz/univ/39-x/edu-program",
+   "dorm": true,
+   "dorm_src": "https://conservatoire.edu.kz/dormitory.html"
   },
   "007": {
    "programs": [
@@ -803,7 +1282,60 @@
    ],
    "programs_src": "https://univision.kz/univ/55-x/edu-program",
    "military": true,
-   "military_src": "https://egov.kz/cms/ru/articles/military_service/senior_devision"
+   "military_src": "https://egov.kz/cms/ru/articles/military_service/senior_devision",
+   "programs_official": [
+    "B001",
+    "B002",
+    "B003",
+    "B004",
+    "B005",
+    "B006",
+    "B007",
+    "B008",
+    "B009",
+    "B010",
+    "B011",
+    "B012",
+    "B013",
+    "B014",
+    "B015",
+    "B016",
+    "B017",
+    "B018",
+    "B019",
+    "B020",
+    "B028",
+    "B029",
+    "B030",
+    "B031",
+    "B032",
+    "B033",
+    "B034",
+    "B036",
+    "B037",
+    "B038",
+    "B039",
+    "B040",
+    "B041",
+    "B044",
+    "B045",
+    "B046",
+    "B047",
+    "B049",
+    "B050",
+    "B051",
+    "B052",
+    "B053",
+    "B054",
+    "B055",
+    "B057",
+    "B091",
+    "B092",
+    "B140",
+    "B145"
+   ],
+   "dorm": true,
+   "dorm_src": "https://abai.university/incoming/obshhezitiia"
   },
   "008": {
    "programs": [
@@ -824,7 +1356,25 @@
     "B017",
     "B018"
    ],
-   "programs_src": "https://univision.kz/univ/11-x/edu-program"
+   "programs_src": "https://univision.kz/univ/11-x/edu-program",
+   "programs_official": [
+    "B001",
+    "B002",
+    "B003",
+    "B005",
+    "B006",
+    "B007",
+    "B009",
+    "B010",
+    "B011",
+    "B012",
+    "B013",
+    "B014",
+    "B015",
+    "B016",
+    "B017",
+    "B018"
+   ]
   },
   "009": {
    "programs": [
@@ -844,7 +1394,24 @@
     "B126",
     "B271"
    ],
-   "programs_src": "https://univision.kz/univ/14-x/edu-program"
+   "programs_src": "https://univision.kz/univ/14-x/edu-program",
+   "programs_official": [
+    "B057",
+    "B058",
+    "B060",
+    "B061",
+    "B062",
+    "B063",
+    "B064",
+    "B065",
+    "B071",
+    "B074",
+    "B094",
+    "B095",
+    "B126"
+   ],
+   "dorm": true,
+   "dorm_src": "https://aogu.edu.kz/news/07122026/"
   },
   "012": {
    "programs": [
@@ -877,9 +1444,35 @@
    ],
    "programs_src": "https://univision.kz/univ/15-x/edu-program",
    "dorm": true,
-   "dorm_src": "https://ektu.kz/enrollee/admission/serpin/social/dormitories.aspx",
+   "dorm_src": "https://ektu.kz/divisions/public/dormitories.aspx",
    "military": true,
-   "military_src": "https://egov.kz/cms/ru/articles/military_service/senior_devision"
+   "military_src": "https://ektu.kz/departments/military_subdep.aspx",
+   "programs_official": [
+    "B044",
+    "B045",
+    "B046",
+    "B047",
+    "B053",
+    "B054",
+    "B057",
+    "B059",
+    "B062",
+    "B063",
+    "B064",
+    "B065",
+    "B071",
+    "B073",
+    "B074",
+    "B075",
+    "B076",
+    "B079",
+    "B082",
+    "B094",
+    "B095",
+    "B126",
+    "B162",
+    "B171"
+   ]
   },
   "010": {
    "programs": [
@@ -927,7 +1520,51 @@
    ],
    "programs_src": "https://univision.kz/univ/12-x/edu-program",
    "military": true,
-   "military_src": "https://egov.kz/cms/ru/articles/military_service/senior_devision"
+   "military_src": "https://atyrau.edu.kz/kz/Information/Info/0?name=Military%20Department",
+   "programs_official": [
+    "B001",
+    "B002",
+    "B003",
+    "B004",
+    "B005",
+    "B006",
+    "B007",
+    "B009",
+    "B010",
+    "B011",
+    "B012",
+    "B013",
+    "B014",
+    "B015",
+    "B016",
+    "B017",
+    "B018",
+    "B020",
+    "B021",
+    "B031",
+    "B033",
+    "B034",
+    "B036",
+    "B037",
+    "B041",
+    "B042",
+    "B044",
+    "B045",
+    "B046",
+    "B047",
+    "B050",
+    "B051",
+    "B052",
+    "B053",
+    "B054",
+    "B055",
+    "B057",
+    "B076",
+    "B080",
+    "B091"
+   ],
+   "dorm": true,
+   "dorm_src": "https://atyrau.edu.kz/kz/Information/Info/412?name=University"
   },
   "013": {
    "programs": [
@@ -991,7 +1628,65 @@
    ],
    "programs_src": "https://univision.kz/univ/23-x/edu-program",
    "military": true,
-   "military_src": "https://egov.kz/cms/ru/articles/military_service/senior_devision"
+   "military_src": "https://egov.kz/cms/ru/articles/military_service/senior_devision",
+   "programs_official": [
+    "B001",
+    "B002",
+    "B005",
+    "B009",
+    "B010",
+    "B011",
+    "B014",
+    "B016",
+    "B017",
+    "B018",
+    "B019",
+    "B029",
+    "B031",
+    "B032",
+    "B033",
+    "B034",
+    "B035",
+    "B036",
+    "B037",
+    "B038",
+    "B039",
+    "B040",
+    "B041",
+    "B042",
+    "B044",
+    "B045",
+    "B046",
+    "B050",
+    "B051",
+    "B052",
+    "B053",
+    "B054",
+    "B055",
+    "B056",
+    "B057",
+    "B058",
+    "B059",
+    "B062",
+    "B063",
+    "B065",
+    "B067",
+    "B073",
+    "B074",
+    "B076",
+    "B090",
+    "B091",
+    "B093",
+    "B095",
+    "B134",
+    "B135",
+    "B140",
+    "B142",
+    "B145",
+    "B157",
+    "B158",
+    "B162"
+   ]
   },
   "014": {
    "programs": [
@@ -1012,7 +1707,27 @@
     "B074",
     "B094"
    ],
-   "programs_src": "https://univision.kz/univ/27-x/edu-program"
+   "programs_src": "https://univision.kz/univ/27-x/edu-program",
+   "programs_official": [
+    "B003",
+    "B005",
+    "B007",
+    "B009",
+    "B013",
+    "B016",
+    "B017",
+    "B018",
+    "B046",
+    "B062",
+    "B063",
+    "B064",
+    "B065",
+    "B071",
+    "B074",
+    "B094"
+   ],
+   "dorm": true,
+   "dorm_src": "https://zhezu.edu.kz/kk/life/dormitories"
   },
   "011": {
    "programs": [
@@ -1061,7 +1776,47 @@
    ],
    "programs_src": "https://univision.kz/univ/16-x/edu-program",
    "military": true,
-   "military_src": "https://egov.kz/cms/ru/articles/military_service/senior_devision"
+   "military_src": "https://vku.edu.kz/military-department-kz/",
+   "programs_official": [
+    "B001",
+    "B002",
+    "B003",
+    "B005",
+    "B006",
+    "B007",
+    "B009",
+    "B010",
+    "B011",
+    "B012",
+    "B013",
+    "B014",
+    "B015",
+    "B016",
+    "B017",
+    "B018",
+    "B020",
+    "B033",
+    "B036",
+    "B037",
+    "B040",
+    "B041",
+    "B042",
+    "B044",
+    "B046",
+    "B050",
+    "B051",
+    "B052",
+    "B053",
+    "B054",
+    "B055",
+    "B057",
+    "B068",
+    "B079",
+    "B091",
+    "B094"
+   ],
+   "dorm": true,
+   "dorm_src": "https://vku.edu.kz/stud-life/dormitories/"
   },
   "015": {
    "programs": [
@@ -1099,7 +1854,38 @@
    ],
    "programs_src": "https://univision.kz/univ/28-x/edu-program",
    "military": true,
-   "military_src": "https://egov.kz/cms/ru/articles/military_service/senior_devision"
+   "military_src": "https://egov.kz/cms/ru/articles/military_service/senior_devision",
+   "programs_official": [
+    "B001",
+    "B002",
+    "B003",
+    "B005",
+    "B006",
+    "B007",
+    "B009",
+    "B010",
+    "B011",
+    "B012",
+    "B013",
+    "B014",
+    "B015",
+    "B016",
+    "B017",
+    "B018",
+    "B020",
+    "B031",
+    "B036",
+    "B037",
+    "B042",
+    "B044",
+    "B046",
+    "B051",
+    "B057",
+    "B076",
+    "B077",
+    "B091",
+    "B094"
+   ]
   },
   "016": {
    "programs": [
@@ -1147,7 +1933,50 @@
     "B109",
     "B140"
    ],
-   "programs_src": "https://univision.kz/univ/31-x/edu-program"
+   "programs_src": "https://univision.kz/univ/31-x/edu-program",
+   "programs_official": [
+    "B001",
+    "B002",
+    "B003",
+    "B004",
+    "B005",
+    "B006",
+    "B007",
+    "B009",
+    "B010",
+    "B011",
+    "B012",
+    "B013",
+    "B014",
+    "B015",
+    "B016",
+    "B017",
+    "B018",
+    "B019",
+    "B021",
+    "B027",
+    "B028",
+    "B031",
+    "B034",
+    "B037",
+    "B038",
+    "B040",
+    "B041",
+    "B043",
+    "B044",
+    "B045",
+    "B046",
+    "B047",
+    "B051",
+    "B052",
+    "B053",
+    "B057",
+    "B091",
+    "B092",
+    "B140"
+   ],
+   "dorm": true,
+   "dorm_src": "https://wku.edu.kz/kk/m-live/jataqhana"
   },
   "017": {
    "programs": [
@@ -1196,7 +2025,9 @@
     "B108",
     "B109"
    ],
-   "programs_src": "https://univision.kz/univ/49-x/edu-program"
+   "programs_src": "https://univision.kz/univ/49-x/edu-program",
+   "dorm": true,
+   "dorm_src": "https://kaznui.edu.kz/std/dormitory"
   },
   "019": {
    "programs": [
@@ -1210,17 +2041,46 @@
     "B063",
     "B064",
     "B065",
+    "B067",
     "B073",
     "B074",
     "B075",
     "B094",
     "B095",
     "B126",
+    "B161",
+    "B162",
     "B165",
     "B166",
     "B265"
    ],
-   "programs_src": "https://univision.kz/univ/36-x/edu-program"
+   "programs_src": "https://univision.kz/univ/36-x/edu-program",
+   "programs_official": [
+    "B044",
+    "B046",
+    "B047",
+    "B057",
+    "B058",
+    "B059",
+    "B062",
+    "B063",
+    "B064",
+    "B065",
+    "B067",
+    "B073",
+    "B074",
+    "B075",
+    "B094",
+    "B095",
+    "B126",
+    "B161",
+    "B162",
+    "B165",
+    "B166",
+    "B265"
+   ],
+   "military": true,
+   "military_src": "https://alt.edu.kz/mektepter/aeskeri-kafedra/"
   },
   "020": {
    "programs": [
@@ -1229,7 +2089,15 @@
     "B093",
     "B098"
    ],
-   "programs_src": "https://univision.kz/univ/35-x/edu-program"
+   "programs_src": "https://univision.kz/univ/35-x/edu-program",
+   "programs_official": [
+    "B005",
+    "B091",
+    "B093",
+    "B098"
+   ],
+   "dorm": true,
+   "dorm_src": "https://kazast.edu.kz/ru/%d0%be%d0%b1%d1%89%d0%b5%d0%b6%d0%b8%d1%82%d0%b8%d0%b5-%d0%ba%d0%b0%d0%b7-%d0%b0%d1%81%d1%82/"
   },
   "021": {
    "programs": [
@@ -1253,7 +2121,26 @@
    ],
    "programs_src": "https://univision.kz/univ/107-x/edu-program",
    "military": true,
-   "military_src": "https://egov.kz/cms/ru/articles/military_service/senior_devision"
+   "military_src": "https://egov.kz/cms/ru/articles/military_service/senior_devision",
+   "programs_official": [
+    "B038",
+    "B040",
+    "B041",
+    "B044",
+    "B045",
+    "B046",
+    "B047",
+    "B048",
+    "B049",
+    "B051",
+    "B055",
+    "B057",
+    "B058",
+    "B090",
+    "B091",
+    "B093",
+    "B140"
+   ]
   },
   "022": {
    "programs": [
@@ -1268,6 +2155,7 @@
     "B057",
     "B059",
     "B069",
+    "B073",
     "B074",
     "B075",
     "B091",
@@ -1275,7 +2163,27 @@
     "B140",
     "B174"
    ],
-   "programs_src": "https://univision.kz/univ/82-x/edu-program"
+   "programs_src": "https://univision.kz/univ/82-x/edu-program",
+   "programs_official": [
+    "B031",
+    "B036",
+    "B042",
+    "B044",
+    "B045",
+    "B046",
+    "B047",
+    "B057",
+    "B059",
+    "B069",
+    "B073",
+    "B074",
+    "B075",
+    "B091",
+    "B126",
+    "B140"
+   ],
+   "military": true,
+   "military_src": "https://kazgasa.edu.kz/aeskeri-kafedra/"
   },
   "023": {
    "programs": [
@@ -1295,7 +2203,19 @@
    "dorm": true,
    "dorm_src": "https://www.ablaikhan.kz/ru/for-applicants/for-applicants/settling-in-dorms.html",
    "military": true,
-   "military_src": "https://egov.kz/cms/ru/articles/military_service/senior_devision"
+   "military_src": "https://egov.kz/cms/ru/articles/military_service/senior_devision",
+   "programs_official": [
+    "B018",
+    "B036",
+    "B042",
+    "B044",
+    "B046",
+    "B049",
+    "B091",
+    "B093",
+    "B135",
+    "B140"
+   ]
   },
   "025": {
    "programs": [
@@ -1333,7 +2253,44 @@
     "B091",
     "B092"
    ],
-   "programs_src": "https://univision.kz/univ/42-x/edu-program"
+   "programs_src": "https://univision.kz/univ/42-x/edu-program",
+   "programs_official": [
+    "B001",
+    "B002",
+    "B003",
+    "B005",
+    "B006",
+    "B007",
+    "B008",
+    "B009",
+    "B010",
+    "B011",
+    "B012",
+    "B013",
+    "B014",
+    "B015",
+    "B016",
+    "B017",
+    "B018",
+    "B019",
+    "B020",
+    "B028",
+    "B034",
+    "B036",
+    "B037",
+    "B038",
+    "B041",
+    "B043",
+    "B050",
+    "B053",
+    "B054",
+    "B057",
+    "B090",
+    "B091",
+    "B092"
+   ],
+   "dorm": true,
+   "dorm_src": "https://dorm.qyzpu.edu.kz/"
   },
   "024": {
    "programs": [
@@ -1357,6 +2314,7 @@
     "B079",
     "B080",
     "B082",
+    "B083",
     "B094",
     "B095",
     "B162",
@@ -1365,9 +2323,35 @@
    ],
    "programs_src": "https://univision.kz/univ/46-x/edu-program",
    "dorm": true,
-   "dorm_src": "https://kazpravda.kz/n/ot-perestroyki-k-novostroyke/",
+   "dorm_src": "https://kaznaru.edu.kz/kz/applicants/house-students",
    "military": true,
-   "military_src": "https://egov.kz/cms/ru/articles/military_service/senior_devision"
+   "military_src": "https://kaznaru.edu.kz/kz/applicants/military-department",
+   "programs_official": [
+    "B044",
+    "B045",
+    "B046",
+    "B047",
+    "B050",
+    "B051",
+    "B057",
+    "B062",
+    "B063",
+    "B064",
+    "B065",
+    "B068",
+    "B075",
+    "B076",
+    "B077",
+    "B078",
+    "B079",
+    "B080",
+    "B082",
+    "B083",
+    "B094",
+    "B095",
+    "B162",
+    "B183"
+   ]
   },
   "027": {
    "programs": [
@@ -1380,6 +2364,7 @@
     "B018",
     "B019",
     "B029",
+    "B031",
     "B032",
     "B033",
     "B034",
@@ -1420,9 +2405,7 @@
     "B080",
     "B084",
     "B085",
-    "BM086",
     "B087",
-    "BM089",
     "B090",
     "B091",
     "B093",
@@ -1433,12 +2416,72 @@
     "B135",
     "B140",
     "B141",
+    "B142",
+    "B157",
     "B158",
-    "B234"
+    "B234",
+    "BM086",
+    "BM089"
    ],
    "programs_src": "https://univision.kz/univ/50-x/edu-program",
    "military": true,
-   "military_src": "https://egov.kz/cms/ru/articles/military_service/senior_devision"
+   "military_src": "https://farabi.university/students/military-chair?lang=ru",
+   "programs_official": [
+    "B029",
+    "B031",
+    "B032",
+    "B033",
+    "B034",
+    "B035",
+    "B036",
+    "B037",
+    "B038",
+    "B039",
+    "B040",
+    "B041",
+    "B042",
+    "B043",
+    "B044",
+    "B045",
+    "B046",
+    "B047",
+    "B049",
+    "B050",
+    "B051",
+    "B052",
+    "B053",
+    "B054",
+    "B055",
+    "B056",
+    "B057",
+    "B058",
+    "B059",
+    "B060",
+    "B061",
+    "B062",
+    "B063",
+    "B067",
+    "B068",
+    "B072",
+    "B074",
+    "B075",
+    "B076",
+    "B080",
+    "B085",
+    "B090",
+    "B091",
+    "B093",
+    "B094",
+    "B095",
+    "B134",
+    "B135",
+    "B140",
+    "B142",
+    "B157",
+    "B158",
+    "B234",
+    "BM086"
+   ]
   },
   "026": {
    "programs": [
@@ -1453,7 +2496,17 @@
    ],
    "programs_src": "https://univision.kz/univ/48-x/edu-program",
    "military": true,
-   "military_src": "https://egov.kz/cms/ru/articles/military_service/senior_devision"
+   "military_src": "https://egov.kz/cms/ru/articles/military_service/senior_devision",
+   "programs_official": [
+    "B072",
+    "B084",
+    "B085",
+    "BM086",
+    "BM088",
+    "BM089"
+   ],
+   "dorm": true,
+   "dorm_src": "https://kaznmu.edu.kz/%d0%b1%d1%96%d0%b7%d0%b4%d1%96%d2%a3-%d0%b6%d0%b0%d1%82%d0%b0%d2%9b%d1%85%d0%b0%d0%bd%d0%b0%d0%bb%d0%b0%d1%80/"
   },
   "029": {
    "programs": [
@@ -1490,7 +2543,40 @@
    ],
    "programs_src": "https://univision.kz/univ/47-x/edu-program",
    "military": true,
-   "military_src": "https://egov.kz/cms/ru/articles/military_service/senior_devision"
+   "military_src": "https://egov.kz/cms/ru/articles/military_service/senior_devision",
+   "programs_official": [
+    "B031",
+    "B044",
+    "B046",
+    "B050",
+    "B051",
+    "B052",
+    "B057",
+    "B058",
+    "B059",
+    "B060",
+    "B061",
+    "B062",
+    "B063",
+    "B064",
+    "B065",
+    "B067",
+    "B069",
+    "B071",
+    "B072",
+    "B073",
+    "B074",
+    "B075",
+    "B076",
+    "B082",
+    "B094",
+    "B095",
+    "B165",
+    "B166",
+    "B171"
+   ],
+   "dorm": true,
+   "dorm_src": "https://dormitory.satbayev.university/"
   },
   "030": {
    "programs": [
@@ -1505,7 +2591,16 @@
    ],
    "programs_src": "https://univision.kz/univ/67-x/edu-program",
    "military": true,
-   "military_src": "https://egov.kz/cms/ru/articles/military_service/senior_devision"
+   "military_src": "https://egov.kz/cms/ru/articles/military_service/senior_devision",
+   "programs_official": [
+    "B050",
+    "B072",
+    "B084",
+    "B085",
+    "BM086",
+    "BM088",
+    "BM089"
+   ]
   },
   "031": {
    "programs": [
@@ -1571,7 +2666,68 @@
    ],
    "programs_src": "https://univision.kz/univ/69-x/edu-program",
    "military": true,
-   "military_src": "https://egov.kz/cms/ru/articles/military_service/senior_devision"
+   "military_src": "https://karnu-buketov.edu.kz/site/faculty?name=%D0%92%D0%BE%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F+%D0%BA%D0%B0%D1%84%D0%B5%D0%B4%D1%80%D0%B0",
+   "programs_official": [
+    "B001",
+    "B002",
+    "B003",
+    "B004",
+    "B005",
+    "B007",
+    "B008",
+    "B009",
+    "B010",
+    "B011",
+    "B012",
+    "B013",
+    "B014",
+    "B015",
+    "B016",
+    "B017",
+    "B018",
+    "B019",
+    "B020",
+    "B030",
+    "B031",
+    "B032",
+    "B033",
+    "B034",
+    "B036",
+    "B037",
+    "B038",
+    "B040",
+    "B041",
+    "B042",
+    "B044",
+    "B045",
+    "B046",
+    "B047",
+    "B049",
+    "B050",
+    "B051",
+    "B052",
+    "B053",
+    "B054",
+    "B055",
+    "B056",
+    "B057",
+    "B059",
+    "B060",
+    "B063",
+    "B064",
+    "B065",
+    "B072",
+    "B090",
+    "B091",
+    "B092",
+    "B093",
+    "B094",
+    "B095",
+    "B134",
+    "B140"
+   ],
+   "dorm": true,
+   "dorm_src": "https://karnu-buketov.edu.kz/site/article?type=information-about-the-student-house&ref_article_id=4"
   },
   "032": {
    "programs": [
@@ -1590,6 +2746,7 @@
     "B064",
     "B065",
     "B071",
+    "B073",
     "B074",
     "B075",
     "B076",
@@ -1603,7 +2760,35 @@
    ],
    "programs_src": "https://univision.kz/univ/68-x/edu-program",
    "military": true,
-   "military_src": "https://egov.kz/cms/ru/articles/military_service/senior_devision"
+   "military_src": "https://www.kstu.kz/skeri-kafedra-2/",
+   "programs_official": [
+    "B044",
+    "B045",
+    "B046",
+    "B047",
+    "B050",
+    "B057",
+    "B058",
+    "B059",
+    "B060",
+    "B061",
+    "B062",
+    "B063",
+    "B064",
+    "B065",
+    "B071",
+    "B073",
+    "B074",
+    "B075",
+    "B076",
+    "B094",
+    "B095",
+    "B126",
+    "B162",
+    "B171"
+   ],
+   "dorm": true,
+   "dorm_src": "https://www.kstu.kz/456zhata-hana/"
   },
   "033": {
    "programs": [
@@ -1627,7 +2812,30 @@
     "B171",
     "B172"
    ],
-   "programs_src": "https://univision.kz/univ/66-x/edu-program"
+   "programs_src": "https://univision.kz/univ/66-x/edu-program",
+   "programs_official": [
+    "B044",
+    "B045",
+    "B057",
+    "B060",
+    "B061",
+    "B062",
+    "B063",
+    "B064",
+    "B065",
+    "B068",
+    "B069",
+    "B071",
+    "B072",
+    "B074",
+    "B076",
+    "B094",
+    "B162",
+    "B171",
+    "B172"
+   ],
+   "dorm": true,
+   "dorm_src": "https://dormitory.tttu.edu.kz/"
   },
   "035": {
    "programs": [
@@ -1679,9 +2887,53 @@
    ],
    "programs_src": "https://univision.kz/univ/73-x/edu-program",
    "dorm": true,
-   "dorm_src": "https://shokan.edu.kz/en/student-life/obshezhitiya/",
+   "dorm_src": "https://shokan.edu.kz/kk/student-life/obshezhitiya/",
    "military": true,
-   "military_src": "https://egov.kz/cms/ru/articles/military_service/senior_devision"
+   "military_src": "https://egov.kz/cms/ru/articles/military_service/senior_devision",
+   "programs_official": [
+    "B001",
+    "B002",
+    "B003",
+    "B005",
+    "B007",
+    "B009",
+    "B010",
+    "B011",
+    "B012",
+    "B013",
+    "B014",
+    "B015",
+    "B016",
+    "B017",
+    "B018",
+    "B019",
+    "B031",
+    "B033",
+    "B034",
+    "B036",
+    "B037",
+    "B041",
+    "B042",
+    "B044",
+    "B045",
+    "B046",
+    "B050",
+    "B051",
+    "B054",
+    "B057",
+    "B064",
+    "B065",
+    "B068",
+    "B071",
+    "B074",
+    "B077",
+    "B078",
+    "B079",
+    "B091",
+    "B094",
+    "B183",
+    "BM086"
+   ]
   },
   "036": {
    "programs": [
@@ -1727,6 +2979,7 @@
     "B076",
     "B077",
     "B078",
+    "B083",
     "B091",
     "B092",
     "B093",
@@ -1734,7 +2987,57 @@
    ],
    "programs_src": "https://univision.kz/univ/76-x/edu-program",
    "military": true,
-   "military_src": "https://egov.kz/cms/ru/articles/military_service/senior_devision"
+   "military_src": "https://ksu.edu.kz/kz/block/voennaya-kafedra/",
+   "programs_official": [
+    "B001",
+    "B002",
+    "B003",
+    "B004",
+    "B005",
+    "B006",
+    "B007",
+    "B009",
+    "B010",
+    "B011",
+    "B012",
+    "B013",
+    "B014",
+    "B015",
+    "B016",
+    "B017",
+    "B018",
+    "B020",
+    "B034",
+    "B036",
+    "B037",
+    "B041",
+    "B042",
+    "B043",
+    "B044",
+    "B045",
+    "B046",
+    "B047",
+    "B050",
+    "B051",
+    "B053",
+    "B054",
+    "B055",
+    "B057",
+    "B062",
+    "B064",
+    "B065",
+    "B068",
+    "B076",
+    "B077",
+    "B078",
+    "B083",
+    "B091",
+    "B092",
+    "B093",
+    "B183"
+   ],
+   "dorm": true,
+   "dorm_src": "https://ksu.edu.kz/kz/studencheskaya-zhizn/obwezhitie/"
   },
   "034": {
    "programs": [
@@ -1787,7 +3090,52 @@
    ],
    "programs_src": "https://univision.kz/univ/79-x/edu-program",
    "military": true,
-   "military_src": "https://egov.kz/cms/ru/articles/military_service/senior_devision"
+   "military_src": "https://korkyt.edu.kz/page/104",
+   "programs_official": [
+    "B001",
+    "B002",
+    "B003",
+    "B004",
+    "B005",
+    "B006",
+    "B007",
+    "B009",
+    "B010",
+    "B011",
+    "B012",
+    "B013",
+    "B014",
+    "B015",
+    "B016",
+    "B017",
+    "B018",
+    "B021",
+    "B028",
+    "B031",
+    "B036",
+    "B037",
+    "B042",
+    "B044",
+    "B045",
+    "B046",
+    "B051",
+    "B057",
+    "B058",
+    "B062",
+    "B063",
+    "B064",
+    "B065",
+    "B068",
+    "B071",
+    "B074",
+    "B075",
+    "B077",
+    "B082",
+    "B090",
+    "B094",
+    "B134",
+    "B183"
+   ]
   },
   "037": {
    "programs": [
@@ -1840,12 +3188,58 @@
    ],
    "programs_src": "https://univision.kz/univ/84-x/edu-program",
    "dorm": true,
-   "dorm_src": "https://ayu.edu.kz/birimler/ru/0-ahmet-yesevi-universitesi/yurtlar"
+   "dorm_src": "https://students.ayu.edu.kz/kk/ogrenci-yurtlari",
+   "programs_official": [
+    "B001",
+    "B002",
+    "B003",
+    "B004",
+    "B005",
+    "B006",
+    "B007",
+    "B009",
+    "B010",
+    "B011",
+    "B012",
+    "B013",
+    "B014",
+    "B015",
+    "B016",
+    "B017",
+    "B018",
+    "B021",
+    "B027",
+    "B028",
+    "B031",
+    "B032",
+    "B033",
+    "B034",
+    "B035",
+    "B036",
+    "B037",
+    "B041",
+    "B042",
+    "B044",
+    "B045",
+    "B046",
+    "B050",
+    "B051",
+    "B054",
+    "B055",
+    "B057",
+    "B062",
+    "B063",
+    "B064",
+    "B091",
+    "B140",
+    "BM086"
+   ]
   },
   "038": {
    "programs": [
     "B021",
     "B027",
+    "B031",
     "B034",
     "B036",
     "B037",
@@ -1881,6 +3275,7 @@
     "B077",
     "B078",
     "B079",
+    "B083",
     "B090",
     "B091",
     "B093",
@@ -1895,7 +3290,56 @@
    ],
    "programs_src": "https://univision.kz/univ/88-x/edu-program",
    "military": true,
-   "military_src": "https://egov.kz/cms/ru/articles/military_service/senior_devision"
+   "military_src": "https://tou.edu.kz/component/departments/?department_id=156",
+   "programs_official": [
+    "B021",
+    "B027",
+    "B031",
+    "B034",
+    "B036",
+    "B037",
+    "B039",
+    "B040",
+    "B041",
+    "B042",
+    "B044",
+    "B045",
+    "B046",
+    "B047",
+    "B050",
+    "B051",
+    "B052",
+    "B053",
+    "B054",
+    "B055",
+    "B056",
+    "B057",
+    "B059",
+    "B060",
+    "B062",
+    "B063",
+    "B064",
+    "B065",
+    "B068",
+    "B071",
+    "B073",
+    "B074",
+    "B076",
+    "B077",
+    "B078",
+    "B079",
+    "B083",
+    "B090",
+    "B091",
+    "B093",
+    "B094",
+    "B095",
+    "B126",
+    "B162",
+    "B171"
+   ],
+   "dorm": true,
+   "dorm_src": "https://tou.edu.kz/?option=com_content&view=article&id=4726"
   },
   "039": {
    "programs": [
@@ -1914,7 +3358,25 @@
     "B162",
     "B171"
    ],
-   "programs_src": "https://univision.kz/univ/90-x/edu-program"
+   "programs_src": "https://univision.kz/univ/90-x/edu-program",
+   "programs_official": [
+    "B031",
+    "B044",
+    "B057",
+    "B062",
+    "B063",
+    "B064",
+    "B065",
+    "B068",
+    "B070",
+    "B071",
+    "B074",
+    "B094",
+    "B162",
+    "B171"
+   ],
+   "dorm": true,
+   "dorm_src": "http://dorm.rudny.edu.kz/login"
   },
   "040": {
    "programs": [
@@ -1935,6 +3397,7 @@
     "B018",
     "B019",
     "B020",
+    "B031",
     "B036",
     "B037",
     "B042",
@@ -1962,15 +3425,57 @@
     "B078",
     "B079",
     "B085",
-    "BM086",
     "B091",
-    "B092"
+    "B092",
+    "BM086"
    ],
    "programs_src": "https://univision.kz/univ/91-x/edu-program",
    "dorm": true,
-   "dorm_src": "https://ku.edu.kz/page/view?id=60&lang=ru",
+   "dorm_src": "https://ku.edu.kz/page/view?id=9455",
    "military": true,
-   "military_src": "https://egov.kz/cms/ru/articles/military_service/senior_devision"
+   "military_src": "https://ku.edu.kz/page/view?id=183",
+   "programs_official": [
+    "B001",
+    "B002",
+    "B003",
+    "B005",
+    "B006",
+    "B009",
+    "B010",
+    "B011",
+    "B012",
+    "B013",
+    "B014",
+    "B015",
+    "B016",
+    "B017",
+    "B018",
+    "B020",
+    "B031",
+    "B036",
+    "B037",
+    "B042",
+    "B045",
+    "B049",
+    "B051",
+    "B052",
+    "B057",
+    "B059",
+    "B060",
+    "B062",
+    "B063",
+    "B064",
+    "B065",
+    "B068",
+    "B074",
+    "B077",
+    "B078",
+    "B079",
+    "B085",
+    "B091",
+    "B092",
+    "BM086"
+   ]
   },
   "041": {
    "programs": [
@@ -1983,7 +3488,14 @@
    ],
    "programs_src": "https://univision.kz/univ/17-x/edu-program",
    "military": true,
-   "military_src": "https://egov.kz/cms/ru/articles/military_service/senior_devision"
+   "military_src": "https://egov.kz/cms/ru/articles/military_service/senior_devision",
+   "programs_official": [
+    "B084",
+    "B085",
+    "BM086",
+    "BM088",
+    "BM089"
+   ]
   },
   "042": {
    "programs": [
@@ -2028,11 +3540,61 @@
     "B077",
     "B078",
     "B079",
+    "B083",
     "B094",
     "B095",
-    "B134"
+    "B134",
+    "B162"
    ],
-   "programs_src": "https://univision.kz/univ/18-x/edu-program"
+   "programs_src": "https://univision.kz/univ/18-x/edu-program",
+   "programs_official": [
+    "B001",
+    "B002",
+    "B003",
+    "B005",
+    "B006",
+    "B007",
+    "B009",
+    "B010",
+    "B011",
+    "B012",
+    "B013",
+    "B014",
+    "B015",
+    "B016",
+    "B017",
+    "B018",
+    "B031",
+    "B034",
+    "B036",
+    "B037",
+    "B041",
+    "B042",
+    "B044",
+    "B045",
+    "B046",
+    "B050",
+    "B051",
+    "B053",
+    "B054",
+    "B057",
+    "B062",
+    "B063",
+    "B064",
+    "B068",
+    "B074",
+    "B076",
+    "B077",
+    "B078",
+    "B079",
+    "B083",
+    "B094",
+    "B095",
+    "B134",
+    "B162"
+   ],
+   "dorm": true,
+   "dorm_src": "https://shakarim.university/kk/menu/10"
   },
   "043": {
    "programs": [
@@ -2091,7 +3653,56 @@
    ],
    "programs_src": "https://univision.kz/univ/93-x/edu-program",
    "military": true,
-   "military_src": "https://egov.kz/cms/ru/articles/military_service/senior_devision"
+   "military_src": "https://egov.kz/cms/ru/articles/military_service/senior_devision",
+   "programs_official": [
+    "B001",
+    "B002",
+    "B003",
+    "B004",
+    "B005",
+    "B006",
+    "B007",
+    "B009",
+    "B010",
+    "B011",
+    "B012",
+    "B013",
+    "B014",
+    "B015",
+    "B016",
+    "B017",
+    "B018",
+    "B019",
+    "B020",
+    "B028",
+    "B031",
+    "B034",
+    "B036",
+    "B037",
+    "B041",
+    "B042",
+    "B044",
+    "B045",
+    "B046",
+    "B050",
+    "B052",
+    "B053",
+    "B054",
+    "B055",
+    "B057",
+    "B059",
+    "B060",
+    "B061",
+    "B063",
+    "B068",
+    "B070",
+    "B076",
+    "B091",
+    "B092",
+    "B093"
+   ],
+   "dorm": true,
+   "dorm_src": "https://dulaty.edu.kz/news/a-safe-dormitory-an-environment-built-on-mutual-respect"
   },
   "044": {
    "programs": [
@@ -2105,7 +3716,17 @@
    ],
    "programs_src": "https://univision.kz/univ/112-x/edu-program",
    "military": true,
-   "military_src": "https://egov.kz/cms/ru/articles/military_service/senior_devision"
+   "military_src": "https://egov.kz/cms/ru/articles/military_service/senior_devision",
+   "programs_official": [
+    "B072",
+    "B084",
+    "B085",
+    "BM086",
+    "BM088",
+    "BM089"
+   ],
+   "dorm": true,
+   "dorm_src": "https://skma.edu.kz/ru/pages/obschezhitiya"
   },
   "045": {
    "programs": [
@@ -2164,12 +3785,14 @@
     "B070",
     "B071",
     "B072",
+    "B073",
     "B074",
     "B075",
     "B076",
     "B077",
     "B078",
     "B082",
+    "B083",
     "B090",
     "B091",
     "B092",
@@ -2183,9 +3806,66 @@
    ],
    "programs_src": "https://univision.kz/univ/114-x/edu-program",
    "dorm": true,
-   "dorm_src": "https://univision.kz/univ/114-x/",
+   "dorm_src": "https://auezov.edu.kz/kaz/applicants.html#dorm",
    "military": true,
-   "military_src": "https://egov.kz/cms/ru/articles/military_service/senior_devision"
+   "military_src": "https://auezov.edu.kz/kaz/fac-vk.html",
+   "programs_official": [
+    "B006",
+    "B007",
+    "B027",
+    "B028",
+    "B030",
+    "B031",
+    "B032",
+    "B033",
+    "B034",
+    "B036",
+    "B037",
+    "B040",
+    "B041",
+    "B042",
+    "B043",
+    "B044",
+    "B045",
+    "B046",
+    "B047",
+    "B050",
+    "B051",
+    "B052",
+    "B053",
+    "B054",
+    "B055",
+    "B057",
+    "B059",
+    "B060",
+    "B061",
+    "B062",
+    "B063",
+    "B064",
+    "B065",
+    "B068",
+    "B069",
+    "B070",
+    "B071",
+    "B072",
+    "B073",
+    "B074",
+    "B075",
+    "B076",
+    "B077",
+    "B078",
+    "B082",
+    "B083",
+    "B090",
+    "B091",
+    "B092",
+    "B093",
+    "B094",
+    "B095",
+    "B134",
+    "B140",
+    "B183"
+   ]
   },
   "048": {
    "programs": [],
@@ -2203,7 +3883,21 @@
     "B046",
     "B049"
    ],
-   "programs_src": "https://univision.kz/univ/22-x/edu-program"
+   "programs_src": "https://univision.kz/univ/22-x/edu-program",
+   "programs_official": [
+    "B001",
+    "B002",
+    "B003",
+    "B015",
+    "B016",
+    "B018",
+    "B036",
+    "B046"
+   ],
+   "military_via": "182",
+   "military_src": "https://www.kaztbu.edu.kz/storage/media/pdf/19.02.2026/_%D0%90%D0%93%D0%98%D0%A2%D0%90%D0%A6%D0%98%D0%AF%20%D0%92%D0%9A-2026%20%D0%9A%D0%B0%D0%B7%D0%A3%D0%A2%D0%91.pdf",
+   "dorm": true,
+   "dorm_src": "https://egi.edu.kz/ru_ru/students/students-campus/"
   },
   "049": {
    "programs": [
@@ -2224,7 +3918,25 @@
     "B091",
     "B094"
    ],
-   "programs_src": "https://univision.kz/univ/58-x/edu-program"
+   "programs_src": "https://univision.kz/univ/58-x/edu-program",
+   "programs_official": [
+    "B044",
+    "B045",
+    "B046",
+    "B047",
+    "B050",
+    "B057",
+    "B059",
+    "B060",
+    "B062",
+    "B063",
+    "B064",
+    "B068",
+    "B076",
+    "B077",
+    "B091",
+    "B094"
+   ]
   },
   "053": {
    "programs": [
@@ -2248,7 +3960,31 @@
     "B093",
     "B110"
    ],
-   "programs_src": "https://univision.kz/univ/8-x/edu-program"
+   "programs_src": "https://univision.kz/univ/8-x/edu-program",
+   "programs_official": [
+    "B031",
+    "B044",
+    "B045",
+    "B046",
+    "B050",
+    "B051",
+    "B057",
+    "B060",
+    "B062",
+    "B063",
+    "B064",
+    "B068",
+    "B070",
+    "B072",
+    "B076",
+    "B078",
+    "B091",
+    "B093"
+   ],
+   "dorm": true,
+   "dorm_src": "https://atu.edu.kz/kk/training/atu-hostels/",
+   "military": true,
+   "military_src": "https://atu.edu.kz/kk/training/army/"
   },
   "057": {
    "programs": [
@@ -2265,7 +4001,20 @@
     "B162",
     "B183"
    ],
-   "programs_src": "https://univision.kz/univ/9-x/edu-program"
+   "programs_src": "https://univision.kz/univ/9-x/edu-program",
+   "programs_official": [
+    "B057",
+    "B058",
+    "B059",
+    "B062",
+    "B063",
+    "B064",
+    "B067",
+    "B094",
+    "B162"
+   ],
+   "dorm": true,
+   "dorm_src": "https://energo.university/kz/for-students/dormitory/"
   },
   "069": {
    "programs": [
@@ -2283,11 +4032,25 @@
     "B095",
     "B140"
    ],
-   "programs_src": "https://univision.kz/univ/106-x/edu-program"
+   "programs_src": "https://univision.kz/univ/106-x/edu-program",
+   "programs_official": [
+    "B041",
+    "B042",
+    "B044",
+    "B045",
+    "B046",
+    "B047",
+    "B057",
+    "B091",
+    "B093",
+    "B095",
+    "B140"
+   ]
   },
   "079": {
    "programs": [
     "B027",
+    "B031",
     "B036",
     "B041",
     "B044",
@@ -2297,11 +4060,30 @@
     "B049",
     "B057",
     "B071",
+    "B073",
     "B074",
-    "BM086",
+    "B094",
+    "BM086"
+   ],
+   "programs_src": "https://univision.kz/univ/72-x/edu-program",
+   "programs_official": [
+    "B031",
+    "B036",
+    "B041",
+    "B044",
+    "B045",
+    "B046",
+    "B047",
+    "B057",
+    "B071",
+    "B073",
+    "B074",
     "B094"
    ],
-   "programs_src": "https://univision.kz/univ/72-x/edu-program"
+   "dorm": true,
+   "dorm_src": "https://cu.edu.kz/wp-content/uploads/2024/06/%D0%96%D0%B0%D1%82%D0%B0%D0%BA%D1%85%D0%B0%D0%BD%D0%B0%D0%B4%D0%B0-%D1%82%D1%83%D1%80%D1%83-%D1%82%D1%83%D1%80%D0%B0%D0%BB%D1%8B.pdf",
+   "military": true,
+   "military_src": "https://cu.edu.kz/voennaya-kafedra/"
   },
   "080": {
    "programs": [
@@ -2313,7 +4095,12 @@
    ],
    "programs_src": "https://univision.kz/univ/65-x/edu-program",
    "military": true,
-   "military_src": "https://egov.kz/cms/ru/articles/military_service/senior_devision"
+   "military_src": "https://new.krmu.edu.kz/page.php?id=290126mil&locale=kz",
+   "programs_official": [
+    "B084",
+    "B085",
+    "BM086"
+   ]
   },
   "082": {
    "programs": [
@@ -2327,7 +4114,18 @@
     "B095",
     "B140"
    ],
-   "programs_src": "https://univision.kz/univ/64-x/edu-program"
+   "programs_src": "https://univision.kz/univ/64-x/edu-program",
+   "programs_official": [
+    "B044",
+    "B046",
+    "B047",
+    "B057",
+    "B062",
+    "B095",
+    "B140"
+   ],
+   "dorm": true,
+   "dorm_src": "https://dku.edu.kz/ru/statya/informaciyu-po-zaseleniyu-v-obshchezhitie-jastar-apartment-26s"
   },
   "083": {
    "programs": [
@@ -2345,7 +4143,23 @@
     "B095",
     "B140"
    ],
-   "programs_src": "https://univision.kz/univ/10-x/edu-program"
+   "programs_src": "https://univision.kz/univ/10-x/edu-program",
+   "programs_official": [
+    "B023",
+    "B041",
+    "B042",
+    "B044",
+    "B045",
+    "B046",
+    "B047",
+    "B049",
+    "B057",
+    "B091",
+    "B093",
+    "B095"
+   ],
+   "dorm": true,
+   "dorm_src": "https://almau.edu.kz/kz/zhata-hana/"
   },
   "093": {
    "programs": [
@@ -2368,111 +4182,823 @@
     "B095",
     "B140"
    ],
-   "programs_src": "https://univision.kz/univ/102-x/edu-program"
+   "programs_src": "https://univision.kz/univ/102-x/edu-program",
+   "programs_official": [
+    "B023",
+    "B027",
+    "B029",
+    "B036",
+    "B040",
+    "B041",
+    "B042",
+    "B044",
+    "B045",
+    "B046",
+    "B047",
+    "B049",
+    "B057",
+    "B059",
+    "B091",
+    "B093",
+    "B095",
+    "B140"
+   ]
   },
   "078": {
    "programs": [
+    "B044",
+    "B045",
+    "B057",
     "B065",
+    "B074",
+    "B095",
     "B126"
    ],
-   "programs_src": "ҒЖБМ 2026 грант иегерлерінің тізімі"
+   "programs_src": "ҒЖБМ 2026 грант иегерлерінің тізімі",
+   "programs_official": [
+    "B044",
+    "B045",
+    "B057",
+    "B065",
+    "B074",
+    "B095",
+    "B126"
+   ],
+   "dorm": true,
+   "dorm_src": "https://kazadi.edu.kz/ru/studentam2/obshchezhitie",
+   "military": true,
+   "military_src": "https://kazadi.edu.kz/ru/studentam2/voennaya-kafedra"
   },
   "122": {
    "programs": [
+    "B005",
+    "B041",
+    "B044",
+    "B045",
+    "B046",
+    "B047",
     "B051",
+    "B057",
     "B068",
-    "B090"
+    "B076",
+    "B090",
+    "B091",
+    "B093",
+    "B095",
+    "B140"
    ],
    "programs_src": "ҒЖБМ 2026 грант иегерлерінің тізімі",
-   "dorm": true
+   "dorm": true,
+   "programs_official": [
+    "B005",
+    "B041",
+    "B044",
+    "B045",
+    "B046",
+    "B047",
+    "B051",
+    "B057",
+    "B068",
+    "B076",
+    "B090",
+    "B091",
+    "B093",
+    "B095",
+    "B140"
+   ]
   },
   "146": {
    "programs": [
+    "B036",
+    "B037",
+    "B041",
+    "B042",
+    "B044",
+    "B045",
+    "B046",
     "B051",
+    "B057",
     "B060",
+    "B062",
     "B068",
-    "B094"
+    "B094",
+    "B095"
    ],
-   "programs_src": "ҒЖБМ 2026 грант иегерлерінің тізімі"
+   "programs_src": "ҒЖБМ 2026 грант иегерлерінің тізімі",
+   "programs_official": [
+    "B036",
+    "B037",
+    "B041",
+    "B042",
+    "B044",
+    "B045",
+    "B046",
+    "B051",
+    "B057",
+    "B060",
+    "B062",
+    "B068",
+    "B094",
+    "B095"
+   ]
   },
   "153": {
    "programs": [
+    "B003",
     "B005",
+    "B016",
     "B017",
-    "B057"
+    "B018",
+    "B036",
+    "B041",
+    "B042",
+    "B044",
+    "B045",
+    "B046",
+    "B057",
+    "B091",
+    "B093",
+    "B140"
    ],
-   "programs_src": "ҒЖБМ 2026 грант иегерлерінің тізімі"
+   "programs_src": "ҒЖБМ 2026 грант иегерлерінің тізімі",
+   "programs_official": [
+    "B003",
+    "B005",
+    "B016",
+    "B017",
+    "B018",
+    "B036",
+    "B041",
+    "B042",
+    "B044",
+    "B045",
+    "B046",
+    "B057",
+    "B091",
+    "B093",
+    "B140"
+   ],
+   "dorm": true,
+   "dorm_src": "https://kafu.edu.kz/bilim-alwshylargha/zhataqhana/"
   },
   "182": {
    "programs": [
     "B031",
+    "B044",
+    "B045",
+    "B046",
     "B050",
     "B051",
     "B057",
     "B060",
     "B062",
+    "B063",
     "B064",
     "B068",
     "B070",
     "B071",
     "B076",
+    "B091",
     "B093",
     "B094"
    ],
-   "programs_src": "ҒЖБМ 2026 грант иегерлерінің тізімі"
+   "programs_src": "ҒЖБМ 2026 грант иегерлерінің тізімі",
+   "programs_official": [
+    "B031",
+    "B044",
+    "B045",
+    "B046",
+    "B050",
+    "B051",
+    "B057",
+    "B060",
+    "B062",
+    "B063",
+    "B064",
+    "B068",
+    "B070",
+    "B071",
+    "B076",
+    "B091",
+    "B093",
+    "B094"
+   ],
+   "military": true,
+   "military_src": "https://www.kaztbu.edu.kz/storage/media/pdf/19.02.2026/_%D0%90%D0%93%D0%98%D0%A2%D0%90%D0%A6%D0%98%D0%AF%20%D0%92%D0%9A-2026%20%D0%9A%D0%B0%D0%B7%D0%A3%D0%A2%D0%91.pdf",
+   "dorm": true,
+   "dorm_src": "https://www.kaztbu.edu.kz/priem-v-obshchezhitie"
   },
   "198": {
    "programs": [
+    "B001",
+    "B002",
+    "B003",
+    "B005",
+    "B006",
+    "B009",
+    "B011",
+    "B015",
+    "B016",
+    "B017",
+    "B018",
+    "B036",
+    "B041",
+    "B043",
+    "B044",
+    "B045",
+    "B046",
     "B057",
+    "B062",
+    "B063",
     "B064",
     "B065",
+    "B068",
     "B073",
-    "B094"
+    "B074",
+    "B075",
+    "B094",
+    "B095"
    ],
-   "programs_src": "ҒЖБМ 2026 грант иегерлерінің тізімі"
+   "programs_src": "ҒЖБМ 2026 грант иегерлерінің тізімі",
+   "programs_official": [
+    "B001",
+    "B002",
+    "B003",
+    "B005",
+    "B006",
+    "B009",
+    "B011",
+    "B015",
+    "B016",
+    "B017",
+    "B018",
+    "B036",
+    "B041",
+    "B043",
+    "B044",
+    "B045",
+    "B046",
+    "B057",
+    "B062",
+    "B063",
+    "B064",
+    "B065",
+    "B068",
+    "B073",
+    "B074",
+    "B075",
+    "B094",
+    "B095"
+   ],
+   "dorm": true,
+   "dorm_src": "https://wkitu.kz/kk/b-itu-miri/zhata-hana/"
   },
   "223": {
    "programs": [
     "B001",
+    "B002",
     "B003",
+    "B004",
     "B005",
     "B007",
     "B009",
     "B010",
     "B011",
+    "B012",
+    "B013",
+    "B014",
+    "B015",
+    "B016",
+    "B017",
+    "B018",
+    "B044",
+    "B045",
+    "B046",
+    "B050",
     "B053",
     "B054",
     "B055",
+    "B057",
     "B076",
     "B077",
+    "B079",
     "B083"
    ],
-   "programs_src": "ҒЖБМ 2026 грант иегерлерінің тізімі"
+   "programs_src": "ҒЖБМ 2026 грант иегерлерінің тізімі",
+   "programs_official": [
+    "B001",
+    "B002",
+    "B003",
+    "B004",
+    "B005",
+    "B007",
+    "B009",
+    "B010",
+    "B011",
+    "B012",
+    "B013",
+    "B014",
+    "B015",
+    "B016",
+    "B017",
+    "B018",
+    "B044",
+    "B045",
+    "B046",
+    "B050",
+    "B053",
+    "B054",
+    "B055",
+    "B057",
+    "B076",
+    "B077",
+    "B079",
+    "B083"
+   ]
   },
   "517": {
    "programs": [
+    "B001",
+    "B002",
+    "B003",
+    "B004",
     "B005",
     "B006",
+    "B007",
+    "B008",
     "B009",
+    "B010",
+    "B011",
+    "B012",
+    "B013",
+    "B014",
+    "B015",
+    "B016",
+    "B017",
+    "B018",
+    "B019",
     "B020"
    ],
-   "programs_src": "ҒЖБМ 2026 грант иегерлерінің тізімі"
+   "programs_src": "ҒЖБМ 2026 грант иегерлерінің тізімі",
+   "programs_official": [
+    "B001",
+    "B002",
+    "B003",
+    "B004",
+    "B005",
+    "B006",
+    "B007",
+    "B008",
+    "B009",
+    "B010",
+    "B011",
+    "B012",
+    "B013",
+    "B014",
+    "B015",
+    "B016",
+    "B017",
+    "B018",
+    "B019",
+    "B020"
+   ]
   },
   "527": {
    "programs": [
+    "B005",
     "B098"
    ],
-   "programs_src": "ҒЖБМ 2026 грант иегерлерінің тізімі"
+   "programs_src": "ҒЖБМ 2026 грант иегерлерінің тізімі",
+   "programs_official": [
+    "B005",
+    "B098"
+   ],
+   "military_via": "182",
+   "military_src": "https://www.kaztbu.edu.kz/storage/media/pdf/19.02.2026/_%D0%90%D0%93%D0%98%D0%A2%D0%90%D0%A6%D0%98%D0%AF%20%D0%92%D0%9A-2026%20%D0%9A%D0%B0%D0%B7%D0%A3%D0%A2%D0%91.pdf"
   },
   "528": {
    "programs": [
-    "B005"
+    "B001",
+    "B002",
+    "B003",
+    "B005",
+    "B007",
+    "B011",
+    "B031",
+    "B043",
+    "B044",
+    "B045",
+    "B051",
+    "B057",
+    "B062",
+    "B071",
+    "B074",
+    "B090",
+    "B092",
+    "B095"
    ],
-   "programs_src": "ҒЖБМ 2026 грант иегерлерінің тізімі"
+   "programs_src": "ҒЖБМ 2026 грант иегерлерінің тізімі",
+   "programs_official": [
+    "B001",
+    "B002",
+    "B003",
+    "B005",
+    "B007",
+    "B011",
+    "B031",
+    "B043",
+    "B044",
+    "B045",
+    "B051",
+    "B057",
+    "B062",
+    "B071",
+    "B074",
+    "B090",
+    "B092",
+    "B095"
+   ],
+   "dorm": true,
+   "dorm_src": "https://ouk.edu.kz/kk/student-e/zh-t-kkh-n"
   },
-  "135": {},
-  "145": {},
-  "908": {}
+  "145": {
+   "programs": [
+    "B001",
+    "B003",
+    "B005",
+    "B010",
+    "B014",
+    "B015",
+    "B016",
+    "B036",
+    "B044",
+    "B045",
+    "B046",
+    "B051",
+    "B057",
+    "B062",
+    "B065",
+    "B076",
+    "B091"
+   ],
+   "programs_official": [
+    "B001",
+    "B003",
+    "B005",
+    "B010",
+    "B014",
+    "B015",
+    "B016",
+    "B036",
+    "B044",
+    "B045",
+    "B046",
+    "B051",
+    "B057",
+    "B062",
+    "B065",
+    "B076",
+    "B091"
+   ],
+   "dorm": true,
+   "dorm_src": "https://kosstu.edu.kz/obshhezhitiya/"
+  },
+  "908": {},
+  "140": {
+   "programs": [
+    "B044",
+    "B045",
+    "B046",
+    "B057",
+    "B062",
+    "B063",
+    "B064",
+    "B065",
+    "B068",
+    "B076",
+    "B077",
+    "B091",
+    "B095",
+    "B183"
+   ],
+   "programs_src": "ҒЖБМ 2026 грант иегерлерінің тізімі; ҰТО 2026 грант конкурсына шекті балдар кестесі",
+   "programs_official": [
+    "B044",
+    "B045",
+    "B046",
+    "B057",
+    "B062",
+    "B063",
+    "B064",
+    "B065",
+    "B068",
+    "B076",
+    "B077",
+    "B091",
+    "B095",
+    "B183"
+   ],
+   "dorm": true,
+   "dorm_src": "https://kineu.edu.kz/ru/abiturientu/raz-04/obshchezhitie"
+  },
+  "089": {
+   "programs": [
+    "B041",
+    "B044",
+    "B045",
+    "B046",
+    "B057",
+    "B095"
+   ],
+   "programs_src": "ҒЖБМ 2026 грант иегерлерінің тізімі; ҰТО 2026 грант конкурсына шекті балдар кестесі",
+   "programs_official": [
+    "B041",
+    "B044",
+    "B045",
+    "B046",
+    "B057",
+    "B095"
+   ]
+  },
+  "111": {
+   "programs": [
+    "B057"
+   ],
+   "programs_src": "ҒЖБМ 2026 грант иегерлерінің тізімі; ҰТО 2026 грант конкурсына шекті балдар кестесі",
+   "programs_official": [
+    "B057"
+   ],
+   "military": true,
+   "military_src": "https://qairu.edu.kz/kk/admissions/military"
+  },
+  "147": {
+   "programs": [
+    "B044",
+    "B057",
+    "B062",
+    "B063",
+    "B064",
+    "B065",
+    "B071",
+    "B074",
+    "B095",
+    "B162",
+    "B171"
+   ],
+   "programs_src": "ҒЖБМ 2026 грант иегерлерінің тізімі; ҰТО 2026 грант конкурсына шекті балдар кестесі",
+   "programs_official": [
+    "B044",
+    "B057",
+    "B062",
+    "B063",
+    "B064",
+    "B065",
+    "B071",
+    "B074",
+    "B095",
+    "B162",
+    "B171"
+   ],
+   "dorm": true,
+   "dorm_src": "https://eiti.edu.kz/%D1%81%D1%82%D1%83%D0%B4%D0%B5%D0%BD%D1%82%D0%B0%D0%BC/%D1%80%D0%B0%D1%81%D0%BF%D1%80%D0%B5%D0%B4%D0%B5%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5-%D0%BC%D0%B5%D1%81%D1%82-%D0%B2-%D0%BE%D0%B1%D1%89%D0%B5%D0%B6%D0%B8%D1%82%D0%B8%D0%B8"
+  },
+  "154": {
+   "programs": [
+    "B001",
+    "B005",
+    "B031",
+    "B044",
+    "B045",
+    "B046",
+    "B047",
+    "B055",
+    "B057"
+   ],
+   "programs_src": "ҒЖБМ 2026 грант иегерлерінің тізімі; ҰТО 2026 грант конкурсына шекті балдар кестесі",
+   "programs_official": [
+    "B001",
+    "B005",
+    "B031",
+    "B044",
+    "B045",
+    "B046",
+    "B047",
+    "B055",
+    "B057"
+   ]
+  },
+  "160": {
+   "programs": [
+    "B031",
+    "B044",
+    "B045",
+    "B046",
+    "B047",
+    "B057",
+    "B062",
+    "B064",
+    "B065",
+    "B091",
+    "B093",
+    "B095"
+   ],
+   "programs_src": "ҒЖБМ 2026 грант иегерлерінің тізімі; ҰТО 2026 грант конкурсына шекті балдар кестесі",
+   "programs_official": [
+    "B031",
+    "B044",
+    "B045",
+    "B046",
+    "B047",
+    "B057",
+    "B062",
+    "B064",
+    "B065",
+    "B091",
+    "B093",
+    "B095"
+   ]
+  },
+  "162": {
+   "programs": [
+    "B044",
+    "B045",
+    "B046",
+    "B047",
+    "B057",
+    "B059",
+    "B062",
+    "B063",
+    "B064",
+    "B065",
+    "B074",
+    "B095",
+    "B126"
+   ],
+   "programs_src": "ҒЖБМ 2026 грант иегерлерінің тізімі; ҰТО 2026 грант конкурсына шекті балдар кестесі",
+   "programs_official": [
+    "B044",
+    "B045",
+    "B046",
+    "B047",
+    "B057",
+    "B059",
+    "B062",
+    "B063",
+    "B064",
+    "B065",
+    "B074",
+    "B095",
+    "B126"
+   ]
+  },
+  "199": {
+   "programs": [
+    "B051",
+    "B057",
+    "B059",
+    "B062",
+    "B063",
+    "B065",
+    "B074",
+    "B075",
+    "B094"
+   ],
+   "programs_src": "ҒЖБМ 2026 грант иегерлерінің тізімі; ҰТО 2026 грант конкурсына шекті балдар кестесі",
+   "programs_official": [
+    "B051",
+    "B057",
+    "B059",
+    "B062",
+    "B063",
+    "B065",
+    "B074",
+    "B075",
+    "B094"
+   ]
+  },
+  "200": {
+   "programs": [
+    "B044",
+    "B046"
+   ],
+   "programs_src": "ҒЖБМ 2026 грант иегерлерінің тізімі; ҰТО 2026 грант конкурсына шекті балдар кестесі",
+   "programs_official": [
+    "B044",
+    "B046"
+   ]
+  },
+  "318": {
+   "programs": [
+    "B044",
+    "B045",
+    "B046",
+    "B057",
+    "B059",
+    "B062",
+    "B063",
+    "B074"
+   ],
+   "programs_src": "ҒЖБМ 2026 грант иегерлерінің тізімі; ҰТО 2026 грант конкурсына шекті балдар кестесі",
+   "programs_official": [
+    "B044",
+    "B045",
+    "B046",
+    "B057",
+    "B059",
+    "B062",
+    "B063",
+    "B074"
+   ],
+   "dorm": true,
+   "dorm_src": "https://riu.edu.kz/campusru"
+  },
+  "529": {
+   "programs": [
+    "B051",
+    "B062",
+    "B064",
+    "B065",
+    "B071",
+    "B073",
+    "B074",
+    "B075",
+    "B077",
+    "B082",
+    "B094",
+    "B095",
+    "B173",
+    "B175",
+    "B176"
+   ],
+   "programs_src": "ҒЖБМ 2026 грант иегерлерінің тізімі; ҰТО 2026 грант конкурсына шекті балдар кестесі",
+   "programs_official": [
+    "B051",
+    "B062",
+    "B064",
+    "B065",
+    "B071",
+    "B073",
+    "B074",
+    "B075",
+    "B077",
+    "B082",
+    "B094",
+    "B095",
+    "B173",
+    "B175",
+    "B176"
+   ],
+   "dorm": true,
+   "dorm_src": "https://kaznuvhi.edu.kz/kk/dormitory"
+  },
+  "543": {
+   "programs": [
+    "B071"
+   ],
+   "programs_src": "ҒЖБМ 2026 грант иегерлерінің тізімі; ҰТО 2026 грант конкурсына шекті балдар кестесі",
+   "programs_official": [
+    "B071"
+   ]
+  },
+  "546": {
+   "programs": [
+    "B058"
+   ],
+   "programs_src": "ҒЖБМ 2026 грант иегерлерінің тізімі; ҰТО 2026 грант конкурсына шекті балдар кестесі",
+   "programs_official": [
+    "B058"
+   ]
+  },
+  "537": {
+   "programs": [
+    "B063",
+    "B064"
+   ],
+   "programs_src": "ҰТО 2026 грант конкурсына шекті балдар кестесі",
+   "programs_official": [
+    "B063",
+    "B064"
+   ]
+  },
+  "542": {
+   "programs": [
+    "B044"
+   ],
+   "programs_src": "ҰТО 2026 грант конкурсына шекті балдар кестесі",
+   "programs_official": [
+    "B044"
+   ]
+  },
+  "545": {
+   "programs": [
+    "B018"
+   ],
+   "programs_src": "ҰТО 2026 грант конкурсына шекті балдар кестесі",
+   "programs_official": [
+    "B018"
+   ]
+  },
+  "989": {}
  },
  "extra_groups": {
   "B022": [
@@ -2576,9 +5102,10 @@
    "Instrument engineering"
   ]
  },
- "checked": "2026-11-18",
+ "checked": "2026-12-16",
  "notes": {
   "programs": "ЕПВО білім беру бағдарламаларының тізілімі (univision.kz арқылы)",
-  "military": "eGov.kz: Военные кафедры при ВУЗах РК (36 ЖОО)"
+  "military": "eGov.kz тізімі + ЖОО-ның ресми сайтындағы әскери кафедра беті + ҚазТБУ әскери кафедрасының 2026 ж. материалы (бекітілген ЖОО-лар)",
+  "dorm": "ЖОО-ның ресми сайтындағы жатақхана беті (ЕПВО-дағы ресми сайт мекенжайы бойынша)"
  }
 }

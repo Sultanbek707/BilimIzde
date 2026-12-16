@@ -32,7 +32,7 @@ function translateData(d, lang) {
   d.universities.forEach(u => {
     const t = (T.universities || {})[u.code]; if (t) u.name = t[i];
     const c = (T.cities || {})[u.city]; if (c) u.city = c[i];
-    if (window.BZ_T) { u.type = BZ_T(u.type); u.grantScore = BZ_T(u.grantScore); }
+    if (window.BZ_T) { u.type = BZ_T(u.type); u.grantScore = BZ_T(u.grantScore); if (u.form) u.form = BZ_T(u.form); }
   });
   for (const k in d.fields) { const f = (T.fields || {})[k]; if (f) d.fields[k] = f[i]; }
   d.foreign.forEach(f => {
@@ -65,7 +65,7 @@ function translateData(d, lang) {
     });
     for (const src of ['js/plan.js', 'js/test.js', 'js/more.js', 'js/app.js', 'js/extras.js', 'js/calc.js', 'js/auth.js', 'js/pages2.js', 'js/abroad.js', 'js/track.js']) {
       const s = document.createElement('script');
-      s.src = src + '?v=20261210k'; s.async = false;
+      s.src = src + '?v=20261210m'; s.async = false;
       document.body.appendChild(s);
     }
   } catch (e) {

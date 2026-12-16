@@ -455,8 +455,8 @@
  },
  "universities": {
   "001": [
-   "Медицинский университет Астана",
-   "Astana Medical University"
+   "Национальный медицинский университет имени Төрегелді Шарманова",
+   "Toregeldi Sharmanov National Medical University"
   ],
   "002": [
    "Казахский агротехнический исследовательский университет имени С. Сейфуллина",
@@ -567,8 +567,8 @@
    "Satbayev University"
   ],
   "030": [
-   "Медицинский университет Караганды",
-   "Karaganda Medical University"
+   "Карагандинский медицинский университет имени Петра Поспелова",
+   "Petr Pospelov Karaganda Medical University"
   ],
   "031": [
    "Карагандинский национальный исследовательский университет имени академика Е. А. Букетова",
@@ -786,10 +786,6 @@
    "Карагандинский университет Казпотребсоюза",
    "Karaganda University of Kazpotrebsoyuz"
   ],
-  "135": [
-   "Костанайский инженерно-экономический университет имени М. Дулатова",
-   "M. Dulatov Kostanay Engineering and Economics University"
-  ],
   "145": [
    "Костанайский социально-технический университет имени академика Зулхарнай Алдамжар",
    "Academician Zulkharnai Aldamzhar Kostanay Social and Technical University"
@@ -829,6 +825,74 @@
   "908": [
    "Казахстанский медицинский университет «Высшая школа общественного здравоохранения»",
    "Kazakhstan Medical University \"Kazakhstan School of Public Health\""
+  ],
+  "140": [
+   "Костанайский инженерно-экономический университет имени М. Дулатова",
+   "M. Dulatov Kostanay Engineering and Economics University"
+  ],
+  "089": [
+   "«Q» University",
+   "«Q» University"
+  ],
+  "111": [
+   "Национальный исследовательский университет искусственного интеллекта",
+   "National Research University of Artificial Intelligence"
+  ],
+  "147": [
+   "Екибастузский инженерно-технический институт имени академика К. Сатпаева",
+   "Academician K. Satpayev Ekibastuz Engineering and Technical Institute"
+  ],
+  "154": [
+   "Алматинский гуманитарно-экономический университет",
+   "Almaty University of Humanities and Economics"
+  ],
+  "160": [
+   "META University",
+   "META University"
+  ],
+  "162": [
+   "Международный транспортно-гуманитарный университет",
+   "International Transport and Humanitarian University"
+  ],
+  "199": [
+   "Казахстанский университет инновационных и телекоммуникационных систем",
+   "Kazakhstan University of Innovative and Telecommunication Systems"
+  ],
+  "200": [
+   "Университет Кунаева",
+   "Kunaev University"
+  ],
+  "318": [
+   "Региональный инновационный университет",
+   "Regional Innovation University"
+  ],
+  "529": [
+   "Казахский национальный университет водного хозяйства и ирригации",
+   "Kazakh National University of Water Management and Irrigation"
+  ],
+  "537": [
+   "Филиал «Международный университет Анхальт в Казахстане» Университета прикладных наук Анхальт",
+   "Anhalt International University in Kazakhstan (branch of Anhalt University of Applied Sciences)"
+  ],
+  "542": [
+   "Филиал МГИМО (Московский государственный институт международных отношений) МИД России",
+   "MGIMO University branch (Moscow State Institute of International Relations)"
+  ],
+  "543": [
+   "Университет Ұлытау",
+   "Ulytau University"
+  ],
+  "545": [
+   "Филиал университета Гази в городе Шымкенте",
+   "Gazi University branch in Shymkent"
+  ],
+  "546": [
+   "University of Innovation and Technology",
+   "University of Innovation and Technology"
+  ],
+  "989": [
+   "Филиал «Восход» Московского авиационного института",
+   "Voskhod branch of Moscow Aviation Institute"
   ]
  },
  "cities": {
@@ -931,6 +995,10 @@
   "Қаскелең": [
    "Каскелен",
    "Kaskelen"
+  ],
+  "Байқоңыр": [
+   "Байконур",
+   "Baikonur"
   ]
  },
  "combo": {

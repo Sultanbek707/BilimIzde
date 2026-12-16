@@ -7510,7 +7510,7 @@
     ]
    }
   },
-  "135": {
+  "140": {
    "src": "https://tou.edu.kz/arm/storage/files/6a4fa8f9ab48f7.99658469.xlsx",
    "via": "list2026",
    "code_in_list": "140",
@@ -7568,6 +7568,482 @@
      null
     ],
     "B183": [
+     50,
+     null
+    ]
+   }
+  },
+  "089": {
+   "src": "https://tou.edu.kz/arm/storage/files/6a4fa8f9ab48f7.99658469.xlsx",
+   "via": "list2026",
+   "t": {
+    "B041": [
+     85,
+     null
+    ],
+    "B044": [
+     85,
+     null
+    ],
+    "B045": [
+     85,
+     null
+    ],
+    "B046": [
+     85,
+     null
+    ],
+    "B057": [
+     100,
+     null
+    ],
+    "B095": [
+     85,
+     null
+    ]
+   }
+  },
+  "111": {
+   "src": "https://tou.edu.kz/arm/storage/files/6a4fa8f9ab48f7.99658469.xlsx",
+   "via": "list2026",
+   "t": {
+    "B057": [
+     90,
+     null
+    ]
+   }
+  },
+  "147": {
+   "src": "https://tou.edu.kz/arm/storage/files/6a4fa8f9ab48f7.99658469.xlsx",
+   "via": "list2026",
+   "t": {
+    "B044": [
+     50,
+     null
+    ],
+    "B057": [
+     50,
+     null
+    ],
+    "B062": [
+     50,
+     null
+    ],
+    "B063": [
+     50,
+     null
+    ],
+    "B064": [
+     50,
+     null
+    ],
+    "B065": [
+     50,
+     null
+    ],
+    "B071": [
+     50,
+     null
+    ],
+    "B074": [
+     50,
+     null
+    ],
+    "B095": [
+     50,
+     null
+    ],
+    "B162": [
+     50,
+     null
+    ],
+    "B171": [
+     50,
+     null
+    ]
+   }
+  },
+  "154": {
+   "src": "https://tou.edu.kz/arm/storage/files/6a4fa8f9ab48f7.99658469.xlsx",
+   "via": "list2026",
+   "t": {
+    "B001": [
+     75,
+     null
+    ],
+    "B005": [
+     75,
+     null
+    ],
+    "B031": [
+     50,
+     null
+    ],
+    "B044": [
+     50,
+     null
+    ],
+    "B045": [
+     50,
+     null
+    ],
+    "B046": [
+     50,
+     null
+    ],
+    "B047": [
+     50,
+     null
+    ],
+    "B055": [
+     50,
+     null
+    ],
+    "B057": [
+     50,
+     null
+    ]
+   }
+  },
+  "160": {
+   "src": "https://tou.edu.kz/arm/storage/files/6a4fa8f9ab48f7.99658469.xlsx",
+   "via": "list2026",
+   "t": {
+    "B031": [
+     50,
+     null
+    ],
+    "B044": [
+     50,
+     null
+    ],
+    "B045": [
+     50,
+     null
+    ],
+    "B046": [
+     50,
+     null
+    ],
+    "B047": [
+     50,
+     null
+    ],
+    "B057": [
+     50,
+     null
+    ],
+    "B062": [
+     50,
+     null
+    ],
+    "B064": [
+     50,
+     null
+    ],
+    "B065": [
+     50,
+     null
+    ],
+    "B091": [
+     50,
+     null
+    ],
+    "B093": [
+     50,
+     null
+    ],
+    "B095": [
+     50,
+     null
+    ]
+   }
+  },
+  "162": {
+   "src": "https://tou.edu.kz/arm/storage/files/6a4fa8f9ab48f7.99658469.xlsx",
+   "via": "list2026",
+   "t": {
+    "B044": [
+     50,
+     null
+    ],
+    "B045": [
+     50,
+     null
+    ],
+    "B046": [
+     50,
+     null
+    ],
+    "B047": [
+     50,
+     null
+    ],
+    "B057": [
+     50,
+     null
+    ],
+    "B059": [
+     50,
+     null
+    ],
+    "B062": [
+     50,
+     null
+    ],
+    "B063": [
+     50,
+     null
+    ],
+    "B064": [
+     50,
+     null
+    ],
+    "B065": [
+     50,
+     null
+    ],
+    "B074": [
+     50,
+     null
+    ],
+    "B095": [
+     50,
+     null
+    ],
+    "B126": [
+     50,
+     null
+    ]
+   }
+  },
+  "199": {
+   "src": "https://tou.edu.kz/arm/storage/files/6a4fa8f9ab48f7.99658469.xlsx",
+   "via": "list2026",
+   "t": {
+    "B051": [
+     50,
+     null
+    ],
+    "B057": [
+     50,
+     null
+    ],
+    "B059": [
+     50,
+     null
+    ],
+    "B062": [
+     50,
+     null
+    ],
+    "B063": [
+     50,
+     null
+    ],
+    "B065": [
+     50,
+     null
+    ],
+    "B074": [
+     50,
+     null
+    ],
+    "B075": [
+     50,
+     null
+    ],
+    "B094": [
+     50,
+     null
+    ]
+   }
+  },
+  "200": {
+   "src": "https://tou.edu.kz/arm/storage/files/6a4fa8f9ab48f7.99658469.xlsx",
+   "via": "list2026",
+   "t": {
+    "B044": [
+     90,
+     null
+    ],
+    "B046": [
+     90,
+     null
+    ]
+   }
+  },
+  "318": {
+   "src": "https://tou.edu.kz/arm/storage/files/6a4fa8f9ab48f7.99658469.xlsx",
+   "via": "list2026",
+   "t": {
+    "B044": [
+     50,
+     null
+    ],
+    "B045": [
+     50,
+     null
+    ],
+    "B046": [
+     50,
+     null
+    ],
+    "B057": [
+     50,
+     null
+    ],
+    "B059": [
+     50,
+     null
+    ],
+    "B062": [
+     50,
+     null
+    ],
+    "B063": [
+     50,
+     null
+    ],
+    "B074": [
+     50,
+     null
+    ]
+   }
+  },
+  "529": {
+   "src": "https://tou.edu.kz/arm/storage/files/6a4fa8f9ab48f7.99658469.xlsx",
+   "via": "list2026",
+   "t": {
+    "B051": [
+     65,
+     null
+    ],
+    "B062": [
+     65,
+     null
+    ],
+    "B064": [
+     65,
+     null
+    ],
+    "B065": [
+     65,
+     null
+    ],
+    "B071": [
+     65,
+     null
+    ],
+    "B073": [
+     65,
+     null
+    ],
+    "B074": [
+     65,
+     null
+    ],
+    "B075": [
+     65,
+     null
+    ],
+    "B077": [
+     50,
+     null
+    ],
+    "B082": [
+     50,
+     null
+    ],
+    "B094": [
+     65,
+     null
+    ],
+    "B095": [
+     65,
+     null
+    ],
+    "B173": [
+     65,
+     null
+    ],
+    "B175": [
+     65,
+     null
+    ],
+    "B176": [
+     65,
+     null
+    ]
+   }
+  },
+  "537": {
+   "src": "https://tou.edu.kz/arm/storage/files/6a4fa8f9ab48f7.99658469.xlsx",
+   "via": "list2026",
+   "t": {
+    "B063": [
+     70,
+     null
+    ],
+    "B064": [
+     70,
+     null
+    ]
+   }
+  },
+  "542": {
+   "src": "https://tou.edu.kz/arm/storage/files/6a4fa8f9ab48f7.99658469.xlsx",
+   "via": "list2026",
+   "t": {
+    "B044": [
+     90,
+     null
+    ]
+   }
+  },
+  "543": {
+   "src": "https://tou.edu.kz/arm/storage/files/6a4fa8f9ab48f7.99658469.xlsx",
+   "via": "list2026",
+   "t": {
+    "B071": [
+     50,
+     null
+    ]
+   }
+  },
+  "545": {
+   "src": "https://tou.edu.kz/arm/storage/files/6a4fa8f9ab48f7.99658469.xlsx",
+   "via": "list2026",
+   "t": {
+    "B018": [
+     100,
+     null
+    ]
+   }
+  },
+  "546": {
+   "src": "https://tou.edu.kz/arm/storage/files/6a4fa8f9ab48f7.99658469.xlsx",
+   "via": "list2026",
+   "t": {
+    "B058": [
+     75,
+     null
+    ]
+   }
+  },
+  "989": {
+   "src": "https://tou.edu.kz/arm/storage/files/6a4fa8f9ab48f7.99658469.xlsx",
+   "via": "list2026",
+   "t": {
+    "01.03.04": [
+     50,
+     null
+    ],
+    "09.03.01": [
+     50,
+     null
+    ],
+    "24.05.03": [
      50,
      null
     ]
