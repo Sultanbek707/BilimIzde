@@ -69,11 +69,13 @@ const gcYear=(c,y)=>y===2025?GC[c]:(GY[c]||{})[y];
 /* Грант тарихы: әр жыл — жалпы конкурс (грант саны, Max, Min) және ауылдық квота (Max, Min). Белгісіз мән — «—». */
 const gcFull=(c,y)=>y===2026?(G26[c]?G26[c][1]:null):y===2025?(GC[c]?GC[c][0]:null):(((GY[c]||{})[y])||[])[0]??null;
 const muHtml=c=>{const d=PS[c]||{},g=d.gen||{},r=d.rural||{};
- const mm=(a)=>`<div class="mm"><span>Max: <b>${vv((a||[])[0])}</b></span><span>Min: <b>${vv((a||[])[1])}</b></span></div>`;
- const gen=YRS.map(y=>{const n=gcFull(c,y);return `<div class="hy"><h5>Жалпы конкурс: ${y}</h5>${mm(g[y])}<p class="hg">Грант саны: <b>${n==null?'—':fmt(n)}</b></p></div>`}).join('');
- const rur=YRS.map(y=>`<div class="hy"><h5>Ауылдық квота: ${y}</h5>${mm(r[y])}</div>`).join('');
+ /* Жыл бойынша жолдар: Min–Max және грант саны (2026-12-17) */
+ const bar=(a,k,lb)=>{const mx=(a||[])[0],mn=(a||[])[1],ok=mx!=null||mn!=null;
+  return `<div class="gh-c ${k}${ok?'':' na'}"><small class="gh-l">${lb}</small><span class="gh-v">${ok?`<b>${vv(mn)}</b><em>–</em><b>${vv(mx)}</b>`:'—'}</span></div>`};
+ const rows=[...YRS].reverse().map(y=>{const n=gcFull(c,y);return `<div class="gh-r"><b class="gh-y">${y}</b>${bar(g[y],'ge','Жалпы конкурс')}${bar(r[y],'ru','Ауылдық квота')}<div class="gh-n${n==null?' na':''}"><small class="gh-l">Грант саны</small><b>${n==null?'—':fmt(n)}</b></div></div>`}).join('');
+ const gen=`<div class="gh"><div class="gh-r gh-hd" aria-hidden="true"><span>Жыл</span><span>Жалпы конкурс</span><span>Ауылдық квота</span><span>Грант саны</span></div>${rows}</div>`;
  const any=YRS.some(y=>g[y]||r[y]);
- return `<details class="acc hist" open><summary>Грантқа өту балдары (Min/Max) және грант саны</summary><div class="ab"><div class="hgrid">${gen}</div><div class="hgrid">${rur}</div>
+ return `<details class="acc hist" open><summary>Грантқа өту балдары (Min/Max) және грант саны</summary><div class="ab">${gen}
  <p class="note"><span>Max — грантқа түскендердің ең жоғары балы, Min — ең төменгі балы (күндізгі толық оқу, республикалық тапсырыстың жалпы тізімі). 2026 жылғы балдар ҒЖБМ жариялаған «2026-2027 оқу жылына арналған білім беру гранты иегерлерінің тізімінен» есептелді. Грант саны — республикалық бюджеттен күндізгі толық оқуға жалпы конкурсқа бөлінген гранттар.</span> <span>${any?'2023–2025 жылдардың өту балдары әзірге енгізілмеген («—»).':'2026 жылғы жалпы конкурс тізімінде (күндізгі толық оқу) бұл топ кездеспейді: оның гранттары басқа тізімдерде (мысалы, колледж негізіндегі қысқартылған оқу немесе жеке квоталар). Сондықтан Max/Min көрсетілмеген.'}</span></p>
  <details class="acc sub"><summary>2025 және 2026 жылғы грант бөлінісі толығырақ</summary><div class="ab">${grantHtml(c)}</div></details></div></details>`};
 function renderUnis(d){
