@@ -136,7 +136,7 @@ def major_detail(m: dict) -> dict:
                           if k else None)(load("salaries"), load("salaries")["major_sector"].get(code)),
         "field": {"key": key, "name": f[0], "about": f[1], "career": f[2]} if f else None,
         "grants": {
-            "2025": {"full": g25[0], "reduced": g25[1], "quota": g25[2]} if g25 else None,
+            "2025": {"total": g25[2], "full": g25[0], "reduced": g25[1]} if g25 else None,
             "2026": {"total": g26[0], "full": g26[1], "reduced": g26[2]} if g26 else None,
             "other_years": load("grants_other_years").get(code),
         },

@@ -22,7 +22,7 @@
     ];
     const src = [
       [t3('Мамандықтар, пәндер, шектік балл', 'Специальности, предметы, пороговый балл', 'Majors, subjects, thresholds'), 'testcenter.kz, gov.kz', 'https://www.testcenter.kz'],
-      [t3('2025 және 2026 жылғы грант саны', 'Число грантов 2025 и 2026', '2025 and 2026 grant counts'), t3('ҒЖБМ бұйрықтары, univision.kz', 'Приказы МНВО, univision.kz', 'Ministry orders, univision.kz'), 'https://univision.kz'],
+      [t3('2023–2026 жылғы грант саны', 'Число грантов 2023–2026', '2023–2026 grant counts'), t3('ҒЖБМ бұйрықтары: №303 (2023), №589 (2024, 2025), №340 (2026)', 'Приказы МНВО: №303 (2023), №589 (2024, 2025), №340 (2026)', 'Ministry orders: No. 303 (2023), No. 589 (2024, 2025), No. 340 (2026)'), 'https://adilet.zan.kz/rus/docs/G26HN000340'],
       [t3('Университеттер және мамандықтары', 'Вузы и их программы', 'Universities and programs'), t3('ЕПВО тізілімі, ЖОО ресми сайттары', 'Реестр ЕПВО, сайты вузов', 'EPVO registry, university websites'), 'https://epvo.kz'],
       [t3('Жатақхана және әскери кафедра', 'Общежитие и военная кафедра', 'Dorms and military department'), t3('ЖОО ресми сайттары (әр бетте сілтеме)', 'Сайты вузов (ссылка на каждой странице)', 'University websites (link on each page)'), ''],
       [t3('QS рейтингі', 'Рейтинг QS', 'QS rankings'), 'topuniversities.com', 'https://www.topuniversities.com'],

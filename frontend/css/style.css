@@ -1839,3 +1839,13 @@ details.fold>summary::after{content:""!important;font-size:0!important}
  .gh-c .gh-l{display:block;font-size:13px;color:var(--mut)}
  .gh-v b{font-size:15px}
 }
+/* Грант саны кестесі (2023–2026): телефонда бұйрық нөмірі жыл ұяшығына көшеді, кесте көлденең жылжымайды */
+.xt-o{display:none}
+@media(max-width:760px){
+ .acc.sub .xt{width:100%;font-size:12.5px}
+ .acc.sub .xt tr>:nth-child(5){display:none}
+ .acc.sub .xt .xt-o{display:block;margin-top:3px;font-size:11px;color:var(--mut);text-decoration:underline}
+ .acc.sub .xt th,.acc.sub .xt td{padding:8px 5px}
+ .acc.sub .xt th{font-size:10.5px;line-height:1.2}
+ .acc.sub .xt td:first-child{font-size:12px}
+}
