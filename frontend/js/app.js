@@ -1,3 +1,5 @@
+/* Басты беттің толық тақырыбы (index.html-дегі) — Google осыны көреді, сондықтан қысқартылмайды */
+const HOME_T='BilimIzde (БілімІзде) — Қазақстанның барлық университеттері мен мамандықтар порталы';
 /* BilimIzde — негізгі логика. Мәліметтер серверден js/api.js арқылы жүктеледі. */
 
 
@@ -484,7 +486,7 @@ function route(){const dm=CUR.match(/^#\/(uni|major|foreign)\/([^/]+)(\/h)?/);le
  const pp=document.body.dataset.page;document.body.dataset.page=p;if(pp!==p&&(p==='search'||pp==='search'))filterData();
  SEC.forEach(([s,a])=>document.querySelector(s).hidden=!a.includes(p));
  document.querySelectorAll('nav a').forEach(a=>{const on=a.getAttribute('href')==='#/'+act;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
- document.title=(p==='detail'?(($('detBody').querySelector('h3')||{}).textContent||'')+' · ':p==='home'?'':PG[p]+' · ')+'BilimIzde';
+ document.title=(p==='detail'?(($('detBody').querySelector('h3')||{}).textContent||'')+' · ':p==='home'?'':PG[p]+' · ')+(p==='home'?HOME_T:'BilimIzde');
  if(p!=='search'&&!(dm&&dm[3]))scrollTo(0,0)}
 function chipRow(id,items,cur,set){$(id).innerHTML=[['','Барлығы'],...items].map(([v,l])=>`<button class="${v===cur?'on':''}" data-v="${v}">${l}</button>`).join('');$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;set(b.dataset.v);chipRow(id,items,b.dataset.v,set);filterData()}}
 S.mf='';S.uc='';
@@ -679,7 +681,8 @@ route();
 /* Басты беттегі фото 10 секунд сайын ауысады; әр беттің басында тақырыбына сай фото (Unsplash License) */
 (()=>{const hg=document.querySelector('.hero .wrap.hg');if(!hg)return;
 /* Басты бет слайдшоуы: әр ауысу әртүрлі эффектпен (шеңбер, қиғаш перде, ортадан ашылу, фокус, сырғу) */
-const S=[['hero-grads','_kd5cxwZOK4','Pang Yuhao','62% 30%'],['hs-lecture','RDBb3JUdOnc','Vitaly Gariev','50% 45%'],['hs-library','dsvJgiBJTOs','Will van Wingerden','50% 50%'],['hs-class','iQPr1XkF5F0','javier trueba','60% 40%'],['hs-board','NGxk5h3fVYQ','Vitaly Gariev','60% 40%'],['hs-caps','138SbPvRzaQ','Bernd Dittrich','50% 30%'],['hs-reading','PjpRF0LhBB8','Johan Mouchet','50% 55%'],['hs-blue','o9olH5LziVg','Bunly Hort','50% 40%'],['hs-campus','KYIZbdm2dsU','Owen Yin','50% 60%'],['hs-study','6RTM8EsD1T8','Kyle Gregory Devaras','60% 45%'],['hs-books','K6yl4glE65I','KANIKA PANT','50% 50%'],['hs-walk','YzXF_ZxH8MM','Meredith Spencer','50% 50%']];
+/* Фонда адам беті болмайды, тек білім тақырыбы (қолданушы талабы, 2026-12-18). Барлығы Unsplash License: [файл, unsplash id, автор, орны] */
+const S=[['hs-library','dsvJgiBJTOs','Will van Wingerden','50% 50%'],['hs-blue','o9olH5LziVg','Bunly Hort','50% 40%'],['hs-hall','F8t2VGnI47I','','50% 60%'],['hs-globe','eeGPD_ESYMA','','60% 45%'],['hs-room','_YQyZRGWOR4','','50% 50%'],['hs-books','K6yl4glE65I','KANIKA PANT','50% 50%'],['hs-campus','KYIZbdm2dsU','Owen Yin','50% 60%'],['hs-notebook','6e7F96dBlAA','','60% 60%'],['hs-desks','dFohf_GUZJ0','','50% 50%'],['hs-chairs','DknG_UtWXyA','','50% 60%']];
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,mob=matchMedia('(max-width:900px)').matches,src=s=>'/img/photos/'+s[0]+(mob?'-m':'')+'.webp',DUR=8000;
 const box=document.createElement('span');box.className='hs';box.setAttribute('aria-hidden','true');hg.append(box);
 const els=S.map(s=>{const i=document.createElement('i');i.style.backgroundPosition=s[3];box.append(i);return i});

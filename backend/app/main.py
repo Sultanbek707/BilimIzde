@@ -22,7 +22,7 @@ from pathlib import Path
 from typing import Optional
 
 from fastapi import BackgroundTasks, FastAPI, Header, HTTPException, Query, Request
-from fastapi.responses import HTMLResponse, PlainTextResponse, Response
+from fastapi.responses import HTMLResponse, PlainTextResponse, RedirectResponse, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.staticfiles import StaticFiles
@@ -34,6 +34,8 @@ BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
 FRONTEND_DIR = BASE_DIR.parent.parent / "frontend"
 SITE_URL = os.environ.get("BZ_SITE_URL", "").rstrip("/")
+# Сайт жаңа доменге көшкенде ескі мекенжайда (мысалы Render) қойылады: барлық бет сонда 301-бен бағытталады
+REDIRECT_TO = os.environ.get("BZ_REDIRECT_TO", "").strip().rstrip("/")
 
 ANTHROPIC_API_KEY = os.environ.get("ANTHROPIC_API_KEY", "").strip()
 AI_MODEL = os.environ.get("BZ_AI_MODEL", "claude-haiku-5-5")
@@ -188,7 +190,8 @@ ON_RENDER = bool(os.environ.get("RENDER"))  # Render бұл айнымалыны
 
 def client_ip(request: Request) -> str:
     """Клиент IP-і. X-Forwarded-For-дың бірінші мәнін клиент өзі жаза алады, сондықтан Render-де
-    Cloudflare қоятын CF-Connecting-IP алынады; басқа ортада прокси тақырыптарына сенбейміз."""
+    Cloudflare қоятын CF-Connecting-IP алынады. VPS-те nginx X-Forwarded-For-ды нақты IP-мен алмастырады,
+    ал uvicorn (--forwarded-allow-ips 127.0.0.1) оны тек nginx-тен қабылдап, request.client-ке жазады."""
     if ON_RENDER:
         ip = request.headers.get("cf-connecting-ip", "").strip()
         if not ip:
@@ -288,6 +291,16 @@ async def no_stale_frontend(request, call_next):
     if _is_https(request):
         resp.headers.setdefault("Strict-Transport-Security", "max-age=31536000")
     return resp
+
+
+@app.middleware("http")
+async def moved_redirect(request, call_next):
+    """BZ_REDIRECT_TO орнатылса, әр сұранысты жаңа мекенжайға тұрақты (301) бағыттайды — ескі сілтемелер мен
+    Google-дағы беттер жаңа доменге өтеді. /api/health бағытталмайды: хостингтің тексеруі өтуі үшін."""
+    if REDIRECT_TO and request.url.path != "/api/health":
+        q = request.url.query
+        return RedirectResponse(REDIRECT_TO + request.url.path + (f"?{q}" if q else ""), status_code=301)
+    return await call_next(request)
 
 
 db.init()
@@ -911,13 +924,14 @@ async def telegram_webhook(secret: str, request: Request, tasks: BackgroundTasks
 
 # --- SEO: іздеу жүйелеріне арналған беттер ---
 
-def _page(title: str, desc: str, body: str, app_link: str) -> HTMLResponse:
+def _page(title: str, desc: str, body: str, app_link: str, path: str) -> HTMLResponse:
     e = htmlmod.escape
-    canon = f'<link rel="canonical" href="{SITE_URL}{app_link}">' if SITE_URL else ""
+    # canonical — осы беттің өз мекенжайы (path). app_link — сайт ішіндегі #-сілтеме, ол бөлек бет емес
+    canon = f'<link rel="canonical" href="{SITE_URL}{path}"><meta property="og:url" content="{SITE_URL}{path}">' if SITE_URL else ""
     return HTMLResponse(f"""<!DOCTYPE html><html lang="kk"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)} · BilimIzde</title>
 <meta name="description" content="{e(desc)}">{canon}
-<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:type" content="website">
+<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:type" content="website"><meta property="og:site_name" content="BilimIzde · БілімІзде">
 <link rel="icon" href="/icon.svg"><link rel="manifest" href="/manifest.webmanifest">
 <style>body{{font-family:system-ui,sans-serif;max-width:760px;margin:40px auto;padding:0 18px;line-height:1.55;color:#1f2328}}a{{color:#b45309}}.btn{{display:inline-block;margin:18px 0;padding:12px 18px;border-radius:12px;background:#111;color:#fff;text-decoration:none}}li{{margin:3px 0}}</style>
 </head><body><p><a href="/">BilimIzde</a></p>{body}<a class="btn" href="/#{app_link}">Сайтта толық ашу →</a></body></html>""")
@@ -937,7 +951,7 @@ def seo_uni(code: str):
             f"<p>Грант балдары: {e(u['grantScore'])}. Оқу ақысы: {e(u['tuition'])}.</p>"
             f"<p>Жатақхана: {'бар' if ex.get('dorm') else 'нақтылау керек'}. Әскери кафедра: {mil}.</p>"
             + (f"<h2>Мамандықтар</h2><ul>{progs}</ul>" if progs else ""))
-    return _page(u["name"], f"{u['name']} ({u['city']}): ЖОО коды {u['code']}, грант балдары {u['grantScore']}, оқу ақысы, мамандықтар, жатақхана.", body, f"/uni/{code}")
+    return _page(u["name"], f"{u['name']} ({u['city']}): ЖОО коды {u['code']}, грант балдары {u['grantScore']}, оқу ақысы, мамандықтар, жатақхана.", body, f"/uni/{code}", f"/u/{u['code']}")
 
 
 @app.get("/m/{code}", include_in_schema=False)
@@ -950,7 +964,24 @@ def seo_major(code: str):
     li = "".join(f"<li>{x['code']} {e(x['name'])}, {e(x['city'])}</li>" for x in unis)
     body = (f"<h1>{m['code']} {e(m['name'])}</h1><p>Шектік бал: {m['grantScore']}. ҰБТ пәндері: {e(m.get('combo') or '—')}.</p>"
             + (f"<h2>Оқытатын университеттер ({len(unis)})</h2><ul>{li}</ul>" if li else ""))
-    return _page(f"{m['code']} {m['name']}", f"{m['code']} {m['name']}: шектік бал {m['grantScore']}, ҰБТ пәндері, грант саны және оқытатын {len(unis)} университет.", body, f"/major/{m['code']}")
+    return _page(f"{m['code']} {m['name']}", f"{m['code']} {m['name']}: шектік бал {m['grantScore']}, ҰБТ пәндері, грант саны және оқытатын {len(unis)} университет.", body, f"/major/{m['code']}", f"/m/{m['code']}")
+
+
+def home_html() -> str:
+    """Басты бет. BZ_SITE_URL белгілі болса, Google-ға негізгі мекенжайды (canonical) және сайт атауын байланыстыратын url-ді қосады."""
+    s = (FRONTEND_DIR / "index.html").read_text(encoding="utf-8")
+    if not SITE_URL:
+        return s
+    host = SITE_URL.split("://", 1)[-1]
+    s = s.replace("</title>", f'</title>\n<link rel="canonical" href="{SITE_URL}/"><meta property="og:url" content="{SITE_URL}/">', 1)
+    return s.replace('"alternateName":["БілімІзде","Білім Ізде"]',
+                     f'"url":"{SITE_URL}/","alternateName":["БілімІзде","Білім Ізде","{host}"]', 1)
+
+
+@app.api_route("/", methods=["GET", "HEAD"], include_in_schema=False)
+@app.api_route("/index.html", methods=["GET", "HEAD"], include_in_schema=False)
+def home():
+    return HTMLResponse(home_html())
 
 
 @app.get("/sitemap.xml", include_in_schema=False)

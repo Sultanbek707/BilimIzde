@@ -34,3 +34,5 @@ services:
         sync: false
       - key: ANTHROPIC_API_KEY      # AI кеңесшіге тіл моделі
         sync: false
+      - key: BZ_REDIRECT_TO         # сайт VPS-ке көшкен соң: https://bilimizde.kz — Render барлық бетті сонда бағыттайды
+        sync: false

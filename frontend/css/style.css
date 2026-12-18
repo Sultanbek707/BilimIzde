@@ -873,7 +873,7 @@ a.tp-r:hover{border-color:var(--mut);transform:translateY(-1px)}
 
 /* ===== Фото дизайн (2026-12) — суреттер: Unsplash License ===== */
 .hero .wrap.hg{background:#121014}
-.hero .wrap.hg::before{content:"";position:absolute;inset:0;z-index:-2;background:url(../img/photos/hero-grads.webp) 62% 30%/cover no-repeat;transform-origin:70% 20%;animation:bz-kb 26s ease-in-out infinite alternate}
+.hero .wrap.hg::before{content:"";position:absolute;inset:0;z-index:-2;background:url(../img/photos/hs-library.webp) 50% 50%/cover no-repeat;transform-origin:70% 20%;animation:bz-kb 26s ease-in-out infinite alternate}
 .hero .wrap.hg::after{inset:0;height:auto;opacity:1;background:linear-gradient(90deg,rgba(12,10,12,.93) 0%,rgba(12,10,12,.78) 34%,rgba(12,10,12,.25) 62%,rgba(12,10,12,.05) 100%),linear-gradient(0deg,rgba(12,10,12,.9) 0%,rgba(12,10,12,0) 45%)}
 @keyframes bz-kb{from{transform:scale(1)}to{transform:scale(1.09) translate(-1.5%,1%)}}
 @media(prefers-reduced-motion:reduce){.hero .wrap.hg::before{animation:none}}
@@ -913,7 +913,7 @@ a.tp-r:hover{border-color:var(--mut);transform:translateY(-1px)}
 @media(max-width:1180px){.pban{margin:32px 16px 8px}}
 
 @media(max-width:900px){
- .hero .wrap.hg::before{background-image:url(../img/photos/hero-grads-m.webp);background-position:60% 20%}
+ .hero .wrap.hg::before{background-image:url(../img/photos/hs-library-m.webp);background-position:50% 50%}
  .hero .wrap.hg::after{background:linear-gradient(0deg,rgba(12,10,12,.95) 0%,rgba(12,10,12,.82) 50%,rgba(12,10,12,.35) 80%,rgba(12,10,12,.2) 100%)}
  .hero .hr{align-items:stretch}
  .hq{max-width:none;flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px;scrollbar-width:none}

@@ -1,0 +1,7 @@
+[Unit]
+Description=BilimIzde: деректер қорының резервтік көшірмесі
+After=postgresql.service
+
+[Service]
+Type=oneshot
+ExecStart=/bin/bash /opt/bilimizde/deploy/backup.sh

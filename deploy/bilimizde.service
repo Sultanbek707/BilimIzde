@@ -1,0 +1,38 @@
+[Unit]
+Description=BilimIzde (FastAPI)
+After=network-online.target postgresql.service
+Wants=network-online.target postgresql.service
+
+[Service]
+User=bilimizde
+Group=bilimizde
+WorkingDirectory=/opt/bilimizde
+EnvironmentFile=/etc/bilimizde/env
+Environment=PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+# Тек ішкі адресте тыңдайды: сырттан тек nginx арқылы кіреді.
+# Прокси тақырыптарына тек nginx-тен (127.0.0.1) сенеді — клиент IP-і дұрыс анықталады.
+ExecStart=/opt/bilimizde/.venv/bin/uvicorn backend.app.main:app --host 127.0.0.1 --port 8000 --proxy-headers --forwarded-allow-ips 127.0.0.1 --no-server-header
+Restart=always
+RestartSec=3
+
+# Оқшаулау: сайт бағдарламасы жүйені өзгерте алмайды
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+RestrictSUIDSGID=true
+RestrictNamespaces=true
+RestrictRealtime=true
+LockPersonality=true
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+
+[Install]
+WantedBy=multi-user.target

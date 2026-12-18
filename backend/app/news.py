@@ -9,6 +9,7 @@ import datetime as dt
 import email.utils
 import html
 import json
+import os
 import re
 import tempfile
 import threading
@@ -22,7 +23,7 @@ TTL = 60 * 60          # 1 сағат
 TIMEOUT = 7
 MAX_ITEMS = 80
 CACHE_FILE = Path(tempfile.gettempdir()) / "bilimizde_news.json"
-UA = "Mozilla/5.0 (compatible; BilimIzdeNews/1.0; +https://bilimizde.onrender.com)"
+UA = f"Mozilla/5.0 (compatible; BilimIzdeNews/1.0; +{os.environ.get('BZ_SITE_URL', '').rstrip('/') or 'https://bilimizde.onrender.com'})"
 
 
 FEEDS = [  # тексерілген күні: 03.12.2026
