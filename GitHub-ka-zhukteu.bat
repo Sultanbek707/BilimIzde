@@ -2,8 +2,8 @@
 chcp 65001 >nul
 cd /d "%~dp0"
 echo BilimIzde: GitHub-qa zhukteu...
-git add -A
-git commit -m "Doktorantura beti, JOO shekti-otu baly, 50 shetel JOO"
+git add backend/app/data
+git commit -m "JOO shekti baldary zhanartyldy"
 echo GitHub-tagy ozgeristerdi alu...
 git pull --rebase --autostash
 git push
