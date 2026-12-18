@@ -164,13 +164,18 @@ function uniStatus(u){const a=([h,t])=>`<a href="${h}" target="_blank" rel="noop
  if(u.national)o.push((u.code==='037'?L3('Ерекше мәртебе','Особый статус','Special status'):L3('Ұлттық мәртебе','Национальный статус','National status'))+': '+a(u.national)+(/Жарлық/.test(u.national[1])?'':L3(' (Жарлық мәтіні әлі жарияланбаған)',' (текст Указа ещё не опубликован)',' (decree text not yet published)')));
  if(u.research)o.push(RES()+': '+a(u.research));
  return o.length?`<p class="usrc" translate="no">${o.join(' · ')}</p>`:''}
+/* Оқу ақысы: тек ЖОО-ның өз ресми бағасы, жылы мен дереккөзі қоса көрсетіледі */
+function uniFee(u){const f=u.fee,k=({ru:1,en:2})[window.BZ_LANG]||0;
+ const info=!f?L3('Бағаны ЖОО-ның ресми сайтынан растай алмадық. Қабылдау комиссиясынан нақтылаңыз.','Подтвердить цену по официальному сайту вуза не удалось. Уточните в приёмной комиссии.','We could not confirm the price on the university’s official website. Please ask the admissions office.')
+  :L3('1-курс, күндізгі бакалавриат, бір жылға. ','1 курс, очный бакалавриат, за год. ','First year, full-time bachelor’s, per year. ')+(f.year?L3(`${f.year.replace('-','–')} оқу жылы.`,`${f.year.replace('-','–')} учебный год.`,`${f.year.replace('-','–')} academic year.`):L3('Қай оқу жылына екені ЖОО құжатында жазылмаған.','В документе вуза учебный год не указан.','The university’s document does not state the academic year.'))+(f.note?' '+f.note[k]:'');
+ return `<div class="dbox full fee" translate="no"><span>${L3('Оқу ақысы','Стоимость обучения','Tuition')}</span><b>${u.tuition.replace(/ \(.*\)$/,'')}</b><small>${esc(info)}${f?` <a href="${esc(f.src)}" target="_blank" rel="noopener noreferrer">${L3('ресми дереккөз','официальный источник','official source')} ↗</a>`:''}</small></div>`}
 function openUni(c){
  const u=universities.find(x=>x.code===c);if(!u)return;
  const m=u.grantScore.match(/^(\d+)\s*-\s*(\d+)$/),site=SITES[c];
  const bar=m?`<div class="gbar" aria-hidden="true"><i style="left:${m[1]/140*100}%;width:${(m[2]-m[1])/140*100}%"></i></div><div class="gsc"><span>0</span><span>140</span></div>`:'';
  const link=site?`<a class="btn site" href="https://${site}" target="_blank" rel="noopener noreferrer">Ресми сайтқа өту: ${site} ↗</a>`:`<a class="btn site alt" href="https://www.google.com/search?q=${encodeURIComponent(u.name+' ресми сайт')}" target="_blank" rel="noopener noreferrer">Ресми сайтты іздеу ↗</a>`;
  $('dBody').innerHTML=`${lg(u)}<span class="code" style="margin-left:10px">ЖОО коды ${u.code}</span><h3 id="dName">${u.name}</h3><p class="meta">${u.type}, ${u.city}</p>
- <div class="dgrid ustat"><div class="dbox"><span>Мәртебесі</span><b>${esc(u.type||'—')}${u.research?`<em class="res">${RES()}</em>`:''}</b></div><div class="dbox"><span>Заңды нысаны</span><b>${u.form&&u.form!=='—'?esc(u.form):'Ресми тізімде көрсетілмеген'}</b></div><div class="dbox full"><span>Оқу ақысы</span><b>${u.tuition}</b></div></div>
+ <div class="dgrid ustat"><div class="dbox"><span>Мәртебесі</span><b>${esc(u.type||'—')}${u.research?`<em class="res">${RES()}</em>`:''}</b></div><div class="dbox"><span>Заңды нысаны</span><b>${u.form&&u.form!=='—'?esc(u.form):'Ресми тізімде көрсетілмеген'}</b></div>${uniFee(u)}</div>
  ${uniStatus(u)}<p class="usrc">${u.form&&u.form!=='—'?'Заңды нысаны: ҰТО-ның 2026–2027 мемлекеттік тапсырыс тізімі және ЕПВО ЖОО анықтамалығы':'Бұл ЖОО ҰТО тізімінде де, ЕПВО анықтамалығында да табылмады, сондықтан заңды нысаны тексерілмеді'} · <a href="https://testcenter.kz/?page_id=49662&lang=ru" target="_blank" rel="noopener noreferrer">testcenter.kz ↗</a> · <a href="https://epvo.kz/#/register/education_program" target="_blank" rel="noopener noreferrer">epvo.kz ↗</a></p>
  ${uniFacts(c)}${uniRank(c)}${uniPrograms(c)}
  <p class="note">Көрсетілген мәліметтер анықтамалық. Нақты шарттарды ЖОО-ның ресми сайтынан тексеріңіз.</p>${link}`;
@@ -247,7 +252,7 @@ const CITIES=[...new Set(universities.map(u=>u.city))];
 const S={score:null,lm:null,lu:null,flow:null};
 const mbox=()=>$('msgs');
 const num=s=>parseInt(String(s).replace(/\D/g,''));
-const tmin=u=>num(u.tuition.split('-')[0]),tmax=u=>num((u.tuition.split('-')[1]||u.tuition.split('-')[0]));
+const tmin=u=>u.fee.min,tmax=u=>u.fee.max||u.fee.min;
 const thr=m=>parseInt(m.grantScore);
 const sc=()=>S.score!=null?S.score:(v=>isNaN(v)||v<0||v>140?null:v)(parseInt($('score').value));
 const cm=m=>`<button class="ch" onclick="openMajor('${m.code}')">${m.code} ${esc(m.name.length>46?m.name.slice(0,44)+'…':m.name)} <i>${thr(m)}</i></button>`;
@@ -311,7 +316,8 @@ const fo=FOREIGN.find(f=>f.keys.some(k=>(q+' ').includes(k)));
  const sj=SUBJ.filter(([r])=>new RegExp(r).test(q)).map(x=>x[1]);
  if(sj.length&&(sj.length>1||/пан|предмет|комбинац|кажет|керек|тапсыр|сдава|кандай/.test(q))){const a=majors.filter(m=>sj.every(x=>(m.combo||'').includes(x))),s=sc(),ok=s!=null?a.filter(m=>thr(m)<=s):a;
   if(a.length)return{h:`<b>${sj.join(' + ')}</b> пәндері бар мамандықтар: <b>${a.length}</b>.${s!=null?` Балыңызға (${s}) сәйкес келетіні: <b>${ok.length}</b>.`:''}${chips(ok.length?ok:a,cm,12)}`,qr:['Мамандық таңдау тесті','Шектік балл туралы']}}
- if(/арзан|дешев|cheap|кымбат|дорог/.test(q)||(/окы ак|оку ак|бага|цена|стоим|стоит|кун/.test(q)&&!S.lu)){const exp=/кымбат|дорог/.test(q),c=cityOf(q),L=universities.filter(u=>!c||u.city===c).sort((a,b)=>exp?tmax(b)-tmax(a):tmin(a)-tmin(b)).slice(0,6);
+ if(/арзан|дешев|cheap|кымбат|дорог/.test(q)||(/окы ак|оку ак|бага|цена|стоим|стоит|кун/.test(q)&&!S.lu)){const exp=/кымбат|дорог/.test(q),c=cityOf(q),L=universities.filter(u=>u.fee&&(!c||u.city===c||u.city_kk===c)).sort((a,b)=>exp?tmax(b)-tmax(a):tmin(a)-tmin(b)).slice(0,6);
+  if(!L.length)return{h:L3(`${c}: ресми расталған оқу ақысы бар ЖОО жоқ.`,`${c}: нет вузов с подтверждённой стоимостью.`,`${c}: no universities with a confirmed tuition fee.`)};
   return{h:`${c?c+' қаласында ':''}${exp?'ең қымбат':'ең арзан'} ЖОО-лар:<br>${L.map(u=>`• <b>${esc(u.name)}</b>: ${u.tuition}`).join('<br>')}${chips(L,cu,6)}`}}
  const c=cityOf(q);
  if(c&&/жоо|унив|вуз|институт|академ|окуорын|кайда|кандай|список|тізім|бар|институты|в |да |де |та |те /.test(q+' ')&&(bestU(q.split(nz(c)).join(' '))[0]||{s:0}).s<3){const L=universities.filter(u=>u.city===c);

@@ -45,11 +45,25 @@ MIN_SCORE, MAX_SCORE = 0, 140
 
 # ---------------- Мәліметтер ----------------
 
+def fee_text(fee: Optional[dict]) -> str:
+    """Оқу ақысы: тек ЖОО-ның өз ресми құжатынан (universities.json, fee). Табылмаса — «Расталмады»."""
+    if not fee:
+        return "Расталмады"
+    num = lambda n: f"{n:,}".replace(",", " ")
+    lo, hi = fee["min"], fee["max"]
+    s = f"{num(lo)} ₸-ден бастап" if hi is None else f"{num(lo)} ₸" if lo == hi else f"{num(lo)} – {num(hi)} ₸"
+    return s + (f" ({fee['year'].replace('-', '–')})" if fee["year"] else "")
+
+
 @lru_cache
 def load(name: str):
     try:
         with open(DATA_DIR / f"{name}.json", encoding="utf-8") as f:
-            return json.load(f)
+            data = json.load(f)
+        if name == "universities":
+            for u in data:
+                u["tuition"] = fee_text(u.get("fee"))
+        return data
     except (json.JSONDecodeError, FileNotFoundError):
         if name == "uni_thresholds":  # қолмен өзгертілген файлда қате болса, сайт бұзылмасын
             return {"unis": {}}

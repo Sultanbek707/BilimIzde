@@ -225,3 +225,29 @@ def test_logos_and_statuses():
         assert (u["type"] != "Ұлттық ЖОО") or u.get("national"), u["code"]
         for k in ("national", "research"):
             assert k not in u or (u[k][0].startswith("https://") and u[k][1]), u["code"]
+
+
+def test_fees_are_official_and_sourced():
+    """Әр оқу ақысы: ЖОО-ның ресми сайтына (не сол сайт сілтеме берген файлға) апарады, жылы белгілі не «көрсетілмеген»."""
+    linked = {"021", "034", "041", "053", "302", "526"}  # сайт өзі сілтеме берген Drive/Calameo файлдары
+    # ресми сайттың өзі сілтеме беретін екінші домендері
+    own = {"007": "abaiuniversity.edu.kz", "042": "shakarim.university", "043": "dulaty.kz", "122": "keu.kz", "185": "aiu.kz"}
+    sites = main.load("sites")
+    with_fee = 0
+    for u in main.universities():
+        f = u.get("fee")
+        if not f:
+            assert u["tuition"] == "Расталмады"
+            continue
+        with_fee += 1
+        host = f["src"].split("/")[2]
+        assert f["src"].startswith("https://") and " " not in f["src"], u["code"]
+        assert f["year"] in ("2025-2026", "2026-2027", None), u["code"]
+        assert 300_000 <= f["min"] <= (f["max"] or f["min"]) <= 7_000_000, u["code"]
+        assert len(f.get("note", [1, 2, 3])) == 3
+        if u["code"] in linked:
+            assert host in ("drive.google.com", "www.calameo.com"), u["code"]
+        else:
+            base = lambda h: ".".join(h.removeprefix("www.").split(".")[-3 if h.endswith(".edu.kz") else -2:])
+            assert base(host) in (base(sites.get(u["code"], "-")), own.get(u["code"])), (u["code"], host, sites.get(u["code"]))
+    assert with_fee >= 70
