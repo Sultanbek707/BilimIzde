@@ -2,6 +2,7 @@
 import json
 import os
 import tempfile
+import time
 from pathlib import Path
 
 os.environ["BZ_DB_PATH"] = str(Path(tempfile.mkdtemp()) / "test.db")
@@ -193,3 +194,34 @@ def test_security_headers():
         assert r.headers["x-content-type-options"] == "nosniff"
         assert "frame-ancestors 'none'" in r.headers["content-security-policy"]
     assert "strict-transport-security" in c.get("/api/health", headers={"x-forwarded-proto": "https"}).headers
+
+
+def _n(title, days, link):
+    return {"title": title, "link": "https://example.test/" + link, "source": "S", "ts": int(time.time() - days * 86400)}
+
+
+def test_news_stay_one_month(monkeypatch):
+    got = news.merge([_n("Гранты студентам", 29, "a"), _n("Гранты вузам", 31, "b"), _n("Авария на магистралей", 1, "c")],
+                     [_n("Гранты студентам", 29, "a"), _n("Новый вуз открыт", 1, "d")])
+    assert [x["link"][-1] for x in got] == ["d", "a"]
+    # сервер қайта қосылып, арналар бос қайтса да, базадағы жаңалық қалады
+    main.db.news_save(got, int(time.time()) - 30 * 86400)
+    monkeypatch.setattr(news, "_fetch", lambda url: (_ for _ in ()).throw(OSError()))
+    monkeypatch.setattr(news, "_cache", {"t": 0.0, "items": [], "status": {}})
+    monkeypatch.setattr(news, "_restored", False)
+    news._refresh()
+    assert {x["link"] for x in got} <= {x["link"] for x in news.get_news()["items"]}
+    main.db.news_save([], int(time.time()) - 10 * 86400)
+    left = {x["link"] for x in main.db.news_load()}
+    assert got[0]["link"] in left and got[1]["link"] not in left
+
+
+def test_logos_and_statuses():
+    root = Path(main.__file__).resolve().parents[2]
+    logos = main.load("logos")
+    missing = [v for v in logos.values() if v.startswith("/") and not (root / "frontend" / v.lstrip("/")).exists()]
+    assert not missing
+    for u in main.universities():
+        assert (u["type"] != "Ұлттық ЖОО") or u.get("national"), u["code"]
+        for k in ("national", "research"):
+            assert k not in u or (u[k][0].startswith("https://") and u[k][1]), u["code"]

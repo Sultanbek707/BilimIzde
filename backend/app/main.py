@@ -304,6 +304,8 @@ async def moved_redirect(request, call_next):
 
 
 db.init()
+newsmod.load_saved = db.news_load
+newsmod.save_items = lambda items: db.news_save(items, int(time.time()) - newsmod.KEEP_DAYS * 86400)
 
 
 @app.get("/api/health", tags=["Жүйе"])

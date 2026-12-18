@@ -1849,3 +1849,7 @@ details.fold>summary::after{content:""!important;font-size:0!important}
  .acc.sub .xt th{font-size:10.5px;line-height:1.2}
  .acc.sub .xt td:first-child{font-size:12px}
 }
+/* Зерттеу университеті мәртебесі */
+.ustat .res{display:block;font-style:normal;font-size:13px;font-weight:600;color:var(--acc,#e6b450);margin-top:3px}
+.usrc+.usrc{margin-top:4px}
+@media(max-width:640px){#uniList .lc-u .lc-tg{flex-wrap:wrap;overflow:visible}#uniList .lc-u .lc-tg .res{flex:none;max-width:none}}

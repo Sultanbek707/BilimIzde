@@ -85,7 +85,7 @@ const muHtml=c=>{const d=PS[c]||{},g=d.gen||{},r=d.rural||{};
  <details class="acc sub"><summary>${L3('Грант саны толығырақ: 2023–2026, ресми бұйрықтар','Подробнее о числе грантов: 2023–2026, официальные приказы','Grant numbers in detail: 2023–2026, official orders')}</summary><div class="ab">${grantHtml(c)}</div></details></div></details>`};
 function renderUnis(d){
  $('uCount').textContent=d.length+' ЖОО · толық ақпарат үшін басыңыз';
- $('uniList').innerHTML=d.length?d.map((u,i)=>`<div class="lc lc-u" style="--i:${Math.min(i,14)}" role="button" tabindex="0" aria-label="${u.name}: толық ақпарат" onclick="openUni('${u.code}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openUni('${u.code}')}"><span class="lc-b logo">${lg(u)}</span><span class="lc-cd">${u.code}</span><div class="lc-m"><h3>${u.name}</h3><div class="lc-tg"><span class="ct"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10" r="2.4"/></svg>${u.city}</span><span>${u.type}</span></div></div><span class="lc-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></div>`).join(''):'<div class="empty">Ештеңе табылмады. Басқа код немесе қала атауын енгізіңіз.</div>';
+ $('uniList').innerHTML=d.length?d.map((u,i)=>`<div class="lc lc-u" style="--i:${Math.min(i,14)}" role="button" tabindex="0" aria-label="${u.name}: толық ақпарат" onclick="openUni('${u.code}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openUni('${u.code}')}"><span class="lc-b logo">${lg(u)}</span><span class="lc-cd">${u.code}</span><div class="lc-m"><h3>${u.name}</h3><div class="lc-tg"><span class="ct"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10" r="2.4"/></svg>${u.city}</span><span>${u.type}</span>${u.research?`<span class="res">${RES()}</span>`:''}</div></div><span class="lc-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></div>`).join(''):'<div class="empty">Ештеңе табылмады. Басқа код немесе қала атауын енгізіңіз.</div>';
 }
 
 /* ===== ЖОО: жатақхана, әскери кафедра, мамандықтар (ЕПВО тізілімі) ===== */
@@ -157,14 +157,21 @@ document.addEventListener('change',e=>{const sec=e.target.closest&&e.target.clos
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.ofx-more');if(!b)return;const sec=b.closest('.ofx');OFS[sec.dataset.code].n=999;offDraw(sec)});
 /* Бет салынған соң тізімді толтыру */
 new MutationObserver(()=>document.querySelectorAll('.ofx:not([data-ok])').forEach(s=>{s.dataset.ok=1;offDraw(s)})).observe(document.body,{childList:true,subtree:true});
+/* Ресми мәртебе: ұлттық (Президент Жарлығы) және зерттеу университеті (Үкімет қаулысы) */
+const RES=()=>L3('Зерттеу университеті','Исследовательский университет','Research university');
+const stT=s=>L3(s,s.replace('Президент шешімі, 2026 жылғы маусым','решение Президента, июнь 2026').replace('Президент шешімі','решение Президента').replace('Жарлық','Указ').replace('қаулы','постановление'),s.replace('Президент шешімі, 2026 жылғы маусым','President’s decision, June 2026').replace('Президент шешімі','President’s decision').replace('Жарлық','Decree').replace('қаулы','Resolution'));
+function uniStatus(u){const a=([h,t])=>`<a href="${h}" target="_blank" rel="noopener noreferrer">${esc(stT(t))} ↗</a>`,o=[];
+ if(u.national)o.push((u.code==='037'?L3('Ерекше мәртебе','Особый статус','Special status'):L3('Ұлттық мәртебе','Национальный статус','National status'))+': '+a(u.national)+(/Жарлық/.test(u.national[1])?'':L3(' (Жарлық мәтіні әлі жарияланбаған)',' (текст Указа ещё не опубликован)',' (decree text not yet published)')));
+ if(u.research)o.push(RES()+': '+a(u.research));
+ return o.length?`<p class="usrc" translate="no">${o.join(' · ')}</p>`:''}
 function openUni(c){
  const u=universities.find(x=>x.code===c);if(!u)return;
  const m=u.grantScore.match(/^(\d+)\s*-\s*(\d+)$/),site=SITES[c];
  const bar=m?`<div class="gbar" aria-hidden="true"><i style="left:${m[1]/140*100}%;width:${(m[2]-m[1])/140*100}%"></i></div><div class="gsc"><span>0</span><span>140</span></div>`:'';
  const link=site?`<a class="btn site" href="https://${site}" target="_blank" rel="noopener noreferrer">Ресми сайтқа өту: ${site} ↗</a>`:`<a class="btn site alt" href="https://www.google.com/search?q=${encodeURIComponent(u.name+' ресми сайт')}" target="_blank" rel="noopener noreferrer">Ресми сайтты іздеу ↗</a>`;
  $('dBody').innerHTML=`${lg(u)}<span class="code" style="margin-left:10px">ЖОО коды ${u.code}</span><h3 id="dName">${u.name}</h3><p class="meta">${u.type}, ${u.city}</p>
- <div class="dgrid ustat"><div class="dbox"><span>Мәртебесі</span><b>${esc(u.type||'—')}</b></div><div class="dbox"><span>Заңды нысаны</span><b>${u.form&&u.form!=='—'?esc(u.form):'Ресми тізімде көрсетілмеген'}</b></div><div class="dbox full"><span>Оқу ақысы</span><b>${u.tuition}</b></div></div>
- <p class="usrc">${u.form&&u.form!=='—'?'Заңды нысаны: ҰТО-ның 2026–2027 мемлекеттік тапсырыс тізімі және ЕПВО ЖОО анықтамалығы':'Бұл ЖОО ҰТО тізімінде де, ЕПВО анықтамалығында да табылмады, сондықтан заңды нысаны тексерілмеді'} · <a href="https://testcenter.kz/?page_id=49662&lang=ru" target="_blank" rel="noopener noreferrer">testcenter.kz ↗</a> · <a href="https://epvo.kz/#/register/education_program" target="_blank" rel="noopener noreferrer">epvo.kz ↗</a></p>
+ <div class="dgrid ustat"><div class="dbox"><span>Мәртебесі</span><b>${esc(u.type||'—')}${u.research?`<em class="res">${RES()}</em>`:''}</b></div><div class="dbox"><span>Заңды нысаны</span><b>${u.form&&u.form!=='—'?esc(u.form):'Ресми тізімде көрсетілмеген'}</b></div><div class="dbox full"><span>Оқу ақысы</span><b>${u.tuition}</b></div></div>
+ ${uniStatus(u)}<p class="usrc">${u.form&&u.form!=='—'?'Заңды нысаны: ҰТО-ның 2026–2027 мемлекеттік тапсырыс тізімі және ЕПВО ЖОО анықтамалығы':'Бұл ЖОО ҰТО тізімінде де, ЕПВО анықтамалығында да табылмады, сондықтан заңды нысаны тексерілмеді'} · <a href="https://testcenter.kz/?page_id=49662&lang=ru" target="_blank" rel="noopener noreferrer">testcenter.kz ↗</a> · <a href="https://epvo.kz/#/register/education_program" target="_blank" rel="noopener noreferrer">epvo.kz ↗</a></p>
  ${uniFacts(c)}${uniRank(c)}${uniPrograms(c)}
  <p class="note">Көрсетілген мәліметтер анықтамалық. Нақты шарттарды ЖОО-ның ресми сайтынан тексеріңіз.</p>${link}`;
  $('uniDlg').showModal();
@@ -200,7 +207,7 @@ function filterData(){
  /* Шетел ЖОО сүзгісі: жылдық оқу ақысы (USD), шетелдіктерге need-blind көмек, арзаннан реттеу */
  if(!srch){if(S.fb)fl=fl.filter(f=>typeof f.usd==='number'&&f.usd<=S.fb);if(S.fn)fl=fl.filter(f=>/need-blind/i.test(f.aid||''));if(S.fs==='cheap')fl=[...fl].sort((a,b)=>(typeof a.usd==='number'?a.usd:1e9)-(typeof b.usd==='number'?b.usd:1e9))}
  renderForeign(fl)}
- renderUnis(universities.filter(u=>(srch||!S.uc||u.city===S.uc)&&(!ut||u.type===ut)&&(u.name.toLowerCase().includes(qu)||u.code.includes(qu)||u.city.toLowerCase().includes(qu))));
+ renderUnis(universities.filter(u=>(srch||!S.uc||u.city===S.uc)&&(!ut||(ut==='research'?!!u.research:u.type===ut))&&(u.name.toLowerCase().includes(qu)||u.code.includes(qu)||u.city.toLowerCase().includes(qu))));
 }
 function hint(v){$('q').value=v;filterData();go('#/search')}
 function calc(){
@@ -491,7 +498,7 @@ function route(){const dm=CUR.match(/^#\/(uni|major|foreign)\/([^/]+)(\/h)?/);le
 function chipRow(id,items,cur,set){$(id).innerHTML=[['','Барлығы'],...items].map(([v,l])=>`<button class="${v===cur?'on':''}" data-v="${v}">${l}</button>`).join('');$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;set(b.dataset.v);chipRow(id,items,b.dataset.v,set);filterData()}}
 S.mf='';S.uc='';
 ['mQ','uQ','fQ','uT'].forEach(id=>{const e=$(id);if(e)e[id==='uT'?'onchange':'oninput']=filterData});
-(()=>{const T=[...new Set(universities.map(u=>u.type).filter(Boolean))].sort();$('uT').insertAdjacentHTML('beforeend',T.map(t=>`<option>${t}</option>`).join(''))})();
+(()=>{const T=[...new Set(universities.map(u=>u.type).filter(Boolean))].sort();$('uT').insertAdjacentHTML('beforeend',T.map(t=>`<option>${t}</option>`).join('')+`<option value="research">${RES()}</option>`)})();
 chipRow('uChips',Object.entries(universities.reduce((a,u)=>(a[u.city]=(a[u.city]||0)+1,a),{})).sort((a,b)=>b[1]-a[1]).slice(0,8).map(x=>[x[0],x[0]]),'',v=>S.uc=v);
 $('tM').textContent=majors.length;$('tU').textContent=universities.length;$('tF').textContent=FOREIGN.length;
 const _hc=()=>{CUR=location.hash||'#/';route()};addEventListener('hashchange',_hc);addEventListener('popstate',_hc);route();

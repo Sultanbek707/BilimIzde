@@ -2,6 +2,10 @@
 
 Тек тақырып, дереккөз атауы, күн және түпнұсқаға сілтеме сақталады —
 мақала мәтіні көшірілмейді.
+
+Әр жаңалық бетте KEEP_DAYS күн тұрады. RSS арналары тек соңғы 1–2 күнді береді, сондықтан жиналған
+жаңалықтар сақталады: базада (VPS) және репозиторийдің news-data тармағында (Render дискі әр іске
+қосылғанда тазарады; .github/workflows/news.yml). Бұл файл тек стандартты кітапхананы қолданады.
 """
 from __future__ import annotations
 
@@ -21,7 +25,11 @@ from pathlib import Path
 
 TTL = 60 * 60          # 1 сағат
 TIMEOUT = 7
-MAX_ITEMS = 80
+KEEP_DAYS = 30         # жаңалық бетте бір ай тұрады
+MAX_ITEMS = 600
+SEED_FILE = Path(__file__).resolve().parent / "data" / "news_seed.json"
+SNAPSHOT_URL = os.environ.get("BZ_NEWS_SNAPSHOT",
+                              "https://raw.githubusercontent.com/Sultanbek707/BilimIzde/news-data/news.json")
 CACHE_FILE = Path(tempfile.gettempdir()) / "bilimizde_news.json"
 UA = f"Mozilla/5.0 (compatible; BilimIzdeNews/1.0; +{os.environ.get('BZ_SITE_URL', '').rstrip('/') or 'https://bilimizde.onrender.com'})"
 
@@ -34,13 +42,15 @@ FEEDS = [  # тексерілген күні: 03.12.2026
     ("inbusiness", "https://inbusiness.kz/ru/rss"),
     ("stan", "https://stan.kz/feed/"),
     ("orda", "https://orda.kz/feed/"),
+    ("24kz", "https://24.kz/ru/news/social?format=feed"),
+    ("tengri", "https://tengrinews.kz/news.rss"),
 ]
 NAMES = {"inform-ru": "Kazinform", "egemen": "Egemen Qazaqstan", "nur": "NUR.KZ", "24kz": "24.kz",
-         "inbusiness": "Inbusiness.kz", "stan": "Stan.kz", "orda": "Orda.kz"}
+         "inbusiness": "Inbusiness.kz", "stan": "Stan.kz", "orda": "Orda.kz", "tengri": "Tengrinews.kz"}
 
 # Аббревиатуралар — бас әріппен, бөлек сөз ретінде ғана («Президент» ішіндегі «ент» емес)
 ABBR = r"\b(?:Болашак\w*|Болашақ\w*|ЕНТ|ҰБТ|ЖОО|ВУЗ\w*|МНВО|ҒЖБМ|НЦТ|ҰТО|КТ)\b"
-WORDS = (r"\b(?:грант\w*|вуз\w*|универси\w*|абитуриент\w*|талапкер\w*|студент\w*|магистр\w*|докторант\w*|"
+WORDS = (r"\b(?:грант\w*|вуз\w*|универси\w*|абитуриент\w*|талапкер\w*|студент\w*|магистр(?!ал)\w*|докторант\w*|"
          r"бакалавр\w*|стипенди\w*|шәкіртақы\w*|высше\w* образовани\w*|жоғары білім\w*|Минобрнауки|"
          r"Министерств\w* науки и высшего|Ғылым және жоғары|Наццентр\w*|Национальн\w* центр\w* тестировани\w*|"
          r"Ұлттық тестілеу|поступлени\w*|оқуға түс\w*|ауылдық квот\w*|сельск\w* квот\w*|"
@@ -111,9 +121,56 @@ def _lang(t: str) -> str:
     return "kk" if re.search(r"[әғқңөұүһі]", t, re.I) else "ru"
 
 
+def _fresh(x: dict, now: float) -> bool:
+    """Тақырыбы сайтқа сай және бір айдан ескі емес."""
+    ts = x.get("ts") or 0
+    return (str(x.get("link", "")).startswith("http") and bool(x.get("title")) and now - KEEP_DAYS * 86400 < ts < now + 86400
+            and _keep(x["title"]) and not DROP.search(x["title"]))
+
+
+def merge(*lists) -> list[dict]:
+    """Тізімдерді қосады: қайталанған, ескірген және сай емес жаңалықтар түсіп қалады; жаңасы жоғарыда."""
+    now, seen, out = time.time(), set(), []
+    for x in (i for lst in lists for i in lst):
+        if not _fresh(x, now):
+            continue
+        k = _norm(x["title"])
+        if k in seen or x["link"] in seen:
+            continue
+        seen.update((k, x["link"]))
+        out.append({"title": x["title"], "link": x["link"], "source": x.get("source", ""), "ts": int(x["ts"]),
+                    "tags": [t for t, rx in TAGS if rx.search(x["title"])] or ["uni"], "lang": _lang(x["title"])})
+    out.sort(key=lambda x: x["ts"], reverse=True)
+    return out[:MAX_ITEMS]
+
+
+# Базамен байланысты main.py орнатады; GitHub Actions ішінде база жоқ
+load_saved = lambda: []          # noqa: E731
+save_items = lambda items: None  # noqa: E731
+_restored = False
+
+
+def _json_items(raw) -> list[dict]:
+    d = json.loads(raw)
+    return [x for x in (d.get("items") if isinstance(d, dict) else d) or [] if isinstance(x, dict)]
+
+
+def restore() -> list[dict]:
+    """Бұрын жиналған жаңалықтар: база, news-data тармағы және бастапқы тізім."""
+    out = []
+    for get in (load_saved, lambda: _json_items(_fetch(SNAPSHOT_URL)) if SNAPSHOT_URL else [],
+                lambda: _json_items(SEED_FILE.read_text(encoding="utf-8"))):
+        try:
+            out += get()
+        except Exception:  # бірі қолжетімсіз болса, қалғаны жеткілікті
+            continue
+    return out
+
+
 def _refresh() -> None:
-    items, status, seen = [], {}, set()
-    now = time.time()
+    global _restored
+    status = {}
+
     def one(f):
         name, url = f
         try:
@@ -121,33 +178,22 @@ def _refresh() -> None:
         except Exception as e:  # дереккөз істемесе — өткізіп жібереміз
             return name, [], "err: " + type(e).__name__
 
-    with ThreadPoolExecutor(max_workers=len(FEEDS)) as ex:
+    with ThreadPoolExecutor(max_workers=len(FEEDS) + 1) as ex:
+        old = ex.submit(restore) if not _restored else None
         results = list(ex.map(one, FEEDS))
+        saved = old.result() if old else []
     for name, got, err in results:
-        status[name] = err or len(got)
-        for x in got:
-            if not _keep(x["title"]) or DROP.search(x["title"]):
-                continue
-            if x["ts"] and now - x["ts"] > 45 * 86400:
-                continue
-            k = _norm(x["title"])
-            if k in seen or x["link"] in seen:
-                continue
-            seen.update((k, x["link"]))
-            x["tags"] = [t for t, rx in TAGS if rx.search(x["title"])] or ["uni"]
-            x["lang"] = _lang(x["title"])
-            items.append(x)
-    for x in _cache["items"]:  # бұрынғы жиналғандарды да сақтаймыз
-        if x["link"] in seen or _norm(x["title"]) in seen:
-            continue
-        if not _keep(x["title"]) or DROP.search(x["title"]) or (x["ts"] and now - x["ts"] > 45 * 86400):
-            continue
-        seen.update((_norm(x["title"]), x["link"]))
-        items.append(x)
-    items.sort(key=lambda x: x["ts"], reverse=True)
-    items = items[:MAX_ITEMS]
+        status[name + "-2" if name in status else name] = err or len(got)
+    now = time.time()
+    items = merge(*(got for _, got, _ in results), _cache["items"], saved)
+    _restored = True
     if items:
-        _cache.update(t=now, items=items, status=status)
+        fed = any(got for _, got, _ in results)
+        _cache.update(t=now if fed else now - TTL + 600, items=items, status=status)
+        try:
+            save_items(items)
+        except Exception:
+            pass
         try:
             CACHE_FILE.write_text(json.dumps({"t": now, "items": items}, ensure_ascii=False), encoding="utf-8")
         except Exception:
@@ -173,4 +219,6 @@ def get_news() -> dict:
             threading.Thread(target=job, daemon=True).start()  # ескісін бірден береміз
         else:
             job()
-    return {"updated": int(_cache["t"]), "items": _cache["items"], "status": _cache["status"]}
+    old = time.time() - KEEP_DAYS * 86400
+    return {"updated": int(_cache["t"]), "items": [x for x in _cache["items"] if x["ts"] > old], "status": _cache["status"],
+            "keep_days": KEEP_DAYS}

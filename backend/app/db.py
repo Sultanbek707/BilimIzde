@@ -60,6 +60,12 @@ SCHEMA = [
         lang TEXT
     )""",
     "CREATE INDEX IF NOT EXISTS events_day ON events (day)",
+    """CREATE TABLE IF NOT EXISTS news (
+        link TEXT PRIMARY KEY,
+        title TEXT NOT NULL,
+        source TEXT,
+        ts INTEGER NOT NULL
+    )""",
 ]
 
 
@@ -103,6 +109,19 @@ def execute(q: str, params: tuple = ()) -> int | None:
             row = cur.fetchone()
             return (row["id"] if isinstance(row, dict) else row[0]) if row else None
         return None
+
+
+def news_load() -> list[dict]:
+    return query("SELECT link, title, source, ts FROM news")
+
+
+def news_save(items: list[dict], oldest: int) -> None:
+    """Жаңа жаңалықтарды қосады, мерзімі өткенін өшіреді."""
+    with connect() as con:
+        for x in items:
+            con.execute(_sql("INSERT INTO news (link, title, source, ts) VALUES (?, ?, ?, ?) ON CONFLICT (link) DO NOTHING"),
+                        (x["link"], x["title"], x["source"], x["ts"]))
+        con.execute(_sql("DELETE FROM news WHERE ts < ?"), (oldest,))
 
 
 def init() -> None:
