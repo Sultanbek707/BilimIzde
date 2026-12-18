@@ -30,7 +30,7 @@
  "041": "https://smu.edu.kz/wp-content/uploads/2025/06/new-smu-favicon-152x152-1.png",
  "042": "https://shakarim.university/logo-192x192.png",
  "043": "https://dulaty.edu.kz/images/faviconlogo-verticallogo.png",
- "045": "https://auezov.edu.kz/assets/img/apple-touch-icon.png",
+ "045": "/img/logos/045.webp",
  "053": "https://atu.edu.kz/templates/release/images/favicon.png",
  "057": "https://energo.university/static/energo-favicon/apple-touch-icon.png",
  "079": "https://cu.edu.kz/wp-content/uploads/2022/03/cropped-Logotip-CU-3-192x192.png",
@@ -115,5 +115,6 @@
  "543": "/img/logos/543.webp",
  "545": "/img/logos/545.webp",
  "979": "/img/logos/979.webp",
- "989": "/img/logos/989.webp"
+ "989": "/img/logos/989.webp",
+ "200": "/img/logos/200.webp"
 }
