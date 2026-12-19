@@ -28,7 +28,7 @@ from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from . import adminauth, auth, db, news as newsmod, telegram_bot
+from . import adminauth, auth, db, news as newsmod, overrides, telegram_bot
 
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
@@ -337,7 +337,8 @@ def bootstrap(lang: str = "kk"):
     out = {n: load(n) for n in names}
     if lang in ("ru", "en"):
         out["foreign_i18n"] = {k: v.get(lang) for k, v in load("foreign_i18n").items()}
-    return {**out, "ai_enabled": bool(ANTHROPIC_API_KEY), "club_count": club_count()}
+    return {**out, "ai_enabled": bool(ANTHROPIC_API_KEY), "club_count": club_count(),
+            "notice": overrides.notice_active(_today_kz())}
 
 
 @app.get("/api/salaries", tags=["Деректер"])
@@ -724,9 +725,11 @@ def admin_login(body: AdminLogin, request: Request):
     if not adminauth.device_allowed(dev):
         raise HTTPException(403, "Бұл құрылғыға рұқсат жоқ")
     if not adminauth.check_login(body.username, body.password):
+        overrides.record("Кіру сәтсіз: логин не құпиясөз қате", "құрылғы " + adminauth.device_code(dev))
         raise HTTPException(401, "Логин немесе құпиясөз қате")
     resp = Response(status_code=204)
     _set_cookie(resp, request, adminauth.SESSION_COOKIE, adminauth.make_session(dev), adminauth.SESSION_TTL)
+    overrides.record("Панельге кірді", "құрылғы " + adminauth.device_code(dev))
     return resp
 
 
@@ -757,6 +760,7 @@ def admin_post_del(kind: str, pid: int, request: Request):
         db.execute("DELETE FROM uni_posts WHERE id = ? OR parent_id = ?", (pid, pid))
     else:
         raise HTTPException(404)
+    overrides.record("Пікір өшірілді", ("клуб" if kind == "club" else "ЖОО беті") + f" №{pid}")
     return Response(status_code=204)
 
 
@@ -877,6 +881,7 @@ def admin_users(request: Request,
 def admin_users_csv(request: Request):
     """Қолданушылар тізімі CSV файл ретінде (Excel ашады)."""
     require_admin(request)
+    overrides.record("Қолданушылар тізімі жүктелді (CSV)")
     import csv
     import io
     buf = io.StringIO()
@@ -920,7 +925,150 @@ def admin_user_del(uid: str, request: Request):
     db.execute("DELETE FROM club_posts WHERE user_id = ?", (uid,))
     db.execute("DELETE FROM plans WHERE user_id = ?", (uid,))
     db.execute("DELETE FROM users WHERE id = ?", (uid,))
+    overrides.record("Қолданушы деректерімен бірге өшірілді")
     return Response(status_code=204)
+
+
+# --- ЖОО деректерін панельден түзету ---
+
+URL_RE = r"^https://[^\s\"'<>\\`]{4,1500}$"
+
+
+class FeeEdit(BaseModel):
+    year: Optional[str] = Field(None, pattern=r"^20\d\d-20\d\d$")
+    min: int = Field(..., ge=100_000, le=20_000_000)
+    max: Optional[int] = Field(None, ge=100_000, le=20_000_000)  # null — «...-ден бастап»
+    src: str = Field(..., pattern=URL_RE)
+    note: Optional[list[str]] = Field(None, min_length=3, max_length=3)  # қаз, орыс, ағылш.
+
+
+class SrcEdit(BaseModel):
+    src: str = Field(..., pattern=URL_RE)
+
+
+class UniEdit(BaseModel):
+    """Тек жіберілген өріс өзгереді. null — «Расталмады»."""
+    fee: Optional[FeeEdit] = None
+    dorm: Optional[SrcEdit] = None
+    military: Optional[SrcEdit] = None
+
+
+def _apply_overrides(only: Optional[str] = None) -> None:
+    overrides.apply(universities(), load("university_extra")["universities"], fee_text, only)
+
+
+def _admin_unis() -> list[dict]:
+    th, logos, st, ch = load("uni_thresholds").get("unis", {}), load("logos"), sites(), overrides.saved()
+    out = []
+    for u in universities():
+        c, ex = u["code"], uni_extra(u["code"])
+        out.append({"code": c, "name": u["name"], "city": u["city"], "site": st.get(c), "fee": u.get("fee"), "tuition": u["tuition"],
+                    "dorm": ex.get("dorm"), "dorm_src": ex.get("dorm_src"), "military": ex.get("military"),
+                    "military_src": ex.get("military_src"), "military_via": ex.get("military_via"),
+                    "thresholds": len(th.get(c, {}).get("t", {})), "logo": c in logos,
+                    "changed": sorted(ch.get(c, {}).get("data", {})), "updated_at": ch.get(c, {}).get("updated_at")})
+    return out
+
+
+@app.get("/api/admin/unis", tags=["Модерация"])
+def admin_unis(request: Request):
+    """ЖОО деректерінің толықтығы: оқу ақысы, шекті балл, жатақхана, әскери кафедра, логотип."""
+    require_admin(request)
+    return {"db": "postgres" if db.IS_PG else "sqlite", "items": _admin_unis()}
+
+
+@app.get("/api/admin/unis/changes.json", tags=["Модерация"])
+def admin_unis_changes(request: Request):
+    """Панельден енгізілген түзетулердің файлы: репозиторийдегі JSON-ға көшіру үшін."""
+    require_admin(request)
+    return Response(json.dumps(overrides.saved(), ensure_ascii=False, indent=1), media_type="application/json",
+                    headers={"Content-Disposition": f"attachment; filename=bilimizde-tuzetuler-{dt.date.today().isoformat()}.json"})
+
+
+@app.put("/api/admin/unis/{code}", tags=["Модерация"], status_code=204)
+def admin_uni_edit(code: str, body: UniEdit, request: Request):
+    require_admin(request)
+    if code not in UNI_CODES:
+        raise HTTPException(404, "ЖОО табылмады")
+    d = body.model_dump(include=body.model_fields_set)
+    if not d:
+        raise HTTPException(422, "Өзгеріс жоқ")
+    f = d.get("fee")
+    if f:
+        if f["max"] is not None and f["max"] < f["min"]:
+            raise HTTPException(422, "Ең жоғары баға ең төменінен аз болмауы керек")
+        if f["year"] and int(f["year"][5:]) != int(f["year"][:4]) + 1:
+            raise HTTPException(422, "Оқу жылы қате (мысалы 2026-2027)")
+        note = [x.strip()[:300] for x in f.pop("note") or []]
+        if any(note):
+            if not all(note):
+                raise HTTPException(422, "Ескертпені үш тілде де толтырыңыз немесе бос қалдырыңыз")
+            f["note"] = note
+    overrides.save(code, d)
+    _apply_overrides(code)
+    names = {"fee": "оқу ақысы", "dorm": "жатақхана", "military": "әскери кафедра"}
+    overrides.record("ЖОО дерегі өзгертілді", f"{code}: " + ", ".join(names[k] for k in d))
+    return Response(status_code=204)
+
+
+@app.delete("/api/admin/unis/{code}", tags=["Модерация"], status_code=204)
+def admin_uni_reset(code: str, request: Request):
+    """Панельдегі түзетуді алып тастап, файлдағы бастапқы дерекке қайтару."""
+    require_admin(request)
+    if code not in UNI_CODES:
+        raise HTTPException(404, "ЖОО табылмады")
+    overrides.reset(code)
+    _apply_overrides(code)
+    overrides.record("ЖОО дерегі бастапқыға қайтарылды", code)
+    return Response(status_code=204)
+
+
+# --- Сайттағы хабарландыру және әрекеттер журналы ---
+
+class NoticeEdit(BaseModel):
+    text: list[str] = Field(..., min_length=3, max_length=3)  # қаз, орыс, ағылш.
+    link: Optional[str] = Field(None, pattern=r"^(https://[^\s\"'<>\\`]{4,500}|#/[\w/-]{0,80})$")
+    until: dt.date
+
+
+def _today_kz() -> str:
+    return (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=5)).date().isoformat()
+
+
+@app.get("/api/admin/notice", tags=["Модерация"])
+def admin_notice(request: Request):
+    require_admin(request)
+    return {"notice": overrides.notice_saved(), "active": bool(overrides.notice_active(_today_kz()))}
+
+
+@app.put("/api/admin/notice", tags=["Модерация"], status_code=204)
+def admin_notice_save(body: NoticeEdit, request: Request):
+    require_admin(request)
+    text = [x.strip() for x in body.text]
+    if not text[0] or any(len(x) > 240 for x in text):
+        raise HTTPException(422, "Қазақша мәтін керек, әр тілде 240 таңбадан аспасын")
+    if body.until.isoformat() < _today_kz():
+        raise HTTPException(422, "Аяқталу күні өтіп кеткен")
+    overrides.notice_save({"id": int(time.time()), "text": text, "link": body.link or None, "until": body.until.isoformat()})
+    overrides.record("Хабарландыру жарияланды", text[0])
+    return Response(status_code=204)
+
+
+@app.delete("/api/admin/notice", tags=["Модерация"], status_code=204)
+def admin_notice_del(request: Request):
+    require_admin(request)
+    overrides.notice_save(None)
+    overrides.record("Хабарландыру алынды")
+    return Response(status_code=204)
+
+
+@app.get("/api/admin/log", tags=["Модерация"])
+def admin_log(request: Request, limit: int = Query(200, ge=1, le=500)):
+    require_admin(request)
+    return {"items": db.query("SELECT at, action, detail FROM admin_log ORDER BY id DESC LIMIT ?", (limit,))}
+
+
+_apply_overrides()
 
 
 # --- Telegram-бот ---

@@ -66,6 +66,21 @@ SCHEMA = [
         source TEXT,
         ts INTEGER NOT NULL
     )""",
+    """CREATE TABLE IF NOT EXISTS uni_overrides (
+        code TEXT PRIMARY KEY,
+        data TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+    )""",
+    """CREATE TABLE IF NOT EXISTS settings (
+        name TEXT PRIMARY KEY,
+        data TEXT NOT NULL
+    )""",
+    """CREATE TABLE IF NOT EXISTS admin_log (
+        id {pk},
+        at TEXT NOT NULL,
+        action TEXT NOT NULL,
+        detail TEXT NOT NULL
+    )""",
 ]
 
 

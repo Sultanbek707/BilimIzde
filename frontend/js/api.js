@@ -58,6 +58,23 @@ function translateData(d, lang) {
   });
 }
 
+/* Басқару панелінен жарияланған хабарландыру: барлық бетте, жауып қоюға болады */
+function showNotice(n) {
+  const day = new Date(Date.now() + 5 * 36e5).toISOString().slice(0, 10);
+  if (!n || n.until < day) return;
+  try { if (localStorage.getItem('bz-notice') === String(n.id)) return; } catch (e) {}
+  const L = { ru: 1, en: 2 }[window.BZ_LANG] || 0, box = document.createElement('aside');
+  box.className = 'notice'; box.setAttribute('translate', 'no');
+  const t = document.createElement(n.link ? 'a' : 'span');
+  t.textContent = n.text[L] || n.text[0];
+  if (n.link) { t.href = n.link; if (n.link[0] !== '#') { t.target = '_blank'; t.rel = 'noopener noreferrer'; } }
+  const x = document.createElement('button');
+  x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', ['Жабу', 'Закрыть', 'Close'][L]);
+  x.onclick = () => { box.remove(); try { localStorage.setItem('bz-notice', String(n.id)); } catch (e) {} };
+  box.append(t, x);
+  document.querySelector('main').before(box);
+}
+
 (async () => {
   const count = document.getElementById('count');
   if (count) count.textContent = 'Мәліметтер жүктелуде…';
@@ -65,6 +82,7 @@ function translateData(d, lang) {
     const d = await api('/api/bootstrap?lang=' + encodeURIComponent(window.BZ_LANG || 'kk'));
     translateData(d, window.BZ_LANG || 'kk');
     window.UX = d.university_extra;
+    showNotice(d.notice);
     // app.js бұрынғыдай осы атаулармен жұмыс істейді
     Object.assign(window, {
       majors: d.majors, universities: d.universities, FIELDS: d.fields, SITES: d.sites,

@@ -251,3 +251,51 @@ def test_fees_are_official_and_sourced():
             base = lambda h: ".".join(h.removeprefix("www.").split(".")[-3 if h.endswith(".edu.kz") else -2:])
             assert base(host) in (base(sites.get(u["code"], "-")), own.get(u["code"])), (u["code"], host, sites.get(u["code"]))
     assert with_fee >= 70
+
+
+def test_admin_edits_university_data():
+    url = "/api/admin/unis/006"
+    good = {"fee": {"year": "2026-2027", "min": 700000, "max": 900000, "src": "https://example.edu.kz/p.pdf", "note": ["", "", ""]},
+            "dorm": {"src": "https://example.edu.kz/dorm"}}
+    for r in (c.get("/api/admin/unis"), c.put(url, json=good), c.delete(url), c.get("/api/admin/unis/changes.json")):
+        assert r.status_code == 401
+    before = c.get("/api/universities/006").json()
+    a = admin_client()
+    assert len(a.get("/api/admin/unis").json()["items"]) == 110
+    fee = good["fee"]
+    for bad in ({}, {"fee": {**fee, "src": "javascript:alert(1)"}}, {"fee": {**fee, "src": 'https://a.kz/"><img'}},
+                {"fee": {**fee, "max": 1000}}, {"fee": {**fee, "max": 600000}}, {"fee": {**fee, "year": "2026-2029"}},
+                {"fee": {**fee, "note": ["тек қазақша", "", ""]}}, {"dorm": {"src": "http://a.kz/x"}}):
+        assert a.put(url, json=bad).status_code == 422, bad
+    assert c.get("/api/universities/006").json() == before
+    assert a.put("/api/admin/unis/999999", json=good).status_code == 404
+    assert a.put(url, json=good).status_code == 204
+    d = c.get("/api/universities/006").json()
+    assert d["tuition"] == "700 000 – 900 000 ₸ (2026–2027)" and d["dormitory"] is True and d["dormitory_source"].endswith("/dorm")
+    b = c.get("/api/bootstrap").json()
+    assert next(u for u in b["universities"] if u["code"] == "006")["fee"]["max"] == 900000
+    assert a.put(url, json={"fee": None}).status_code == 204  # жатақхана түзетуі сақталады
+    d = c.get("/api/universities/006").json()
+    assert d["tuition"] == "Расталмады" and d["dormitory"] is True
+    assert "006" in a.get("/api/admin/unis/changes.json").json()
+    assert a.delete(url).status_code == 204
+    assert c.get("/api/universities/006").json() == before
+    assert any("006" in x["detail"] for x in a.get("/api/admin/log").json()["items"])
+
+
+def test_admin_notice_and_log():
+    body = {"text": ["Сынақ <b>хабар</b>", "", ""], "link": "#/unt", "until": "2099-01-01"}
+    assert c.put("/api/admin/notice", json=body).status_code == 401
+    assert c.get("/api/admin/notice").status_code == 401 and c.delete("/api/admin/notice").status_code == 401
+    assert c.get("/api/admin/log").status_code == 401
+    a = admin_client()
+    for bad in ({**body, "link": "javascript:alert(1)"}, {**body, "text": ["", "a", "b"]}, {**body, "until": "2020-01-01"}, {**body, "text": ["x" * 241, "", ""]}):
+        assert a.put("/api/admin/notice", json=bad).status_code == 422
+    assert a.put("/api/admin/notice", json=body).status_code == 204
+    n = c.get("/api/bootstrap").json()["notice"]
+    assert n["text"][0] == body["text"][0] and n["link"] == "#/unt"
+    main.overrides.notice_save({**n, "until": "2020-01-01"})  # мерзімі өткені сайтта көрінбейді
+    assert c.get("/api/bootstrap").json()["notice"] is None
+    assert a.delete("/api/admin/notice").status_code == 204
+    log = a.get("/api/admin/log").json()["items"]
+    assert any(x["action"] == "Панельге кірді" for x in log) and "secret@x.kz" not in str(log)
