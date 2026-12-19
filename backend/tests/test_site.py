@@ -299,3 +299,21 @@ def test_admin_notice_and_log():
     assert a.delete("/api/admin/notice").status_code == 204
     log = a.get("/api/admin/log").json()["items"]
     assert any(x["action"] == "Панельге кірді" for x in log) and "secret@x.kz" not in str(log)
+
+
+def test_major_comments(monkeypatch):
+    u = "/api/major/B057/posts"
+    assert c.get(u).json()["total"] == 0 and c.get("/api/major/XXXX/posts").status_code == 404
+    assert c.post(u, json={"text": "x"}).status_code == 401  # тек кірген қолданушы жазады
+    h = login(monkeypatch, name="Әлия")
+    r = c.post(u, json={"text": "жалақысы қандай?"}, headers=h).json()
+    p = r["posts"][0]
+    assert p["mine"] and p["author"] == "Әлия" and "secret@x.kz" not in str(r)
+    r = c.post(u, json={"text": "жауап", "parent_id": p["id"]}, headers=h).json()
+    assert r["total"] == 1 and r["posts"][0]["replies"][0]["text"] == "жауап"
+    assert c.get(u).json()["posts"][0]["mine"] is False
+    assert all(x["id"] != p["id"] for x in c.get("/api/uni/001/posts").json()["posts"])
+    a = admin_client()
+    assert any(x["uni_code"] == "B057" for x in a.get("/api/admin/posts").json()["uni"])
+    assert c.delete(f"{u}/{p['id']}").status_code == 401
+    assert c.delete(f"{u}/{p['id']}", headers=h).json()["total"] == 0  # жауабымен бірге өшеді

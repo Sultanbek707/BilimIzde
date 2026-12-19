@@ -66,7 +66,7 @@ frontend/
   js/abroad.js           «Шетелде оқу» бөлімі
   js/pages2.js           «Сайт туралы», «Өткен жылдар», «Магистратура», «Жаңалықтар»
   js/plan.js             «Менің жоспарым»
-  js/reviews.js          ЖОО пікірлері мен талқылауы
+  js/talk.js             ЖОО мен мамандық астындағы пікірлер
   js/i18n.js             интерфейс аудармалары
   js/more.js, extras.js, kzmap.js, auth.js, track.js
   admin.html             басқару панелі (логин + құпиясөз + рұқсат етілген құрылғы)
@@ -179,7 +179,7 @@ Service-account JSON **керек емес** және оны ешкімге бе
 | `GET /api/rankings`, `GET /api/salaries`, `GET /api/news` | рейтинг, жалақы, жаңалықтар |
 | `GET /api/faq`, `POST /api/ask` | AI білім қоры және сұрақ `{question, context}` |
 | `POST /api/auth/me`, `GET`/`PUT /api/plan` | кірген қолданушы және оның жоспары |
-| `GET`/`POST /api/club`, `GET`/`POST /api/uni/{code}/posts` | клуб пен ЖОО пікірлері (Firebase қосулы болса, жазу үшін кіру керек) |
+| `GET`/`POST /api/club`, `GET`/`POST /api/uni/{code}/posts`, `GET`/`POST /api/major/{code}/posts` | клуб, ЖОО және мамандық пікірлері (Firebase қосулы болса, жазу үшін кіру керек) |
 | `/api/admin/...` | басқару панелі: статистика, қолданушылар, модерация, ЖОО деректері, хабарландыру, журнал (панельге кірген сессия керек) |
 
 ## Қазақстандағы VPS-ке орналастыру (bilimizde.kz)

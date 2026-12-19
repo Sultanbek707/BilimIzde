@@ -479,7 +479,8 @@ openUni=c=>{DET={k:'uni',id:c};_ou(c);DET=null};
 openMajor=c=>{DET={k:'major',id:c};_om(c);DET=null};
 openForeign=(id,hs)=>{DET={k:'foreign',id,hs:hs?1:0};_of(id,hs);DET=null};
 
-function detExtra(){return''}
+/* ЖОО мен мамандық бетінің астындағы пікірлер (talk.js) */
+function detExtra(k,id){return k==='foreign'?'':`<section class="talk" data-room="${esc(id)}"></section>`}
 const KIND={uniDlg:['dBody','/universities','Университеттер'],majDlg:['mBody','/majors','Мамандықтар'],forDlg:['fBody','/abroad','Шетелдік ЖОО']};
 const _sm=HTMLDialogElement.prototype.showModal;
 HTMLDialogElement.prototype.showModal=function(){const k=KIND[this.id];if(!k||!DET)return _sm.call(this);

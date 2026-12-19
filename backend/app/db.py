@@ -28,7 +28,7 @@ SCHEMA = [
     )""",
     """CREATE TABLE IF NOT EXISTS uni_posts (
         id {pk},
-        uni_code TEXT NOT NULL,
+        uni_code TEXT NOT NULL,  -- ЖОО коды (029) немесе мамандық шифры (B057)
         parent_id INTEGER,
         kind TEXT NOT NULL,
         role TEXT NOT NULL,

@@ -1,7 +1,7 @@
 /* BilimIzde service worker: сайт интернетсіз де ашылады (соңғы жүктелген нұсқа). */
-const CACHE = 'bilimizde-v77';
+const CACHE = 'bilimizde-v78';
 const SHELL = ['/', '/index.html', '/css/style.css', '/js/i18n.js', '/js/api.js', '/js/plan.js', '/js/test.js', '/js/more.js', '/js/app.js', '/js/calc.js',
-  '/js/extras.js', '/js/auth.js', '/js/pages2.js', '/js/abroad.js', '/js/track.js', '/icon.svg', '/manifest.webmanifest'];
+  '/js/extras.js', '/js/auth.js', '/js/talk.js', '/js/pages2.js', '/js/abroad.js', '/js/track.js', '/icon.svg', '/manifest.webmanifest'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

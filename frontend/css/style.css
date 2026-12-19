@@ -637,27 +637,6 @@ body.bz-lock main,body.bz-lock .rail,body.bz-lock header,body.bz-lock section{fi
 .acc.sub{margin:10px 0 0;background:var(--surf2)}.acc.sub summary{font-weight:600;font-size:14px}
 @media(max-width:900px){.hgrid{grid-template-columns:repeat(2,1fr)}}
 
-/* Университет пікірлері мен талқылауы */
-.urev{margin-top:26px}
-.rfil{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.rfil .ch{border:1px solid var(--line);background:var(--surf);color:var(--ink);border-radius:999px;padding:7px 12px;font:inherit;font-size:13px;cursor:pointer}
-.rfil .ch small{color:var(--mut);margin-left:4px}.rfil .ch.on{background:var(--ink);color:var(--bg)}.rfil .ch.on small{color:inherit;opacity:.7}
-.rf{display:flex;flex-direction:column;gap:10px;border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--surf);margin-bottom:16px}
-.rf textarea,.rf select{font:inherit;color:var(--ink);background:var(--surf2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;resize:vertical}
-.rsel{display:flex;gap:8px;flex-wrap:wrap}.rsel select{flex:1;min-width:160px}
-.rfa{display:flex;justify-content:space-between;align-items:center;gap:10px}.rmsg{color:var(--mut)}
-.rv{border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--surf);margin-bottom:12px}
-.rv .rh{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px}
-.rv .rh time{margin-left:auto;color:var(--mut);font-size:12px}
-.rv .rr,.rv .rk{font-size:12px;padding:3px 8px;border-radius:999px;background:var(--surf2);color:var(--mut)}
-.rv .k-plus{color:#3fb950}.rv .k-minus{color:#f85149}.rv .k-q{color:var(--acc)}
-.rv>p{margin:10px 0 6px;line-height:1.55;overflow-wrap:anywhere}
-.rv .rft{display:flex;gap:12px}
-.rb{border:0;background:none;color:var(--mut);font:inherit;font-size:13px;cursor:pointer;padding:0}.rb:hover{color:var(--ink)}.rb.del:hover{color:#f85149}
-.rps{margin-top:10px;padding-left:14px;border-left:2px solid var(--line)}
-.rv.rp{background:var(--surf2);padding:10px 12px;margin-bottom:8px}
-.rf-r{margin:8px 0 0;padding:10px;background:var(--surf2)}
-
 /* Лупа v2: өзі ұшады, айналатын алтын сақина, із, жарқыл */
 .seek .chip{cursor:pointer}
 .seek #lensG{filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
@@ -1862,3 +1841,26 @@ details.fold>summary::after{content:""!important;font-size:0!important}
 .notice button:hover{background:color-mix(in srgb,var(--ink) 10%,transparent)}
 
 .notice~main .hero{margin-top:14px!important}
+
+/* ЖОО мен мамандық астындағы пікірлер (talk.js) */
+.talk{margin-top:34px;padding-top:26px;border-top:1px solid var(--line);scroll-margin-top:90px}
+.tk-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.talk .tk-top h4{margin:0;font-size:22px;line-height:1.25}.tk-c{color:var(--mut);font-size:14px;font-variant-numeric:tabular-nums}
+.tk-new{display:grid;gap:12px;margin:16px 0 20px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--surf)}
+.tk-new:not(.open) small{display:none}.tk-new:not(.open) .tk-s{justify-content:flex-end}
+.talk textarea{width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px;line-height:1.5;resize:vertical}
+.talk textarea::placeholder{color:var(--mut);opacity:1}.talk textarea:focus{outline:0;border-color:var(--acc)}
+.tk-s{display:flex;align-items:center;justify-content:space-between;gap:14px}.tk-s small{color:var(--mut);font-size:13px;line-height:1.45}.tk-s .btn{flex:none;margin:0}
+.tk-m{margin:0;color:var(--acc);font-size:14px}.tk-m:empty{display:none}
+.tk{display:flex;gap:12px;padding:16px 0}.tk-l>.tk+.tk{border-top:1px solid var(--line)}
+.tk-av{flex:none;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:color-mix(in srgb,var(--acc) 20%,var(--surf));color:var(--ink);font-weight:600;font-size:15px}
+.tk-b{flex:1;min-width:0}.tk-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;font-size:13px;color:var(--mut)}.tk-h b{color:var(--ink);font-size:15px;overflow-wrap:anywhere}
+.tk-b>p{margin:4px 0 6px;font-size:16px;line-height:1.55;color:var(--ink);overflow-wrap:anywhere}
+.tk-f{display:flex;gap:16px}.tk-f button{min-height:32px;padding:0;border:0;background:none;color:var(--mut);font:inherit;font-size:14px;cursor:pointer}.tk-f button:hover{color:var(--ink);text-decoration:underline}
+.tk-r{padding:12px 0 0}.tk-r .tk-av{width:30px;height:30px;font-size:13px}
+.tk-rf{display:flex;gap:10px;align-items:flex-end;margin:6px 0 4px}.tk-rf[hidden]{display:none}.tk-rf .btn{flex:none;margin:0}
+.tk-e{margin:0;padding:22px 0;color:var(--mut)}
+.tk-more{width:100%;min-height:44px;margin:6px 0 12px;border:1px solid var(--line);border-radius:10px;background:none;color:var(--ink);font:inherit;cursor:pointer}.tk-more:hover{border-color:var(--acc)}
+.tk-jump{display:flex;width:fit-content;align-items:center;gap:8px;min-height:40px;margin:0 0 16px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:none;color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.tk-jump:hover{border-color:var(--acc)}.tk-jump::after{content:"↓";color:var(--mut)}.tk-jump i{font-style:normal;font-weight:600;color:var(--acc)}.tk-jump i:empty{display:none}
+@media(max-width:760px){.tk-new{padding:14px}.tk-s{flex-direction:column;align-items:stretch}.tk-s .btn{min-height:46px}.tk-f button{min-height:40px}.tk-rf{flex-direction:column;align-items:stretch}.tk-rf .btn{min-height:44px}}

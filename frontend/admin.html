@@ -119,7 +119,7 @@ tr.cl{cursor:pointer}tr.cl:hover td{background:var(--surf2)}
 const $=id=>document.getElementById(id);
 const E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const N=n=>(+n||0).toLocaleString('ru-RU');
-const D=s=>{if(!s)return '—';const d=new Date(s);return isNaN(d)?E(s):d.toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})};
+const D=s=>{if(!s)return '—';const d=new Date(/^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d$/.test(s)?s.replace(' ','T')+'Z':s);return isNaN(d)?E(s):d.toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})};
 let VIEW='overview';
 
 async function api(path,opt={}){
@@ -147,6 +147,7 @@ document.querySelectorAll('.nav[data-v]').forEach(b=>b.onclick=()=>go(b.dataset.
 function start(){$('login').hidden=true;$('app').hidden=false;$('lf').hidden=true;go(location.hash.slice(1)||'overview')}
 function go(v){VIEW=V[v]?v:'overview';history.replaceState(null,'','#'+VIEW);document.querySelectorAll('.nav[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===VIEW));
  $('view').innerHTML='<p class="muted">Жүктелуде…</p>';V[VIEW]($('view')).catch(e=>{if(e.message!=='401')$('view').innerHTML=`<p class="err">${E(e.message)}</p>`})}
+const RM=c=>(/^\d/.test(c)?'ЖОО ':'Мамандық ')+c;
 const bars=(rows,days)=>{const m=new Map(rows.map(r=>[r.day,r.n])),L=[];for(let i=days-1;i>=0;i--){const d=new Date(Date.now()-i*864e5).toISOString().slice(0,10);L.push([d,m.get(d)||0])}
  const mx=Math.max(1,...L.map(x=>x[1]));return `<div class="bars">${L.map(([d,n])=>`<div title="${d}: ${n}" style="height:${n/mx*100}%"></div>`).join('')}</div><div class="ax"><span>${L[0][0]}</span><span>${L[L.length-1][0]}</span></div>`};
 const list=(rows,fn)=>rows.length?`<table>${rows.map(fn).join('')}</table>`:'<p class="empty">Дерек жоқ</p>';
@@ -163,7 +164,7 @@ async overview(el){const d=await api('/api/admin/overview');
   <div class="card"><b>${N(d.users.week)}</b><span>соңғы 7 күнде тіркелді</span></div>
   <div class="card"><b>${N(d.users.active_week)}</b><span>7 күнде кірген</span></div>
   <div class="card"><b>${N(d.plans)}</b><span>жоспар сақтаған</span></div>
-  <div class="card"><b>${N(d.posts.uni+d.posts.club)}</b><span>пікір (ЖОО ${N(d.posts.uni)} · клуб ${N(d.posts.club)})</span></div>
+  <div class="card"><b>${N(d.posts.uni+d.posts.club)}</b><span>пікір (ЖОО мен мамандық ${N(d.posts.uni)} · клуб ${N(d.posts.club)})</span></div>
   <div class="card"><b>${N(d.views_week)}</b><span>бет қаралды (7 күн)</span></div>
  </div>
  <div class="box"><h3>Күн сайын тіркелгендер (30 күн)</h3>${bars(d.signups_per_day,30)}</div>
@@ -187,13 +188,13 @@ async users(el,st={q:'',off:0}){const LIM=50;
  el.querySelectorAll('tr.cl').forEach(tr=>tr.onclick=()=>user(tr.dataset.id,()=>V.users(el,st)))},
 
 async posts(el){const d=await api('/api/admin/posts?limit=300');
- const all=[...d.uni.map(x=>({...x,k:'uni',w:'ЖОО '+x.uni_code+(x.parent_id?' · жауап':'')})),...d.club.map(x=>({...x,k:'club',w:'Клуб · '+x.topic}))].sort((a,b)=>String(b.created_at).localeCompare(String(a.created_at)));
- el.innerHTML=`<div class="head"><h2>Пікірлер <span class="muted" style="font-weight:400">${N(all.length)}</span></h2><select class="in" id="pf" style="width:auto"><option value="">Барлығы</option><option value="uni">ЖОО беттері</option><option value="club">Клуб</option></select></div>
+ const all=[...d.uni.map(x=>({...x,k:'uni',w:RM(x.uni_code)+(x.parent_id?' · жауап':''),g:/^\d/.test(x.uni_code)?'uni':'major'})),...d.club.map(x=>({...x,k:'club',g:'club',w:'Клуб · '+x.topic}))].sort((a,b)=>String(b.created_at).localeCompare(String(a.created_at)));
+ el.innerHTML=`<div class="head"><h2>Пікірлер <span class="muted" style="font-weight:400">${N(all.length)}</span></h2><select class="in" id="pf" style="width:auto"><option value="">Барлығы</option><option value="uni">ЖОО беттері</option><option value="major">Мамандық беттері</option><option value="club">Клуб</option></select></div>
  <div class="box" id="pl"></div>`;
- const draw=()=>{const f=$('pf').value,L=all.filter(x=>!f||x.k===f);
-  $('pl').innerHTML=L.length?L.map(x=>`<div class="post"><div class="t"><span class="tag">${E(x.w)}</span> <b>${E(x.user_name||x.author||'Қолданушы')}</b> <small>${E(x.user_email||'')} · ${D(x.created_at)}</small><div>${E(x.text)}</div></div><button class="btn s d" data-k="${x.k}" data-id="${x.id}">Өшіру</button></div>`).join(''):'<p class="empty">Пікір жоқ</p>'};
+ const draw=()=>{const f=$('pf').value,L=all.filter(x=>!f||x.g===f);
+  $('pl').innerHTML=L.length?L.map(x=>`<div class="post"><div class="t">${x.k==='uni'?`<a class="tag" href="/#/${x.g}/${E(x.uni_code)}" target="_blank" rel="noopener">${E(x.w)} ↗</a>`:`<span class="tag">${E(x.w)}</span>`} <b>${E(x.user_name||x.author||'Қолданушы')}</b> <small>${E(x.user_email||'')} · ${D(x.created_at)}</small><div>${E(x.text)}</div></div><button class="btn s d" data-k="${x.k}" data-id="${x.id}">Өшіру</button></div>`).join(''):'<p class="empty">Пікір жоқ</p>'};
  $('pf').onchange=draw;draw();
- $('pl').onclick=async ev=>{const b=ev.target.closest('button[data-id]');if(!b||!confirm('Пікір біржола өшеді (ЖОО пікірі болса, оған жазылған жауаптар да). Жалғастырасыз ба?'))return;
+ $('pl').onclick=async ev=>{const b=ev.target.closest('button[data-id]');if(!b||!confirm('Пікір біржола өшеді (ЖОО не мамандық пікірі болса, оған жазылған жауаптар да). Жалғастырасыз ба?'))return;
   try{await api(`/api/admin/posts/${b.dataset.k}/${b.dataset.id}`,{method:'DELETE'});V.posts(el)}catch(e){alert(e.message)}}},
 
 async stats(el,days=30){const d=await api(`/api/admin/stats?days=${days}`),views=d.per_day.reduce((a,x)=>a+x.n,0);
@@ -248,7 +249,7 @@ async data(el){const d=await api('/api/admin/overview'),x=d.data;
  <div class="box tw"><h3>Дерекқор (пайдаланушы деректері)</h3><table><thead><tr><th>Кесте</th><th class="n">Жазба</th><th>Мазмұны</th></tr></thead><tbody>
  ${row('users',N(d.users.total),'Тіркелгендер: аты, email, кіру тәсілі, күндер')}
  ${row('plans',N(d.plans),'«Жоспарым»: таңдалған мамандықтар мен ЖОО-лар')}
- ${row('uni_posts',N(d.posts.uni),'ЖОО беттеріндегі пікірлер мен жауаптар')}
+ ${row('uni_posts',N(d.posts.uni),'ЖОО мен мамандық беттеріндегі пікірлер')}
  ${row('club_posts',N(d.posts.club),'Клуб жазбалары')}
  </tbody></table><p class="muted sm">Дерекқор: ${d.db==='postgres'?'PostgreSQL (тұрақты)':'SQLite (уақытша — Render қайта қосылса өшеді)'}.</p></div>`}
 };
@@ -288,7 +289,7 @@ async function user(id,back){const b=$('dlgb');$('dlg').hidden=false;b.innerHTML
   <div class="box"><h3>Жоспары ${u.plan.updated_at?`<small class="muted" style="font-weight:400">· жаңартылды ${D(u.plan.updated_at)}</small>`:''}</h3>
    <p class="muted sm" style="margin:0 0 6px">Мамандықтар</p>${u.plan.majors.length?u.plan.majors.map(m=>`<span class="tag">${E(m.code)} ${E(m.name)}</span>`).join(''):'<span class="muted">—</span>'}
    <p class="muted sm" style="margin:12px 0 6px">ЖОО-лар</p>${u.plan.unis.length?u.plan.unis.map(m=>`<span class="tag">${E(m.name)}</span>`).join(''):'<span class="muted">—</span>'}</div>
-  <div class="box"><h3>Пікірлері (${u.uni_posts.length+u.club_posts.length})</h3>${[...u.uni_posts.map(p=>`<div class="post"><div class="t"><span class="tag">ЖОО ${E(p.uni_code)}${p.parent_id?' · жауап':''}</span> <small>${D(p.created_at)}</small><div>${E(p.text)}</div></div></div>`),...u.club_posts.map(p=>`<div class="post"><div class="t"><span class="tag">Клуб · ${E(p.topic)}</span> <small>${D(p.created_at)}</small><div>${E(p.text)}</div></div></div>`)].join('')||'<p class="empty">Пікір жоқ</p>'}</div>
+  <div class="box"><h3>Пікірлері (${u.uni_posts.length+u.club_posts.length})</h3>${[...u.uni_posts.map(p=>`<div class="post"><div class="t"><span class="tag">${E(RM(p.uni_code))}${p.parent_id?' · жауап':''}</span> <small>${D(p.created_at)}</small><div>${E(p.text)}</div></div></div>`),...u.club_posts.map(p=>`<div class="post"><div class="t"><span class="tag">Клуб · ${E(p.topic)}</span> <small>${D(p.created_at)}</small><div>${E(p.text)}</div></div></div>`)].join('')||'<p class="empty">Пікір жоқ</p>'}</div>
   <div class="box"><h3>Қолданушыны өшіру</h3><p class="muted sm" style="margin:0 0 10px">Профилі, жоспары және барлық пікірлері біржола өшеді. Адам өз деректерін өшіруді сұраса қолданыңыз.</p><button class="btn d" id="ddel">Біржола өшіру</button></div>`;
   $('dx').onclick=close;
   $('ddel').onclick=async()=>{if(!confirm(`«${u.name||u.email||u.id}» қолданушысы мен оның барлық деректері біржола өшеді. Қайтару мүмкін емес. Жалғастырасыз ба?`))return;

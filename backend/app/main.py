@@ -583,28 +583,33 @@ def club_add(post: ClubPost, request: Request, authorization: Optional[str] = He
     return db.one("SELECT id, topic, text, author, created_at FROM club_posts WHERE id = ?", (new_id,))
 
 
-# --- Әр университеттің пікірлері мен талқылауы ---
+# --- Әр университет пен мамандықтың астындағы пікірлер ---
 
 UNI_CODES = {u["code"] for u in load("universities")}
+MAJOR_CODES = {m["code"] for m in load("majors")}
+
+
+def _check_page(code: str) -> None:
+    """Пікір жазылатын бет: ЖОО коды (029) немесе мамандық шифры (B057). Екеуі де uni_posts.uni_code бағанында тұрады."""
+    if code not in UNI_CODES and code not in MAJOR_CODES:
+        raise HTTPException(404, "ЖОО немесе мамандық табылмады")
 
 
 class UniPost(BaseModel):
     text: str = Field(..., min_length=1, max_length=1500)
-    kind: str = Field("exp", pattern="^(plus|minus|q|exp)$")  # жақсы жағы / кемшілігі / сұрақ / тәжірибе
-    role: str = Field("student", pattern="^(student|grad|applicant)$")  # студент / түлек / талапкер
     parent_id: Optional[int] = None
 
 
 def _uni_rows(code: str) -> list[dict]:
-    return db.query("SELECT id, parent_id, kind, role, text, author, user_id, created_at FROM uni_posts "
+    return db.query("SELECT id, parent_id, text, author, user_id, created_at FROM uni_posts "
                     "WHERE uni_code = ? ORDER BY id DESC LIMIT 1000", (code,))
 
 
 @app.get("/api/uni/{code}/posts", tags=["Пікірлер"])
+@app.get("/api/major/{code}/posts", tags=["Пікірлер"])
 def uni_posts(code: str, authorization: Optional[str] = Header(None)):
-    """Университет туралы пікірлер (жаңасы жоғарыда) және оларға жауаптар (ескісі жоғарыда)."""
-    if code not in UNI_CODES:
-        raise HTTPException(404, "ЖОО табылмады")
+    """ЖОО не мамандық туралы пікірлер (жаңасы жоғарыда) және оларға жауаптар (ескісі жоғарыда)."""
+    _check_page(code)
     u = current_user(authorization)
     me = u["id"] if u else None
     rows = _uni_rows(code)
@@ -615,15 +620,14 @@ def uni_posts(code: str, authorization: Optional[str] = Header(None)):
         (replies.setdefault(r["parent_id"], []) if r["parent_id"] else out).append(r)
     for r in out:
         r["replies"] = sorted(replies.get(r["id"], []), key=lambda x: x["id"])
-    counts = {k: sum(1 for r in out if r["kind"] == k) for k in ("plus", "minus", "q", "exp")}
-    return {"posts": out, "counts": counts, "total": len(out)}
+    return {"posts": out, "total": len(out)}
 
 
 @app.post("/api/uni/{code}/posts", tags=["Пікірлер"], status_code=201)
+@app.post("/api/major/{code}/posts", tags=["Пікірлер"], status_code=201)
 def uni_post_add(code: str, post: UniPost, request: Request, authorization: Optional[str] = Header(None)):
     """Пікір немесе жауап жазу. Тек тіркелген қолданушы жаза алады."""
-    if code not in UNI_CODES:
-        raise HTTPException(404, "ЖОО табылмады")
+    _check_page(code)
     u = require_user(authorization)
     text = post.text.strip()
     if not text:
@@ -639,11 +643,12 @@ def uni_post_add(code: str, post: UniPost, request: Request, authorization: Opti
     author = u["name"] or None  # email көрсетілмейді; аты жоқ болса, сайт «Қолданушы» деп жазады
     db.execute("INSERT INTO uni_posts (uni_code, parent_id, kind, role, text, author, user_id, created_at) "
                "VALUES (?, ?, ?, ?, ?, ?, ?, ?) RETURNING id",
-               (code, parent["id"] if parent else None, "exp" if parent else post.kind, post.role, text, author, u["id"], now_iso()))
+               (code, parent["id"] if parent else None, "", "", text, author, u["id"], now_iso()))
     return uni_posts(code, authorization)
 
 
 @app.delete("/api/uni/{code}/posts/{pid}", tags=["Пікірлер"])
+@app.delete("/api/major/{code}/posts/{pid}", tags=["Пікірлер"])
 def uni_post_del(code: str, pid: int, authorization: Optional[str] = Header(None)):
     """Өз пікіріңді өшіру (жауаптарымен бірге)."""
     u = require_user(authorization)
